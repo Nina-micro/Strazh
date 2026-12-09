@@ -1030,6 +1030,7 @@ function zpMonthKey(y, m) { return y + '-' + (m < 10 ? '0' : '') + m; }
 function zpIsDzp(x) { return !x.dzpFlag || x.dzpFlag === 'yes'; }
 // авто-расчёт остатка: без ДЗП = план - затрачено; с ДЗП = план - затрачено - ДЗП
 function zpRest(x) { return zpIsDzp(x) ? x.plan - x.spent - x.dzp : x.plan - x.spent; }
+function zpDlText(dl) { return dl ? zpMonthLabel(parseInt(dl.slice(0,4),10), parseInt(dl.slice(5,7),10)) : '—'; }
 
 let zpSub = 'list';
 function zpShowSub(sub) {
@@ -1054,7 +1055,7 @@ function renderZp() {
       const rest = zpRest(x);
       const ml = zpMonthsLeft(dl);
       const perM = (ml && ml > 0) ? rest / ml : null;
-      const dlTxt = dl ? zpMonthLabel(parseInt(dl.slice(0,4),10), parseInt(dl.slice(5,7),10)) : '—';
+      const dlTxt = zpDlText(dl);
       const dlNote = (x.payTerm && x.payDate) ? '<span style="font-size:10px; color:var(--faint)"> (' + x.payTerm + ' мес. с оплаты)</span>' : '';
       return '<div class="zrec">' +
         '<div class="ztop"><div><span class="zname clickable" onclick="openZpModal(\'' + x.id + '\')">' + esc(x.num) + '</span>' +
@@ -1091,7 +1092,7 @@ function renderZp() {
     months.push([dt.getFullYear(), dt.getMonth() + 1]);
   }
   let html = '<div class="zp-wrap"><table class="zp-tbl"><thead><tr>' +
-    '<th class="zl">Договор</th><th class="zl">Контрагент</th><th>Тип</th><th>ФОТ план</th><th>Затрачено</th><th>ДЗП</th><th>Остаток</th><th>Мес.</th>' +
+    '<th class="zl">Договор</th><th class="zl">Контрагент</th><th>Тип</th><th>Срок</th><th>ФОТ план</th><th>Затрачено</th><th>ДЗП</th><th>Остаток</th><th>Мес.</th>' +
     months.map(mm => '<th>' + zpMonthLabel(mm[0], mm[1]) + '</th>').join('') +
     '</tr></thead><tbody>';
   const totals = { plan: 0, spent: 0, dzp: 0, rest: 0, cells: {} };
@@ -1108,6 +1109,7 @@ function renderZp() {
       '<td class="zl"><span class="clickable" onclick="openZpModal(\'' + x.id + '\')"><b>' + esc(x.num) + '</b></span></td>' +
       '<td class="zl">' + esc(x.contra || '—') + '</td>' +
       '<td class="typecell"><span class="type-badge ' + ((x.type === 'КОМ') ? 'kom">КОМ' : 'goz">ГОЗ') + '</span></td>' +
+      '<td class="dlcell">' + zpDlText(dl) + '</td>' +
       '<td>' + zpFmt(x.plan) + '</td><td>' + zpFmt(x.spent) + '</td>' +
       '<td class="dzpc">' + (isDzp ? zpFmt(x.dzp) : '—') + '</td>' +
       '<td class="' + restCls + '">' + zpFmt(rest) + '</td>' +
@@ -1125,7 +1127,7 @@ function renderZp() {
     html += '</tr>';
   });
   const totRestCls = totals.rest < 0 ? 'neg-rest' : (totals.rest > 0 ? 'pos-rest' : '');
-  html += '<tr class="total"><td class="zl">Итого</td><td></td><td></td>' +
+  html += '<tr class="total"><td class="zl">Итого</td><td></td><td></td><td></td>' +
     '<td>' + zpFmt(totals.plan) + '</td><td>' + zpFmt(totals.spent) + '</td>' +
     '<td>' + zpFmt(totals.dzp) + '</td><td class="' + totRestCls + '">' + zpFmt(totals.rest) + '</td><td></td>' +
     months.map(mm => '<td>' + zpFmt0(totals.cells[zpMonthKey(mm[0], mm[1])] || 0) + '</td>').join('') +
@@ -1151,7 +1153,7 @@ function renderZpMonth() {
     const isDzp = zpIsDzp(x);
     const rest = zpRest(x);
     const perM = rest / ml;
-    rows.push({ x: x, perM: perM, rest: rest, isDzp: isDzp });
+    rows.push({ x: x, perM: perM, rest: rest, isDzp: isDzp, dl: dl });
     sumPlan += perM; sumRest += rest;
     if ((x.type || 'ГОЗ') === 'ГОЗ') goz++; else kom++;
     if (isDzp) { withDzp++; sumDzp += x.dzp; } else noDzp++;
@@ -1173,7 +1175,7 @@ function renderZpMonth() {
     html += '<p class="note">На этот месяц активных договоров нет</p>';
   } else {
     html += '<div class="zp-wrap"><table class="zp-tbl"><thead><tr>' +
-      '<th class="zl">Договор</th><th class="zl">Контрагент</th><th>Тип</th><th>ДЗП</th><th>Остаток</th><th>План на месяц</th>' +
+      '<th class="zl">Договор</th><th class="zl">Контрагент</th><th>Тип</th><th>Срок</th><th>ДЗП</th><th>Остаток</th><th>План на месяц</th>' +
       '</tr></thead><tbody>';
     sorted.forEach(r => {
       const isGoz = (r.x.type || 'ГОЗ') !== 'КОМ';
@@ -1182,12 +1184,13 @@ function renderZpMonth() {
         '<td class="zl"><span class="clickable" onclick="openZpModal(\'' + r.x.id + '\')"><b>' + esc(r.x.num) + '</b></span></td>' +
         '<td class="zl">' + esc(r.x.contra || '—') + '</td>' +
         '<td><span class="type-badge ' + (isGoz ? 'goz">ГОЗ' : 'kom">КОМ') + '</span></td>' +
+        '<td class="dlcell">' + zpDlText(r.dl) + '</td>' +
         '<td class="dzpc">' + (r.isDzp ? zpFmt(r.x.dzp) : '—') + '</td>' +
         '<td class="' + restCls + '">' + zpFmt(r.rest) + '</td>' +
         '<td><b>' + zpFmt0(r.perM) + '</b></td>' +
         '</tr>';
     });
-    html += '<tr class="total"><td class="zl">Итого</td><td></td><td></td>' +
+    html += '<tr class="total"><td class="zl">Итого</td><td></td><td></td><td></td>' +
       '<td>' + zpFmt(sumDzp) + '</td><td class="' + sumPlanCls + '">' + zpFmt(sumRest) + '</td>' +
       '<td class="' + sumPlanCls + '">' + zpFmt0(sumPlan) + '</td></tr></tbody></table></div>';
   }
@@ -1228,7 +1231,7 @@ function zpExportTable() {
     const dt = new Date(now.getFullYear(), now.getMonth() + d, 1);
     months.push([dt.getFullYear(), dt.getMonth() + 1]);
   }
-  const rows = [['Договор', 'Контрагент', 'Тип', 'ФОТ план', 'Затрачено', 'ДЗП', 'Остаток', 'Мес. до срока'].concat(months.map(mm => zpMonthLabel(mm[0], mm[1])))];
+  const rows = [['Договор', 'Контрагент', 'Тип', 'Срок исполнения', 'ФОТ план', 'Затрачено', 'ДЗП', 'Остаток', 'Мес. до срока'].concat(months.map(mm => zpMonthLabel(mm[0], mm[1])))];
   const tot = { plan: 0, spent: 0, dzp: 0, rest: 0, cells: {} };
   sorted.forEach(x => {
     const dl = zpDeadline(x);
@@ -1238,7 +1241,7 @@ function zpExportTable() {
     const isDzp = zpIsDzp(x);
     tot.plan += x.plan; tot.spent += x.spent; tot.rest += rest;
     if (isDzp) tot.dzp += x.dzp;
-    const row = [x.num, x.contra || '', x.type || 'ГОЗ', zpNumCsv(x.plan), zpNumCsv(x.spent), isDzp ? zpNumCsv(x.dzp) : '', zpNumCsv(rest), ml === null ? '' : ml];
+    const row = [x.num, x.contra || '', x.type || 'ГОЗ', zpDlText(dl), zpNumCsv(x.plan), zpNumCsv(x.spent), isDzp ? zpNumCsv(x.dzp) : '', zpNumCsv(rest), ml === null ? '' : ml];
     months.forEach(mm => {
       const key = zpMonthKey(mm[0], mm[1]);
       const inWindow = ml !== null && ml > 0 && dl && key <= dl;
@@ -1249,7 +1252,7 @@ function zpExportTable() {
     });
     rows.push(row);
   });
-  rows.push(['Итого', '', '', zpNumCsv(tot.plan), zpNumCsv(tot.spent), zpNumCsv(tot.dzp), zpNumCsv(tot.rest), '']
+  rows.push(['Итого', '', '', '', zpNumCsv(tot.plan), zpNumCsv(tot.spent), zpNumCsv(tot.dzp), zpNumCsv(tot.rest), '']
     .concat(months.map(mm => zpNumCsv(tot.cells[zpMonthKey(mm[0], mm[1])] || 0))));
   const d = new Date();
   const p = n => (n < 10 ? '0' : '') + n;
@@ -1273,7 +1276,7 @@ function zpExportMonth() {
     const isDzp = zpIsDzp(x);
     const rest = zpRest(x);
     const perM = rest / ml;
-    data.push({ x: x, perM: perM, rest: rest, isDzp: isDzp });
+    data.push({ x: x, perM: perM, rest: rest, isDzp: isDzp, dl: dl });
     sumPlan += perM; sumRest += rest;
     if (isDzp) sumDzp += x.dzp;
   });
@@ -1284,11 +1287,11 @@ function zpExportMonth() {
     return String(a.x.num).localeCompare(String(b.x.num), 'ru', { numeric: true });
   });
   rows.push(['Сводка по месяцу', pick.value]);
-  rows.push(['Договор', 'Контрагент', 'Тип', 'ДЗП', 'Остаток', 'План на месяц']);
+  rows.push(['Договор', 'Контрагент', 'Тип', 'Срок исполнения', 'ДЗП', 'Остаток', 'План на месяц']);
   data.forEach(r => {
-    rows.push([r.x.num, r.x.contra || '', r.x.type || 'ГОЗ', r.isDzp ? zpNumCsv(r.x.dzp) : '', zpNumCsv(r.rest), zpNumCsv(r.perM)]);
+    rows.push([r.x.num, r.x.contra || '', r.x.type || 'ГОЗ', zpDlText(r.dl), r.isDzp ? zpNumCsv(r.x.dzp) : '', zpNumCsv(r.rest), zpNumCsv(r.perM)]);
   });
-  rows.push(['Итого', '', '', zpNumCsv(sumDzp), zpNumCsv(sumRest), zpNumCsv(sumPlan)]);
+  rows.push(['Итого', '', '', '', zpNumCsv(sumDzp), zpNumCsv(sumRest), zpNumCsv(sumPlan)]);
   zpCsvDownload('svod_mesyac_' + pick.value + '.csv', rows);
 }
 
