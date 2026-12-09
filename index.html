@@ -358,7 +358,7 @@
             <option value="all">все</option><option value="active">активные</option><option value="expired">срок истёк</option><option value="noterm">срок не определён</option>
           </select>
         </div>
-        <div><span class="small-lbl">Показано</span><div class="zfilter-note" id="zCount" style="padding:9px 0 0; font-size:13px; color:var(--muted)"></div></div>
+        <div><span class="small-lbl">Показано</span><div id="zCount" style="padding:9px 0 0; font-size:13px; color:var(--muted)"></div></div>
       </div>
       <div id="zpList"></div>
       <p class="note">Остаток считается автоматически: без ДЗП = план − затрачено; с ДЗП = план − затрачено − ДЗП. Записи с неопределённым сроком выделены жёлтой пунктирной рамкой — ФОТ по ним не распределяется (кроме ручного плана).</p>
@@ -377,7 +377,7 @@
       <label>Выберите месяц <input type="month" id="zpMonthPick" onchange="renderZpMonth()"></label>
       <div id="zpMonthInfo"></div>
     </div>
-    <p class="note">План на месяц считается по текущему остатку договоров: авто — до срока, пропорционально — с указанного месяца, вручную — введённые суммы.</p>
+    <p class="note">Показываются только договоры с планом на месяц больше нуля. План считается по текущему остатку: авто — до срока, пропорционально — с указанного месяца, вручную — введённые суммы.</p>
   </div>
 </div>
 
@@ -765,7 +765,7 @@ function addTask() {
     if (!who) { alert('Впишите исполнителя или выберите из списка'); return; }
   }
   const tasks = loadTasks();
-  tasks.unshift({ id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2,7), name: name, who: who, date: document.getElementById('tDate').value, status: 'в очередi', statusDate: new Date().toISOString(), createdAt: new Date().toISOString(), done: false });
+  tasks.unshift({ id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2,7), name: name, who: who, date: document.getElementById('tDate').value, status: 'в очереди', statusDate: new Date().toISOString(), createdAt: new Date().toISOString(), done: false });
   saveTasks(tasks); closeTaskModal(); render();
 }
 function delTask(i) { const tasks = loadTasks(); tasks.splice(i, 1); saveTasks(tasks); render(); }
@@ -1363,7 +1363,7 @@ function renderZpMonth() {
     const val = zpPlanMonth(x, pick.value);
     const ml = zpMonthsLeft(dl);
     const active = (dl && pick.value <= dl && ml !== null && ml > 0) || (mode === 'custom' && val > 0);
-    if (!active) return;
+    if (!active || val <= 0) return;
     const isDzp = zpIsDzp(x);
     const rest = zpRest(x);
     rows.push({ x: x, perM: val, rest: rest, isDzp: isDzp, dl: dl });
@@ -1385,7 +1385,7 @@ function renderZpMonth() {
     '</div>' +
     '<p style="font-size:13px; margin-bottom:8px">ФОТ остаток всего: <b class="' + sumPlanCls + '">' + zpFmt(sumRest) + '</b> · ДЗП (сумма по договорам с ДЗП): <b>' + zpFmt(sumDzp) + '</b></p>';
   if (!rows.length) {
-    html += '<p class="note">На этот месяц активных договоров нет</p>';
+    html += '<p class="note">На этот месяц нет договоров с планом больше нуля</p>';
   } else {
     html += '<div class="zp-wrap"><table class="zp-tbl"><thead><tr>' +
       '<th class="zl">Договор</th><th class="zl">Контрагент</th><th>Тип</th><th>Признак ДЗП</th><th>Срок</th><th>ДЗП</th><th>Остаток</th><th>План на месяц</th>' +
@@ -1496,14 +1496,14 @@ function zpExportMonth() {
     const val = zpPlanMonth(x, pick.value);
     const ml = zpMonthsLeft(dl);
     const active = (dl && pick.value <= dl && ml !== null && ml > 0) || (mode === 'custom' && val > 0);
-    if (!active) return;
+    if (!active || val <= 0) return;
     const isDzp = zpIsDzp(x);
     const rest = zpRest(x);
     data.push({ x: x, perM: val, rest: rest, isDzp: isDzp, dl: dl });
     sumPlan += val; sumRest += rest;
     if (isDzp) sumDzp += x.dzp;
   });
-  if (!data.length) { alert('На выбранный месяц нет активных договоров'); return; }
+  if (!data.length) { alert('На выбранный месяц нет договоров с планом больше нуля'); return; }
   data.sort((a, b) => {
     const ca = (a.x.contra || '').toLowerCase(), cb = (b.x.contra || '').toLowerCase();
     if (ca !== cb) return ca.localeCompare(cb, 'ru');
