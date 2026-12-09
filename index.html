@@ -206,6 +206,7 @@
   .dist-row input[type="month"] { flex: 1.2; margin-top: 0; padding: 7px; font-size: 13px; }
   .dist-row input[type="number"] { flex: 1; margin-top: 0; padding: 7px; font-size: 13px; }
   .dist-row .del { flex: none; }
+  .zfilter-note { font-size: 11px; color: var(--faint); text-align: center; margin: 4px 0 8px; }
 </style>
 </head>
 <body>
@@ -337,7 +338,28 @@
   </div>
   <div id="zpSecList">
     <div class="card">
-      <h3>Записи по договорам</h3>
+      <h3>Записи по договорам <button class="btn clear" onclick="zpClearFilters()">сбросить</button></h3>
+      <label style="margin-bottom:10px">Поиск <input type="text" id="zSearch" placeholder="Номер, контрагент, комментарий" oninput="renderZp()"></label>
+      <div class="filters">
+        <div><span class="small-lbl">Тип</span>
+          <select id="zFType" onchange="renderZp()">
+            <option value="all">все</option><option value="ГОЗ">ГОЗ</option><option value="КОМ">КОМ</option>
+          </select>
+        </div>
+        <div><span class="small-lbl">Признак ДЗП</span>
+          <select id="zFDzp" onchange="renderZp()">
+            <option value="all">все</option><option value="yes">с ДЗП</option><option value="no">без ДЗП</option>
+          </select>
+        </div>
+      </div>
+      <div class="filters">
+        <div><span class="small-lbl">Состояние</span>
+          <select id="zFStatus" onchange="renderZp()">
+            <option value="all">все</option><option value="active">активные</option><option value="expired">срок истёк</option><option value="noterm">срок не определён</option>
+          </select>
+        </div>
+        <div><span class="small-lbl">Показано</span><div class="zfilter-note" id="zCount" style="padding:9px 0 0; font-size:13px; color:var(--muted)"></div></div>
+      </div>
       <div id="zpList"></div>
       <p class="note">Остаток считается автоматически: без ДЗП = план − затрачено; с ДЗП = план − затрачено − ДЗП. Записи с неопределённым сроком выделены жёлтой пунктирной рамкой — ФОТ по ним не распределяется (кроме ручного плана).</p>
     </div>
@@ -743,7 +765,7 @@ function addTask() {
     if (!who) { alert('Впишите исполнителя или выберите из списка'); return; }
   }
   const tasks = loadTasks();
-  tasks.unshift({ id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2,7), name: name, who: who, date: document.getElementById('tDate').value, status: 'в очереди', statusDate: new Date().toISOString(), createdAt: new Date().toISOString(), done: false });
+  tasks.unshift({ id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2,7), name: name, who: who, date: document.getElementById('tDate').value, status: 'в очередi', statusDate: new Date().toISOString(), createdAt: new Date().toISOString(), done: false });
   saveTasks(tasks); closeTaskModal(); render();
 }
 function delTask(i) { const tasks = loadTasks(); tasks.splice(i, 1); saveTasks(tasks); render(); }
@@ -1151,6 +1173,46 @@ function zpDistSum(x) {
   return d.items.reduce((s, it) => s + (Number(it.v) || 0), 0);
 }
 
+// ===== поиск и фильтры карточек ЗП =====
+function zpClearFilters() {
+  document.getElementById('zSearch').value = '';
+  document.getElementById('zFType').value = 'all';
+  document.getElementById('zFDzp').value = 'all';
+  document.getElementById('zFStatus').value = 'all';
+  renderZp();
+}
+function zpFilterRecs(recs) {
+  const q = (document.getElementById('zSearch').value || '').trim().toLowerCase();
+  const fType = document.getElementById('zFType').value;
+  const fDzp = document.getElementById('zFDzp').value;
+  const fSt = document.getElementById('zFStatus').value;
+  return recs.filter(x => {
+    if (q) {
+      const hay = ((x.num || '') + ' ' + (x.contra || '') + ' ' + (x.comment || '')).toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    if (fType !== 'all' && (x.type || 'ГОЗ') !== fType) return false;
+    if (fDzp === 'yes' && !zpIsDzp(x)) return false;
+    if (fDzp === 'no' && zpIsDzp(x)) return false;
+    if (fSt === 'noterm' && !x.noTerm) return false;
+    if (fSt === 'active') {
+      if (x.noTerm) return false;
+      const dl = zpDeadline(x);
+      if (!dl) return false;
+      const ml = zpMonthsLeft(dl);
+      if (ml === null || ml <= 0) return false;
+    }
+    if (fSt === 'expired') {
+      if (x.noTerm) return false;
+      const dl = zpDeadline(x);
+      if (!dl) return false;
+      const ml = zpMonthsLeft(dl);
+      if (ml === null || ml > 0) return false;
+    }
+    return true;
+  });
+}
+
 let zpSub = 'list';
 function zpShowSub(sub) {
   zpSub = sub;
@@ -1170,46 +1232,54 @@ function renderZp() {
   const list = document.getElementById('zpList');
   if (!recs.length) {
     list.innerHTML = '<p class="note">Записей пока нет</p>';
+    document.getElementById('zCount').textContent = '';
   } else {
-    list.innerHTML = recs.map(x => {
-      const dl = zpDeadline(x);
-      const rest = zpRest(x);
-      const ml = zpMonthsLeft(dl);
-      const dlTxt = zpDlText(dl);
-      const dlNote = (x.payTerm && x.payDate) ? '<span style="font-size:10px; color:var(--faint)"> (' + x.payTerm + ' мес. с оплаты)</span>' : '';
-      const mode = (x.dist && x.dist.mode) || 'auto';
-      const planCur = zpPlanMonth(x, curKey);
-      const distSum = zpDistSum(x);
-      let planLine;
-      if (mode === 'custom') {
-        const filled = distSum >= rest - 0.005 && distSum <= rest + 0.005;
-        planLine = '<span class="manual-note' + (filled ? '' : ' unfilled') + '">Распределено вручную: <b>' + zpFmt(distSum) + '</b> из остатка <b>' + zpFmt(rest) + '</b>' +
-          (filled ? '' : ' · остаток не покрыт') + '</span>';
-        if (planCur > 0) planLine += '<span style="grid-column:1/-1">План на текущий месяц: <b>' + zpFmt(planCur) + '</b></span>';
-      } else if (planCur > 0) {
-        planLine = '<span style="grid-column:1/-1">План на месяц: <b>' + zpFmt(planCur) + '</b> <span style="font-size:10px; color:var(--faint)">(' + zpDistLabel(x) + ')</span></span>';
-      } else if (mode === 'prop' && x.dist && x.dist.start && planCur === 0 && dl && ml !== null && ml > 0) {
-        planLine = '<span class="manual-note">Распределение начнётся с <b>' + zpMonthLabel(parseInt(x.dist.start.slice(0,4),10), parseInt(x.dist.start.slice(5,7),10)) + '</b></span>';
-      } else {
-        planLine = '';
-      }
-      return '<div class="zrec' + (x.noTerm ? ' no-term' : '') + '">' +
-        '<div class="ztop"><div><span class="zname clickable" onclick="openZpModal(\'' + x.id + '\')">' + esc(x.num) + '</span>' +
-        '<div style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:6px; flex-wrap:wrap">' + esc(x.contra || '—') +
-        '<span class="type-badge ' + ((x.type === 'КОМ') ? 'kom">КОМ' : 'goz">ГОЗ') + '</span>' +
-        '<span class="dzp-badge ' + (zpIsDzp(x) ? 'yes">с ДЗП' : 'no">без ДЗП') + '</span></div></div>' +
-        '<div><button class="del" title="Удалить" onclick="delZp(\'' + x.id + '\')">✕</button></div></div>' +
-        '<div class="zgrid">' +
-        '<span>Срок исполнения: <b>' + dlTxt + '</b>' + dlNote + '</span>' +
-        '<span>ФОТ план: <b>' + zpFmt(x.plan) + '</b></span>' +
-        '<span>ФОТ затрачено: <b>' + zpFmt(x.spent) + '</b></span>' +
-        '<span>ДЗП (н/и): <b>' + (zpIsDzp(x) ? zpFmt(x.dzp) : '—') + '</b></span>' +
-        '<span class="' + (rest < 0 ? 'neg' : '') + '">ФОТ остаток: <b>' + zpFmt(rest) + '</b></span>' +
-        '<span>Мес. до срока: <b>' + (ml === null ? '—' : ml) + '</b></span>' +
-        planLine +
-        (x.comment ? '<span class="cmnt" style="grid-column:1/-1">💬 ' + esc(x.comment) + '</span>' : '') +
-        '</div></div>';
-    }).join('');
+    const shown = zpFilterRecs(recs);
+    const countEl = document.getElementById('zCount');
+    countEl.textContent = shown.length === recs.length ? '' : ('показано: ' + shown.length + ' из ' + recs.length);
+    if (!shown.length) {
+      list.innerHTML = '<p class="note">По фильтру ничего не найдено</p>';
+    } else {
+      list.innerHTML = shown.map(x => {
+        const dl = zpDeadline(x);
+        const rest = zpRest(x);
+        const ml = zpMonthsLeft(dl);
+        const dlTxt = zpDlText(dl);
+        const dlNote = (x.payTerm && x.payDate) ? '<span style="font-size:10px; color:var(--faint)"> (' + x.payTerm + ' мес. с оплаты)</span>' : '';
+        const mode = (x.dist && x.dist.mode) || 'auto';
+        const planCur = zpPlanMonth(x, curKey);
+        const distSum = zpDistSum(x);
+        let planLine;
+        if (mode === 'custom') {
+          const filled = distSum >= rest - 0.005 && distSum <= rest + 0.005;
+          planLine = '<span class="manual-note' + (filled ? '' : ' unfilled') + '">Распределено вручную: <b>' + zpFmt(distSum) + '</b> из остатка <b>' + zpFmt(rest) + '</b>' +
+            (filled ? '' : ' · остаток не покрыт') + '</span>';
+          if (planCur > 0) planLine += '<span style="grid-column:1/-1">План на текущий месяц: <b>' + zpFmt(planCur) + '</b></span>';
+        } else if (planCur > 0) {
+          planLine = '<span style="grid-column:1/-1">План на месяц: <b>' + zpFmt(planCur) + '</b> <span style="font-size:10px; color:var(--faint)">(' + zpDistLabel(x) + ')</span></span>';
+        } else if (mode === 'prop' && x.dist && x.dist.start && dl && ml !== null && ml > 0) {
+          planLine = '<span class="manual-note">Распределение начнётся с <b>' + zpMonthLabel(parseInt(x.dist.start.slice(0,4),10), parseInt(x.dist.start.slice(5,7),10)) + '</b></span>';
+        } else {
+          planLine = '';
+        }
+        return '<div class="zrec' + (x.noTerm ? ' no-term' : '') + '">' +
+          '<div class="ztop"><div><span class="zname clickable" onclick="openZpModal(\'' + x.id + '\')">' + esc(x.num) + '</span>' +
+          '<div style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:6px; flex-wrap:wrap">' + esc(x.contra || '—') +
+          '<span class="type-badge ' + ((x.type === 'КОМ') ? 'kom">КОМ' : 'goz">ГОЗ') + '</span>' +
+          '<span class="dzp-badge ' + (zpIsDzp(x) ? 'yes">с ДЗП' : 'no">без ДЗП') + '</span></div></div>' +
+          '<div><button class="del" title="Удалить" onclick="delZp(\'' + x.id + '\')">✕</button></div></div>' +
+          '<div class="zgrid">' +
+          '<span>Срок исполнения: <b>' + dlTxt + '</b>' + dlNote + '</span>' +
+          '<span>ФОТ план: <b>' + zpFmt(x.plan) + '</b></span>' +
+          '<span>ФОТ затрачено: <b>' + zpFmt(x.spent) + '</b></span>' +
+          '<span>ДЗП (н/и): <b>' + (zpIsDzp(x) ? zpFmt(x.dzp) : '—') + '</b></span>' +
+          '<span class="' + (rest < 0 ? 'neg' : '') + '">ФОТ остаток: <b>' + zpFmt(rest) + '</b></span>' +
+          '<span>Мес. до срока: <b>' + (ml === null ? '—' : ml) + '</b></span>' +
+          planLine +
+          (x.comment ? '<span class="cmnt" style="grid-column:1/-1">💬 ' + esc(x.comment) + '</span>' : '') +
+          '</div></div>';
+      }).join('');
+    }
   }
   const tbl = document.getElementById('zpTable');
   if (!recs.length) { tbl.innerHTML = '<p class="note">Нет данных для таблицы</p>'; return; }
