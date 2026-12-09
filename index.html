@@ -902,10 +902,10 @@ function loadZp() {
   try { r = JSON.parse(localStorage.getItem('strazh_zp')) || []; } catch(e) { r = []; }
   let changed = false;
   r.forEach(x => { if (!x.id) { x.id = 'z' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); changed = true; } });
-  if (changed) saveZp(r);
+  if (changed) zpSaveStore(r);
   return r;
 }
-function saveZp(r) { localStorage.setItem('strazh_zp', JSON.stringify(r)); }
+function zpSaveStore(r) { localStorage.setItem('strazh_zp', JSON.stringify(r)); }
 
 let zEditingId = null;
 function openZpModal(id) {
@@ -942,7 +942,7 @@ function saveZp() {
     rec.id = 'z' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
     r.unshift(rec);
   }
-  saveZp(r); closeZpModal(); renderZp();
+  zpSaveStore(r); closeZpModal(); renderZp();
 }
 function delZp(id) {
   const r = loadZp();
