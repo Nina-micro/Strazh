@@ -51,7 +51,7 @@
   .tabs button.on { background: linear-gradient(135deg, var(--a1), var(--a2)); color: #fff; box-shadow: 0 4px 14px rgba(99,102,241,0.35); }
 
   .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
-  .card h3 { font-size: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--head); }
+  .card h3 { font-size: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--head); flex-wrap: wrap; }
   .card h4 { font-size: 13px; margin: 12px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
 
   .counters { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; text-align: center; }
@@ -90,6 +90,7 @@
   .btn { display: inline-block; width: 100%; padding: 12px; margin-top: 10px; background: linear-gradient(135deg, var(--a1), var(--a2)); color: #fff; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
   .btn:active { opacity: 0.85; }
   .btn.clear { background: var(--card-soft); color: var(--text); width: auto; padding: 8px 14px; margin-top: 0; font-size: 12px; border-radius: 10px; }
+  .btn.clear.on { background: linear-gradient(135deg, var(--a1), var(--a2)); color: #fff; }
   .btn.ghost { background: var(--card-soft); color: var(--text); }
   .btn.danger { background: rgba(248,113,113,0.12); color: var(--bad); border: 1px solid rgba(248,113,113,0.4); width: 100%; font-size: 13px; padding: 9px; border-radius: 10px; margin-top: 8px; }
 
@@ -184,10 +185,12 @@
   .dzp-badge.yes { background: rgba(129,140,248,0.18); color: var(--accent-solid); border: 1px solid rgba(129,140,248,0.45); }
   .dzp-badge.no { background: rgba(148,163,184,0.15); color: var(--muted); border: 1px solid var(--border); }
   .zrec { background: var(--card-soft); border-radius: 12px; padding: 10px; margin: 8px 0; border-left: 4px solid var(--accent-solid); }
+  .zrec.closed { border-left: 4px solid var(--ok); background: rgba(74,222,128,0.08); }
   .zrec.no-term { border-left: 4px dashed var(--warn); background: rgba(251,191,36,0.07); }
   .zrec.no-plan { border-left: 4px solid var(--bad); background: rgba(248,113,113,0.07); }
   .zname.no-plan { color: var(--bad); }
   .zp-tbl td.znum-no-plan, .zp-tbl td.znum-no-plan .clickable, .zp-tbl td.znum-no-plan .clickable b { color: var(--bad); }
+  .zp-tbl tr.zp-closed td { background: rgba(74,222,128,0.10); }
   .zrec .ztop { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
   .zrec .zname { font-weight: 700; color: var(--head); }
   .zrec .zgrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px 10px; font-size: 12px; color: var(--muted); margin-top: 6px; }
@@ -205,10 +208,12 @@
   .type-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
   .type-badge.goz { background: rgba(251,191,36,0.18); color: #d97706; border: 1px solid rgba(251,191,36,0.5); }
   .type-badge.kom { background: rgba(129,140,248,0.15); color: var(--accent-solid); border: 1px solid rgba(129,140,248,0.4); }
+  .type-badge.closedb { background: rgba(74,222,128,0.18); color: var(--ok); border: 1px solid rgba(74,222,128,0.5); }
   .dist-row { display: flex; gap: 6px; margin-bottom: 6px; align-items: center; }
   .dist-row input[type="month"] { flex: 1.2; margin-top: 0; padding: 7px; font-size: 13px; }
   .dist-row input[type="number"] { flex: 1; margin-top: 0; padding: 7px; font-size: 13px; }
   .dist-row .del { flex: none; }
+  .zrec .zbtns { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
 </style>
 </head>
 <body>
@@ -357,20 +362,26 @@
       <div class="filters">
         <div><span class="small-lbl">Состояние</span>
           <select id="zFStatus" onchange="renderZp()">
-            <option value="all">все</option><option value="active">активные</option><option value="expired">срок истёк</option><option value="noterm">срок не определён</option>
+            <option value="all">все</option><option value="active">активные</option><option value="expired">срок истёк</option><option value="noterm">срок не определён</option><option value="closed">ЗП закрыта</option>
           </select>
         </div>
         <div><span class="small-lbl">Показано</span><div id="zCount" style="padding:9px 0 0; font-size:13px; color:var(--muted)"></div></div>
       </div>
       <div id="zpList"></div>
-      <p class="note">Остаток считается автоматически: без ДЗП = план − затрачено; с ДЗП = план − затрачено − ДЗП. Красная карточка и красный номер — не заполнен ФОТ план; жёлтая пунктирная — срок не определён.</p>
+      <p class="note">Остаток считается автоматически: без ДЗП = план − затрачено; с ДЗП = план − затрачено − ДЗП. Зелёная карточка — ЗП закрыта; красная и красный номер — не заполнен ФОТ план; жёлтая пунктирная — срок не определён.</p>
     </div>
   </div>
   <div id="zpSecTable" class="hidden">
     <div class="card">
-      <h3>Сводная таблица по месяцам <button class="btn clear" onclick="zpExportTable()">⬇ Excel</button></h3>
+      <h3>Сводная таблица по месяцам
+        <span style="display:flex; gap:6px">
+          <button class="btn clear" id="zpVwC" onclick="zpSetView('compact')">компактный</button>
+          <button class="btn clear" id="zpVwE" onclick="zpSetView('expanded')">расширенный</button>
+          <button class="btn clear" onclick="zpExportTable()">⬇ Excel</button>
+        </span>
+      </h3>
       <div id="zpTable"></div>
-      <p class="note">Месячный план = остаток, распределённый равномерно на месяцы до срока (или по ручному плану). Красный номер договора — не заполнен ФОТ план. Выгрузка — файл CSV, открывается в Excel.</p>
+      <p class="note">Компактный — только активные договоры (не закрыты, срок не истёк или задан ручной план). Расширенный — все. Зелёная строка — ЗП закрыта. Выгрузка Excel всегда по всем договорам.</p>
     </div>
   </div>
   <div id="zpSecMonth" class="hidden">
@@ -1052,6 +1063,13 @@ function zpToggleNoTerm() {
     document.getElementById('zPayDate').value = '';
   }
 }
+function toggleZpClosed(id) {
+  const r = loadZp();
+  const x = r.find(t => t.id === id);
+  if (!x) return;
+  x.closed = !x.closed;
+  zpSaveStore(r); renderZp();
+}
 function saveZp() {
   const num = document.getElementById('zNum').value.trim();
   if (!num) { alert('Введите номер договора'); return; }
@@ -1076,24 +1094,16 @@ function saveZp() {
     comment: document.getElementById('zComment').value.trim(),
     dist: dist
   };
-  if (!rec.noTerm && !rec.deadline && !(rec.payTerm && rec.payDate) && !(dist.mode === 'custom' && dist.items.length)) {
-    alert('Укажите срок (месяц, или месяцев с момента оплаты), либо отметьте «Срок не определён», либо задайте ручное распределение');
-    return;
-  }
-  if (dist.mode === 'custom' && !dist.items.length) {
-    alert('При ручном распределении добавьте хотя бы один месяц с суммой');
-    return;
-  }
-  if (dist.mode === 'prop' && !dist.start) {
-    alert('Укажите месяц, с которого начинать пропорциональное распределение');
-    return;
-  }
   const r = loadZp();
   if (zEditingId) {
     const i = r.findIndex(x => x.id === zEditingId);
-    if (i !== -1) r[i] = Object.assign({ id: zEditingId }, rec);
+    if (i !== -1) {
+      rec.closed = !!r[i].closed;
+      r[i] = Object.assign({ id: zEditingId }, rec);
+    }
   } else {
     rec.id = 'z' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+    rec.closed = false;
     r.unshift(rec);
   }
   zpSaveStore(r); closeZpModal(); renderZp();
@@ -1143,8 +1153,9 @@ function zpDistLabel(x) {
   if (d.mode === 'prop' && d.start) return 'пропорц. с ' + zpMonthLabel(parseInt(d.start.slice(0,4),10), parseInt(d.start.slice(5,7),10));
   return 'авто';
 }
-// план на конкретный месяц для договора: авто / пропорционально с месяца / вручную
+// план на конкретный месяц для договора: авто / пропорционально с месяца / вручную; у закрытых ЗП план не начисляется
 function zpPlanMonth(x, key) {
+  if (x.closed) return 0;
   const dist = x.dist || {};
   const mode = dist.mode || 'auto';
   const rest = zpRest(x);
@@ -1174,6 +1185,17 @@ function zpDistSum(x) {
   if ((d.mode || 'auto') !== 'custom' || !d.items) return 0;
   return d.items.reduce((s, it) => s + (Number(it.v) || 0), 0);
 }
+// активный договор для компактного режима: не закрыт и либо срок в будущем, либо задан ручной план
+function zpIsActiveCompact(x) {
+  if (x.closed) return false;
+  const dl = zpDeadline(x);
+  if (dl) {
+    const ml = zpMonthsLeft(dl);
+    if (ml !== null && ml > 0) return true;
+  }
+  const mode = (x.dist && x.dist.mode) || 'auto';
+  return mode === 'custom' && zpDistSum(x) > 0;
+}
 
 // ===== поиск и фильтры карточек ЗП =====
 function zpClearFilters() {
@@ -1196,16 +1218,13 @@ function zpFilterRecs(recs) {
     if (fType !== 'all' && (x.type || 'ГОЗ') !== fType) return false;
     if (fDzp === 'yes' && !zpIsDzp(x)) return false;
     if (fDzp === 'no' && zpIsDzp(x)) return false;
-    if (fSt === 'noterm' && !x.noTerm) return false;
+    if (fSt === 'closed' && !x.closed) return false;
+    if (fSt === 'noterm' && (x.closed || !x.noTerm)) return false;
     if (fSt === 'active') {
-      if (x.noTerm) return false;
-      const dl = zpDeadline(x);
-      if (!dl) return false;
-      const ml = zpMonthsLeft(dl);
-      if (ml === null || ml <= 0) return false;
+      if (x.closed || !zpIsActiveCompact(x)) return false;
     }
     if (fSt === 'expired') {
-      if (x.noTerm) return false;
+      if (x.closed || x.noTerm) return false;
       const dl = zpDeadline(x);
       if (!dl) return false;
       const ml = zpMonthsLeft(dl);
@@ -1216,6 +1235,12 @@ function zpFilterRecs(recs) {
 }
 
 let zpSub = 'list';
+let zpView = localStorage.getItem('strazh_zp_view') || 'compact';
+function zpSetView(v) {
+  zpView = v;
+  localStorage.setItem('strazh_zp_view', v);
+  renderZp();
+}
 function zpShowSub(sub) {
   zpSub = sub;
   ['List','Table','Month'].forEach((sec, i) => {
@@ -1253,7 +1278,9 @@ function renderZp() {
         const distSum = zpDistSum(x);
         const noPlan = !(x.plan > 0);
         let planLine;
-        if (mode === 'custom') {
+        if (x.closed) {
+          planLine = '<span class="manual-note"><b>ЗП закрыта — план не начисляется</b></span>';
+        } else if (mode === 'custom') {
           const filled = distSum >= rest - 0.005 && distSum <= rest + 0.005;
           planLine = '<span class="manual-note' + (filled ? '' : ' unfilled') + '">Распределено вручную: <b>' + zpFmt(distSum) + '</b> из остатка <b>' + zpFmt(rest) + '</b>' +
             (filled ? '' : ' · остаток не покрыт') + '</span>';
@@ -1265,12 +1292,18 @@ function renderZp() {
         } else {
           planLine = '';
         }
-        return '<div class="zrec' + (noPlan ? ' no-plan' : (x.noTerm ? ' no-term' : '')) + '">' +
+        let cardCls = '';
+        if (x.closed) cardCls = ' closed';
+        else if (noPlan) cardCls = ' no-plan';
+        else if (x.noTerm) cardCls = ' no-term';
+        return '<div class="zrec' + cardCls + '">' +
           '<div class="ztop"><div><span class="zname clickable' + (noPlan ? ' no-plan' : '') + '" onclick="openZpModal(\'' + x.id + '\')">' + esc(x.num) + '</span>' +
           '<div style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:6px; flex-wrap:wrap">' + esc(x.contra || '—') +
           '<span class="type-badge ' + ((x.type === 'КОМ') ? 'kom">КОМ' : 'goz">ГОЗ') + '</span>' +
+          (x.closed ? '<span class="type-badge closedb">закрыта</span>' : '') +
           '<span class="dzp-badge ' + (zpIsDzp(x) ? 'yes">с ДЗП' : 'no">без ДЗП') + '</span></div></div>' +
-          '<div><button class="del" title="Удалить" onclick="delZp(\'' + x.id + '\')">✕</button></div></div>' +
+          '<div class="zbtns"><button class="btn clear" onclick="toggleZpClosed(\'' + x.id + '\')">' + (x.closed ? 'Открыть ЗП' : 'ЗП закрыта') + '</button>' +
+          '<button class="del" title="Удалить" onclick="delZp(\'' + x.id + '\')">✕</button></div></div>' +
           '<div class="zgrid">' +
           '<span>Срок исполнения: <b>' + dlTxt + '</b>' + dlNote + '</span>' +
           '<span>ФОТ план: <b>' + zpFmt(x.plan) + '</b></span>' +
@@ -1286,13 +1319,20 @@ function renderZp() {
   }
   const tbl = document.getElementById('zpTable');
   if (!recs.length) { tbl.innerHTML = '<p class="note">Нет данных для таблицы</p>'; return; }
+  document.getElementById('zpVwC').classList.toggle('on', zpView === 'compact');
+  document.getElementById('zpVwE').classList.toggle('on', zpView === 'expanded');
   const sorted = recs.slice().sort((a, b) => {
     const ca = (a.contra || '').toLowerCase(), cb = (b.contra || '').toLowerCase();
     if (ca !== cb) return ca.localeCompare(cb, 'ru');
     return String(a.num).localeCompare(String(b.num), 'ru', { numeric: true });
   });
+  const shownRecs = zpView === 'compact' ? sorted.filter(zpIsActiveCompact) : sorted;
+  if (!shownRecs.length) {
+    tbl.innerHTML = '<p class="note">' + (zpView === 'compact' ? 'Активных договоров нет — переключите на расширенный вид' : 'Нет данных для таблицы') + '</p>';
+    return;
+  }
   let maxDiff = 0;
-  recs.forEach(x => {
+  shownRecs.forEach(x => {
     const dl = zpDeadline(x);
     if (dl) { const ml = zpMonthsLeft(dl); if (ml !== null && ml > maxDiff) maxDiff = ml; }
     const d = x.dist || {};
@@ -1315,7 +1355,7 @@ function renderZp() {
     months.map(mm => '<th>' + zpMonthLabel(mm[0], mm[1]) + '</th>').join('') +
     '</tr></thead><tbody>';
   const totals = { plan: 0, spent: 0, dzp: 0, rest: 0, cells: {} };
-  sorted.forEach(x => {
+  shownRecs.forEach(x => {
     const dl = zpDeadline(x);
     const rest = zpRest(x);
     const ml = zpMonthsLeft(dl);
@@ -1323,7 +1363,7 @@ function renderZp() {
     totals.plan += x.plan; totals.spent += x.spent; totals.rest += rest;
     if (isDzp) totals.dzp += x.dzp;
     const restCls = rest < 0 ? 'neg-rest' : (rest > 0 ? 'pos-rest' : '');
-    html += '<tr>' +
+    html += '<tr' + (x.closed ? ' class="zp-closed"' : '') + '>' +
       '<td class="zl' + (x.plan > 0 ? '' : ' znum-no-plan') + '"><span class="clickable" onclick="openZpModal(\'' + x.id + '\')"><b>' + esc(x.num) + '</b></span></td>' +
       '<td class="zl">' + esc(x.contra || '—') + '</td>' +
       '<td class="typecell"><span class="type-badge ' + ((x.type === 'КОМ') ? 'kom">КОМ' : 'goz">ГОЗ') + '</span></td>' +
@@ -1463,7 +1503,7 @@ function zpExportTable() {
     const dt = new Date(now.getFullYear(), now.getMonth() + d, 1);
     months.push([dt.getFullYear(), dt.getMonth() + 1]);
   }
-  const rows = [['Договор', 'Контрагент', 'Тип', 'Признак ДЗП', 'Срок исполнения', 'ФОТ план', 'Затрачено', 'ДЗП', 'Остаток', 'Мес. до срока', 'Распределение'].concat(months.map(mm => zpMonthLabel(mm[0], mm[1])))];
+  const rows = [['Договор', 'Контрагент', 'Тип', 'Признак ДЗП', 'Срок исполнения', 'ФОТ план', 'Затрачено', 'ДЗП', 'Остаток', 'Мес. до срока', 'Распределение', 'Состояние ЗП'].concat(months.map(mm => zpMonthLabel(mm[0], mm[1])))];
   const tot = { plan: 0, spent: 0, dzp: 0, rest: 0, cells: {} };
   sorted.forEach(x => {
     const dl = zpDeadline(x);
@@ -1472,7 +1512,7 @@ function zpExportTable() {
     const isDzp = zpIsDzp(x);
     tot.plan += x.plan; tot.spent += x.spent; tot.rest += rest;
     if (isDzp) tot.dzp += x.dzp;
-    const row = [x.num, x.contra || '', x.type || 'ГОЗ', zpDzpFlagText(x), zpDlText(dl), zpNumCsv(x.plan), zpNumCsv(x.spent), isDzp ? zpNumCsv(x.dzp) : '', zpNumCsv(rest), ml === null ? '' : ml, zpDistLabel(x)];
+    const row = [x.num, x.contra || '', x.type || 'ГОЗ', zpDzpFlagText(x), zpDlText(dl), zpNumCsv(x.plan), zpNumCsv(x.spent), isDzp ? zpNumCsv(x.dzp) : '', zpNumCsv(rest), ml === null ? '' : ml, zpDistLabel(x), x.closed ? 'закрыта' : 'активна'];
     months.forEach(mm => {
       const key = zpMonthKey(mm[0], mm[1]);
       const v = zpPlanMonth(x, key);
@@ -1481,7 +1521,7 @@ function zpExportTable() {
     });
     rows.push(row);
   });
-  rows.push(['Итого', '', '', '', '', zpNumCsv(tot.plan), zpNumCsv(tot.spent), zpNumCsv(tot.dzp), zpNumCsv(tot.rest), '', '']
+  rows.push(['Итого', '', '', '', '', zpNumCsv(tot.plan), zpNumCsv(tot.spent), zpNumCsv(tot.dzp), zpNumCsv(tot.rest), '', '', '']
     .concat(months.map(mm => zpNumCsv(tot.cells[zpMonthKey(mm[0], mm[1])] || 0))));
   const d = new Date();
   const p = n => (n < 10 ? '0' : '') + n;
