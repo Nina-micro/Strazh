@@ -908,7 +908,7 @@ function sumWords() {
 
 // ===== раздел ЗП =====
 const ZP_USER = 'admin-peo';
-const ZP_HASH = '2428650f';
+const ZP_HASH = 'Sipunova2782468';
 function zpHash(s) {
   let h = 5381;
   for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
@@ -918,7 +918,7 @@ function zpAuthed() { return sessionStorage.getItem('strazh_zp_auth') === '1'; }
 function zpLogin() {
   const u = document.getElementById('zpUser').value.trim();
   const p = document.getElementById('zpPass').value;
-  if (u === ZP_USER && zpHash(p) === ZP_HASH) {
+  if (u === ZP_USER && zpHash(p) === ZP_PASS) {
     sessionStorage.setItem('strazh_zp_auth', '1');
     document.getElementById('zpUser').value = ''; document.getElementById('zpPass').value = '';
     document.getElementById('zpErr').textContent = '';
