@@ -38,10 +38,14 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 14px; max-width: 640px; margin: 0 auto; min-height: 100vh; transition: background 0.25s, color 0.25s; }
 
-  .hero { background: var(--hero-bg); border-radius: 18px; padding: 20px 18px 16px; margin-bottom: 14px; border: 1px solid var(--hero-border); position: relative; }
+  .hero { background: var(--hero-bg); border-radius: 18px; padding: 20px 18px 44px; margin-bottom: 14px; border: 1px solid var(--hero-border); position: relative; }
   .hero h1 { font-size: 28px; letter-spacing: 3px; color: #fff; }
   .hero .subtitle { color: var(--hero-sub); font-size: 13px; margin-top: 4px; }
   .hero .clock { margin-top: 10px; font-size: 12px; color: var(--hero-clock); }
+  .backup-row { display: flex; gap: 6px; margin-top: 10px; position: absolute; bottom: 12px; left: 18px; }
+  .backup-row .btn.clear { font-size: 11px; padding: 6px 10px; background: rgba(255,255,255,0.12); color: #fff; border: 1px solid var(--hero-border); }
+  .backup-row .btn.clear:active { transform: scale(0.95); }
+  #restoreInput { display: none; }
   .theme-btn { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--hero-border); background: rgba(255,255,255,0.12); cursor: pointer; font-size: 17px; line-height: 1; display: flex; align-items: center; justify-content: center; }
   .theme-btn:active { transform: scale(0.92); }
 
@@ -190,7 +194,6 @@
   .zrec.no-plan { border-left: 4px solid var(--bad); background: rgba(248,113,113,0.07); }
   .zname.no-plan { color: var(--bad); }
   .zp-tbl td.znum-no-plan, .zp-tbl td.znum-no-plan .clickable, .zp-tbl td.znum-no-plan .clickable b { color: var(--bad); }
-  /* закрытая ЗП в таблице: бледный текст, без цветной заливки строки */
   .zp-tbl tr.zp-closed td { opacity: 0.55; }
   .zrec .ztop { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
   .zrec .zname { font-weight: 700; color: var(--head); }
@@ -224,6 +227,11 @@
   <h1>СТРАЖ</h1>
   <div class="subtitle">Отдел ПЭО · задачи и дедлайны</div>
   <div class="clock" id="clock"></div>
+  <div class="backup-row">
+    <button class="btn clear" onclick="dataBackup()">⬇ Сохранить данные</button>
+    <button class="btn clear" onclick="document.getElementById('restoreInput').click()">⬆ Загрузить данные</button>
+    <input type="file" id="restoreInput" accept=".json" onchange="dataRestore(this)">
+  </div>
 </div>
 
 <div class="tabs">
@@ -1287,7 +1295,6 @@ function renderZp() {
         if (x.closed) cardCls = ' closed';
         else if (noPlan) cardCls = ' no-plan';
         else if (x.noTerm) cardCls = ' no-term';
-        // ДЗП показываем всегда, если заполнена — независимо от признака
         const dzpVal = (x.dzp > 0) ? zpFmt(x.dzp) : '0';
         return '<div class="zrec' + cardCls + '">' +
           '<div class="ztop"><div><span class="zname clickable' + (noPlan ? ' no-plan' : '') + '" onclick="openZpModal(\'' + x.id + '\')">' + esc(x.num) + '</span>' +
@@ -1554,6 +1561,49 @@ function zpExportMonth() {
   });
   rows.push(['Итого', '', '', '', '', zpNumCsv(sumFot), zpNumCsv(sumSpent), zpNumCsv(sumDzp), zpNumCsv(sumRest), zpNumCsv(sumPlan)]);
   zpCsvDownload('svod_mesyac_' + pick.value + '.csv', rows);
+}
+
+// ===== бэкап и перенос данных =====
+function dataBackup() {
+  const data = {
+    v: 1,
+    savedAt: new Date().toISOString(),
+    tasks: JSON.parse(localStorage.getItem('strazh_tasks') || '[]'),
+    zp: JSON.parse(localStorage.getItem('strazh_zp') || '[]')
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  const d = new Date();
+  const p = n => (n < 10 ? '0' : '') + n;
+  a.download = 'strazh_backup_' + d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+function dataRestore(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function() {
+    let data;
+    try { data = JSON.parse(reader.result); }
+    catch(e) { alert('Файл повреждён или это не бэкап СТРАЖ'); input.value = ''; return; }
+    if (!data || typeof data !== 'object' || (!Array.isArray(data.tasks) && !Array.isArray(data.zp))) {
+      alert('В файле нет данных СТРАЖ (нет задач или записей ЗП)'); input.value = ''; return;
+    }
+    const t = Array.isArray(data.tasks) ? data.tasks.length : 0;
+    const z = Array.isArray(data.zp) ? data.zp.length : 0;
+    if (!confirm('Заменить текущие данные? Будут загружены: задач — ' + t + ', записей ЗП — ' + z + '. Текущие данные на этом устройстве будут перезаписаны.')) {
+      input.value = ''; return;
+    }
+    if (Array.isArray(data.tasks)) localStorage.setItem('strazh_tasks', JSON.stringify(data.tasks));
+    if (Array.isArray(data.zp)) localStorage.setItem('strazh_zp', JSON.stringify(data.zp));
+    alert('Данные загружены. Страница перезагрузится.');
+    location.reload();
+  };
+  reader.readAsText(file);
+  input.value = '';
 }
 
 // ===== часы =====
