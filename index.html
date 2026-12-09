@@ -190,7 +190,8 @@
   .zrec.no-plan { border-left: 4px solid var(--bad); background: rgba(248,113,113,0.07); }
   .zname.no-plan { color: var(--bad); }
   .zp-tbl td.znum-no-plan, .zp-tbl td.znum-no-plan .clickable, .zp-tbl td.znum-no-plan .clickable b { color: var(--bad); }
-  .zp-tbl tr.zp-closed td { background: rgba(74,222,128,0.10); }
+  /* закрытая ЗП в таблице: бледный текст, без цветной заливки строки */
+  .zp-tbl tr.zp-closed td { opacity: 0.55; }
   .zrec .ztop { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
   .zrec .zname { font-weight: 700; color: var(--head); }
   .zrec .zgrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px 10px; font-size: 12px; color: var(--muted); margin-top: 6px; }
@@ -368,7 +369,7 @@
         <div><span class="small-lbl">Показано</span><div id="zCount" style="padding:9px 0 0; font-size:13px; color:var(--muted)"></div></div>
       </div>
       <div id="zpList"></div>
-      <p class="note">Остаток считается автоматически: без ДЗП = план − затрачено; с ДЗП = план − затрачено − ДЗП. Зелёная карточка — ЗП закрыта; красная и красный номер — не заполнен ФОТ план; жёлтая пунктирная — срок не определён.</p>
+      <p class="note">Остаток считается автоматически: без ДЗП = план − затрачено; с ДЗП = план − затрачено − ДЗП. Бледно-зелёная карточка — ЗП закрыта; красная и красный номер — не заполнен ФОТ план; жёлтая пунктирная — срок не определён.</p>
     </div>
   </div>
   <div id="zpSecTable" class="hidden">
@@ -381,7 +382,7 @@
         </span>
       </h3>
       <div id="zpTable"></div>
-      <p class="note">Компактный — только активные договоры (не закрыты, срок не истёк или задан ручной план). Расширенный — все. Зелёная строка — ЗП закрыта. Выгрузка Excel всегда по всем договорам.</p>
+      <p class="note">Компактный — только активные договоры. Расширенный — все; закрытая ЗП показана бледным текстом, без заливки. Выгрузка Excel всегда по всем договорам.</p>
     </div>
   </div>
   <div id="zpSecMonth" class="hidden">
@@ -1153,7 +1154,7 @@ function zpDistLabel(x) {
   if (d.mode === 'prop' && d.start) return 'пропорц. с ' + zpMonthLabel(parseInt(d.start.slice(0,4),10), parseInt(d.start.slice(5,7),10));
   return 'авто';
 }
-// план на конкретный месяц для договора: авто / пропорционально с месяца / вручную; у закрытых ЗП план не начисляется
+// план на конкретный месяц: авто / пропорционально с месяца / вручную; у закрытых ЗП план не начисляется
 function zpPlanMonth(x, key) {
   if (x.closed) return 0;
   const dist = x.dist || {};
