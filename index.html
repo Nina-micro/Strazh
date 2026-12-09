@@ -691,12 +691,6 @@ function delTaskFromEdit() {
   if (i !== -1) { tasks.splice(i, 1); saveTasks(tasks); render(); }
 }
 
-buildWhoSelect();
-render();
-const savedTab = localStorage.getItem('strazh_tab');
-if (savedTab && ['tasks', 'cal', 'calc', 'doc'].includes(savedTab)) showTab(savedTab);
-renderCal();
-
 // ===== календарь =====
 const MONTHS = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
 let calYear, calMonth, calSel = null;
@@ -863,6 +857,13 @@ function tick() {
     p(d.getDate()) + '.' + p(d.getMonth()+1) + '.' + d.getFullYear() + ' · ' + p(d.getHours()) + ':' + p(d.getMinutes());
 }
 tick(); setInterval(tick, 30000);
+
+// ===== запуск: после всех объявлений =====
+buildWhoSelect();
+render();
+const savedTab = localStorage.getItem('strazh_tab');
+if (savedTab && ['tasks', 'cal', 'calc', 'doc'].includes(savedTab)) showTab(savedTab);
+renderCal();
 </script>
 </body>
 </html>
