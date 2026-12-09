@@ -303,24 +303,14 @@
 </div>
 
 <div id="secZp" class="hidden">
-  <div id="zpLogin" class="card" style="max-width:360px; margin:40px auto; text-align:center;">
-    <div class="ico" style="font-size:40px;">🔒</div>
-    <h3 style="justify-content:center;">Раздел «ЗП»</h3>
-    <label>Логин <input type="text" id="zpUser" autocomplete="off"></label>
-    <label>Пароль <input type="password" id="zpPass" autocomplete="off"></label>
-    <button class="btn" onclick="zpLogin()">Войти</button>
-    <p class="note" id="zpErr" style="color:var(--bad)"></p>
+  <div class="card">
+    <h3>Записи по договорам</h3>
+    <div id="zpList"></div>
   </div>
-  <div id="zpContent" class="hidden">
-    <div class="card">
-      <h3>Записи по договорам <button class="btn clear" onclick="zpLock()">🔒 выйти</button></h3>
-      <div id="zpList"></div>
-    </div>
-    <div class="card">
-      <h3>Сводная таблица по месяцам</h3>
-      <div id="zpTable"></div>
-      <p class="note">Месячный план = ФОТ остаток, распределённый равномерно на месяцы до срока исполнения. Значения в таблице округлены до рублей.</p>
-    </div>
+  <div class="card">
+    <h3>Сводная таблица по месяцам</h3>
+    <div id="zpTable"></div>
+    <p class="note">Месячный план = ФОТ остаток, распределённый равномерно на месяцы до срока исполнения. Значения в таблице округлены до рублей.</p>
   </div>
 </div>
 
@@ -906,24 +896,7 @@ function sumWords() {
     '<p style="font-size:13px; line-height:1.6">' + sumInWords(s) + ', в том числе НДС 22% — ' + sumInWords(nds) + '</p>';
 }
 
-// ===== раздел ЗП =====
-const ZP_USER = 'admin-peo';
-const ZP_PASS = 'Sipunova2782468';
-function zpAuthed() { return sessionStorage.getItem('strazh_zp_auth') === '1'; }
-function zpLogin() {
-  const u = document.getElementById('zpUser').value.trim();
-  const p = document.getElementById('zpPass').value;
-  if (u === ZP_USER && p === ZP_PASS) {
-    sessionStorage.setItem('strazh_zp_auth', '1');
-    document.getElementById('zpUser').value = ''; document.getElementById('zpPass').value = '';
-    document.getElementById('zpErr').textContent = '';
-    renderZp();
-  } else {
-    document.getElementById('zpErr').textContent = 'Неверный логин или пароль';
-  }
-}
-function zpLock() { sessionStorage.removeItem('strazh_zp_auth'); renderZp(); }
-
+// ===== раздел ЗП (без входа) =====
 function loadZp() {
   let r = [];
   try { r = JSON.parse(localStorage.getItem('strazh_zp')) || []; } catch(e) { r = []; }
@@ -936,7 +909,6 @@ function saveZp(r) { localStorage.setItem('strazh_zp', JSON.stringify(r)); }
 
 let zEditingId = null;
 function openZpModal(id) {
-  if (!zpAuthed()) { alert('Сначала войдите в раздел «ЗП»'); return; }
   closeStatusMenu();
   const rec = id ? loadZp().find(x => x.id === id) : null;
   zEditingId = rec ? rec.id : null;
@@ -993,10 +965,6 @@ function zpMonthLabel(y, m) { return ['янв','фев','мар','апр','ма�
 function zpMonthKey(y, m) { return y + '-' + (m < 10 ? '0' : '') + m; }
 
 function renderZp() {
-  const ok = zpAuthed();
-  document.getElementById('zpLogin').classList.toggle('hidden', ok);
-  document.getElementById('zpContent').classList.toggle('hidden', !ok);
-  if (!ok) return;
   const recs = loadZp();
   const list = document.getElementById('zpList');
   if (!recs.length) {
