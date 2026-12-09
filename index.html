@@ -185,6 +185,9 @@
   .dzp-badge.no { background: rgba(148,163,184,0.15); color: var(--muted); border: 1px solid var(--border); }
   .zrec { background: var(--card-soft); border-radius: 12px; padding: 10px; margin: 8px 0; border-left: 4px solid var(--accent-solid); }
   .zrec.no-term { border-left: 4px dashed var(--warn); background: rgba(251,191,36,0.07); }
+  .zrec.no-plan { border-left: 4px solid var(--bad); background: rgba(248,113,113,0.07); }
+  .zname.no-plan { color: var(--bad); }
+  .zp-tbl td.znum-no-plan, .zp-tbl td.znum-no-plan .clickable, .zp-tbl td.znum-no-plan .clickable b { color: var(--bad); }
   .zrec .ztop { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
   .zrec .zname { font-weight: 700; color: var(--head); }
   .zrec .zgrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px 10px; font-size: 12px; color: var(--muted); margin-top: 6px; }
@@ -360,14 +363,14 @@
         <div><span class="small-lbl">Показано</span><div id="zCount" style="padding:9px 0 0; font-size:13px; color:var(--muted)"></div></div>
       </div>
       <div id="zpList"></div>
-      <p class="note">Остаток считается автоматически: без ДЗП = план − затрачено; с ДЗП = план − затрачено − ДЗП. Записи с неопределённым сроком выделены жёлтой пунктирной рамкой — ФОТ по ним не распределяется (кроме ручного плана).</p>
+      <p class="note">Остаток считается автоматически: без ДЗП = план − затрачено; с ДЗП = план − затрачено − ДЗП. Красная карточка и красный номер — не заполнен ФОТ план; жёлтая пунктирная — срок не определён.</p>
     </div>
   </div>
   <div id="zpSecTable" class="hidden">
     <div class="card">
       <h3>Сводная таблица по месяцам <button class="btn clear" onclick="zpExportTable()">⬇ Excel</button></h3>
       <div id="zpTable"></div>
-      <p class="note">Месячный план = остаток, распределённый равномерно на месяцы до срока (или по ручному плану). Выгрузка — файл CSV, открывается в Excel.</p>
+      <p class="note">Месячный план = остаток, распределённый равномерно на месяцы до срока (или по ручному плану). Красный номер договора — не заполнен ФОТ план. Выгрузка — файл CSV, открывается в Excel.</p>
     </div>
   </div>
   <div id="zpSecMonth" class="hidden">
@@ -1248,6 +1251,7 @@ function renderZp() {
         const mode = (x.dist && x.dist.mode) || 'auto';
         const planCur = zpPlanMonth(x, curKey);
         const distSum = zpDistSum(x);
+        const noPlan = !(x.plan > 0);
         let planLine;
         if (mode === 'custom') {
           const filled = distSum >= rest - 0.005 && distSum <= rest + 0.005;
@@ -1261,8 +1265,8 @@ function renderZp() {
         } else {
           planLine = '';
         }
-        return '<div class="zrec' + (x.noTerm ? ' no-term' : '') + '">' +
-          '<div class="ztop"><div><span class="zname clickable" onclick="openZpModal(\'' + x.id + '\')">' + esc(x.num) + '</span>' +
+        return '<div class="zrec' + (noPlan ? ' no-plan' : (x.noTerm ? ' no-term' : '')) + '">' +
+          '<div class="ztop"><div><span class="zname clickable' + (noPlan ? ' no-plan' : '') + '" onclick="openZpModal(\'' + x.id + '\')">' + esc(x.num) + '</span>' +
           '<div style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:6px; flex-wrap:wrap">' + esc(x.contra || '—') +
           '<span class="type-badge ' + ((x.type === 'КОМ') ? 'kom">КОМ' : 'goz">ГОЗ') + '</span>' +
           '<span class="dzp-badge ' + (zpIsDzp(x) ? 'yes">с ДЗП' : 'no">без ДЗП') + '</span></div></div>' +
@@ -1320,7 +1324,7 @@ function renderZp() {
     if (isDzp) totals.dzp += x.dzp;
     const restCls = rest < 0 ? 'neg-rest' : (rest > 0 ? 'pos-rest' : '');
     html += '<tr>' +
-      '<td class="zl"><span class="clickable" onclick="openZpModal(\'' + x.id + '\')"><b>' + esc(x.num) + '</b></span></td>' +
+      '<td class="zl' + (x.plan > 0 ? '' : ' znum-no-plan') + '"><span class="clickable" onclick="openZpModal(\'' + x.id + '\')"><b>' + esc(x.num) + '</b></span></td>' +
       '<td class="zl">' + esc(x.contra || '—') + '</td>' +
       '<td class="typecell"><span class="type-badge ' + ((x.type === 'КОМ') ? 'kom">КОМ' : 'goz">ГОЗ') + '</span></td>' +
       '<td>' + zpDzpFlagText(x) + '</td>' +
@@ -1393,7 +1397,7 @@ function renderZpMonth() {
       const isGoz = (r.x.type || 'ГОЗ') !== 'КОМ';
       const restCls = r.rest < 0 ? 'neg-rest' : (r.rest > 0 ? 'pos-rest' : '');
       html += '<tr>' +
-        '<td class="zl"><span class="clickable" onclick="openZpModal(\'' + r.x.id + '\')"><b>' + esc(r.x.num) + '</b></span></td>' +
+        '<td class="zl' + (r.x.plan > 0 ? '' : ' znum-no-plan') + '"><span class="clickable" onclick="openZpModal(\'' + r.x.id + '\')"><b>' + esc(r.x.num) + '</b></span></td>' +
         '<td class="zl">' + esc(r.x.contra || '—') + '</td>' +
         '<td><span class="type-badge ' + (isGoz ? 'goz">ГОЗ' : 'kom">КОМ') + '</span></td>' +
         '<td>' + zpDzpFlagText(r.x) + '</td>' +
