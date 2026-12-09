@@ -80,6 +80,8 @@
   label { display: block; font-size: 13px; margin-bottom: 10px; color: var(--text); }
   input, select { width: 100%; padding: 9px; margin-top: 4px; border: 1px solid var(--input-border); border-radius: 10px; font-size: 15px; background: var(--input-bg); color: var(--head); }
   input:focus, select:focus { outline: none; border-color: var(--accent-solid); }
+  textarea { width: 100%; padding: 9px; margin-top: 4px; border: 1px solid var(--input-border); border-radius: 10px; font-size: 15px; background: var(--input-bg); color: var(--head); font-family: inherit; resize: vertical; }
+  textarea:focus { outline: none; border-color: var(--accent-solid); }
 
   .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
   .small-lbl { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -166,6 +168,10 @@
     .calc-grid { grid-template-columns: 1fr; }
   }
 
+  .zp-subtabs { display: flex; gap: 6px; margin-bottom: 12px; }
+  .zp-subtabs button { flex: 1; padding: 10px 2px; border: 1px solid var(--border); background: var(--card-soft); color: var(--tab-btn); font-size: 12px; font-weight: 700; border-radius: 12px; cursor: pointer; }
+  .zp-subtabs button.on { background: linear-gradient(135deg, var(--a1), var(--a2)); color: #fff; border-color: transparent; box-shadow: 0 4px 14px rgba(99,102,241,0.35); }
+
   .zp-wrap { overflow-x: auto; }
   .zp-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
   .zp-tbl th, .zp-tbl td { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: right; white-space: nowrap; }
@@ -186,6 +192,8 @@
   .zrec .zgrid .neg b { color: var(--bad); }
   .zrec .zgrid .expired { grid-column: 1/-1; }
   .zrec .zgrid .expired b { color: var(--bad); }
+  .cmnt { font-size: 12px; color: var(--warn); margin-top: 4px; }
+  .mgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; margin-bottom: 12px; }
   .zp-tbl td.pos-rest { color: var(--ok); font-weight: 700; }
   .zp-tbl td.neg-rest { color: var(--bad); font-weight: 700; }
   .type-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
@@ -315,14 +323,31 @@
 </div>
 
 <div id="secZp" class="hidden">
-  <div class="card">
-    <h3>Записи по договорам</h3>
-    <div id="zpList"></div>
+  <div class="zp-subtabs">
+    <button id="zpTab1" class="on" onclick="zpShowSub('list')">Записи</button>
+    <button id="zpTab2" onclick="zpShowSub('table')">Сводная таблица</button>
+    <button id="zpTab3" onclick="zpShowSub('month')">Месяц</button>
   </div>
-  <div class="card">
-    <h3>Сводная таблица по месяцам</h3>
-    <div id="zpTable"></div>
-    <p class="note">Строки с подсветкой — договоры «с ДЗП». Месячный план = ФОТ остаток, распределённый равномерно на месяцы до срока исполнения. Остаток: зелёный — плюс, красный — минус.</p>
+  <div id="zpSecList">
+    <div class="card">
+      <h3>Записи по договорам</h3>
+      <div id="zpList"></div>
+    </div>
+  </div>
+  <div id="zpSecTable" class="hidden">
+    <div class="card">
+      <h3>Сводная таблица по месяцам</h3>
+      <div id="zpTable"></div>
+      <p class="note">Строки с подсветкой — договоры «с ДЗП». Месячный план = ФОТ остаток, распределённый равномерно на месяцы до срока исполнения. Остаток: зелёный — плюс, красный — минус.</p>
+    </div>
+  </div>
+  <div id="zpSecMonth" class="hidden">
+    <div class="card">
+      <h3>Сводка по месяцу</h3>
+      <label>Выберите месяц <input type="month" id="zpMonthPick" onchange="renderZpMonth()"></label>
+      <div id="zpMonthInfo"></div>
+    </div>
+    <p class="note">План на месяц считается по текущему остатку договоров, срок которых ещё не истёк на выбранный месяц.</p>
   </div>
 </div>
 
@@ -364,7 +389,10 @@
     <h3 id="zpModalTitle">Новая запись</h3>
     <label>Номер договора <input type="text" id="zNum"></label>
     <label>Наименование контрагента <input type="text" id="zContra"></label>
-    <label>Срок исполнения (месяц) <input type="month" id="zDeadline"></label>
+    <label>Срок — месяц (если известен) <input type="month" id="zDeadline"></label>
+    <label>или месяцев с момента оплаты <input type="number" id="zPayTerm" min="1" placeholder="например 10"></label>
+    <label>Дата оплаты <input type="date" id="zPayDate"></label>
+    <label>Комментарий <textarea id="zComment" rows="2" placeholder="Например: условия оплаты не выполнены"></textarea></label>
     <label>ФОТ общий (план), руб. <input type="number" id="zPlan" step="0.01"></label>
     <label>ФОТ затраченный (нарастающим итогом), руб. <input type="number" id="zSpent" step="0.01"></label>
     <label>ДЗП (нарастающим итогом), руб. <input type="number" id="zDzp" step="0.01"></label>
@@ -421,7 +449,7 @@ function showTab(name) {
   document.getElementById('tabDoc').classList.toggle('on', name === 'doc');
   document.getElementById('tabZp').classList.toggle('on', name === 'zp');
   if (name === 'cal') { renderCal(); renderCalDay(); }
-  if (name === 'zp') renderZp();
+  if (name === 'zp') { renderZp(); zpShowSub(zpSub); }
 }
 function fabClick() {
   if (currentTab === 'doc') { alert('Раздел «Договорная работа» в разработке'); return; }
@@ -929,12 +957,15 @@ function openZpModal(id) {
   document.getElementById('zpModalTitle').textContent = rec ? 'Редактировать запись' : 'Новая запись';
   document.getElementById('zNum').value = rec ? rec.num : '';
   document.getElementById('zContra').value = rec ? rec.contra : '';
-  document.getElementById('zDeadline').value = rec ? rec.deadline : '';
+  document.getElementById('zDeadline').value = rec ? (rec.deadline || '') : '';
+  document.getElementById('zPayTerm').value = rec && rec.payTerm ? rec.payTerm : '';
+  document.getElementById('zPayDate').value = rec ? (rec.payDate || '') : '';
   document.getElementById('zPlan').value = rec && rec.plan !== undefined ? rec.plan : '';
   document.getElementById('zSpent').value = rec && rec.spent !== undefined ? rec.spent : '';
   document.getElementById('zDzp').value = rec && rec.dzp !== undefined ? rec.dzp : '';
   document.getElementById('zDzpFlag').value = rec ? (rec.dzpFlag || 'yes') : 'yes';
   document.getElementById('zType').value = rec ? (rec.type || 'ГОЗ') : 'ГОЗ';
+  document.getElementById('zComment').value = rec ? (rec.comment || '') : '';
   document.getElementById('zpOverlay').classList.remove('hidden');
   if (rec) document.getElementById('zNum').focus();
 }
@@ -946,12 +977,16 @@ function saveZp() {
     num: num,
     contra: document.getElementById('zContra').value.trim(),
     deadline: document.getElementById('zDeadline').value,
+    payTerm: parseInt(document.getElementById('zPayTerm').value, 10) || null,
+    payDate: document.getElementById('zPayDate').value,
     plan: parseFloat(document.getElementById('zPlan').value) || 0,
     spent: parseFloat(document.getElementById('zSpent').value) || 0,
     dzp: parseFloat(document.getElementById('zDzp').value) || 0,
     dzpFlag: document.getElementById('zDzpFlag').value,
-    type: document.getElementById('zType').value
+    type: document.getElementById('zType').value,
+    comment: document.getElementById('zComment').value.trim()
   };
+  if (!rec.deadline && !(rec.payTerm && rec.payDate)) { alert('Укажите срок: месяц или месяцев с момента оплаты'); return; }
   const r = loadZp();
   if (zEditingId) {
     const i = r.findIndex(x => x.id === zEditingId);
@@ -968,6 +1003,16 @@ function delZp(id) {
   if (i !== -1) { r.splice(i, 1); zpSaveStore(r); renderZp(); }
 }
 
+function zpDeadline(x) {
+  if (x.payTerm && x.payDate) {
+    const p = x.payDate.split('-');
+    const d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, 1);
+    if (isNaN(d.getTime())) return null;
+    d.setMonth(d.getMonth() + x.payTerm);
+    return d.getFullYear() + '-' + (d.getMonth() + 1 < 10 ? '0' : '') + (d.getMonth() + 1);
+  }
+  return x.deadline || null;
+}
 function zpMonthsLeft(deadline) {
   if (!deadline) return null;
   const parts = deadline.split('-');
@@ -983,6 +1028,18 @@ function zpMonthLabel(y, m) { return ['янв','фев','мар','апр','ма�
 function zpMonthKey(y, m) { return y + '-' + (m < 10 ? '0' : '') + m; }
 function zpIsDzp(x) { return !x.dzpFlag || x.dzpFlag === 'yes'; }
 
+let zpSub = 'list';
+function zpShowSub(sub) {
+  zpSub = sub;
+  ['List','Table','Month'].forEach((sec, i) => {
+    document.getElementById('zpSec' + sec).classList.toggle('hidden', ['list','table','month'][i] !== sub);
+  });
+  document.getElementById('zpTab1').classList.toggle('on', sub === 'list');
+  document.getElementById('zpTab2').classList.toggle('on', sub === 'table');
+  document.getElementById('zpTab3').classList.toggle('on', sub === 'month');
+  if (sub === 'month') renderZpMonth();
+}
+
 function renderZp() {
   const recs = loadZp();
   const list = document.getElementById('zpList');
@@ -990,10 +1047,12 @@ function renderZp() {
     list.innerHTML = '<p class="note">Записей пока нет</p>';
   } else {
     list.innerHTML = recs.map(x => {
+      const dl = zpDeadline(x);
       const rest = x.plan - x.spent;
-      const ml = zpMonthsLeft(x.deadline);
+      const ml = zpMonthsLeft(dl);
       const perM = (ml && ml > 0) ? rest / ml : null;
-      const dlTxt = x.deadline ? zpMonthLabel(parseInt(x.deadline.slice(0,4),10), parseInt(x.deadline.slice(5,7),10)) : '—';
+      const dlTxt = dl ? zpMonthLabel(parseInt(dl.slice(0,4),10), parseInt(dl.slice(5,7),10)) : '—';
+      const dlNote = (x.payTerm && x.payDate) ? '<span style="font-size:10px; color:var(--faint)"> (' + x.payTerm + ' мес. с оплаты)</span>' : '';
       return '<div class="zrec">' +
         '<div class="ztop"><div><span class="zname clickable" onclick="openZpModal(\'' + x.id + '\')">' + esc(x.num) + '</span>' +
         '<div style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:6px; flex-wrap:wrap">' + esc(x.contra || '—') +
@@ -1001,13 +1060,14 @@ function renderZp() {
         '<span class="dzp-badge ' + (zpIsDzp(x) ? 'yes">с ДЗП' : 'no">без ДЗП') + '</span></div></div>' +
         '<div><button class="del" title="Удалить" onclick="delZp(\'' + x.id + '\')">✕</button></div></div>' +
         '<div class="zgrid">' +
-        '<span>Срок исполнения: <b>' + dlTxt + '</b></span>' +
+        '<span>Срок исполнения: <b>' + dlTxt + '</b>' + dlNote + '</span>' +
         '<span>ФОТ план: <b>' + zpFmt(x.plan) + '</b></span>' +
         '<span>ФОТ затрачено: <b>' + zpFmt(x.spent) + '</b></span>' +
         '<span>ДЗП (н/и): <b>' + zpFmt(x.dzp) + '</b></span>' +
         '<span class="' + (rest < 0 ? 'neg' : '') + '">ФОТ остаток: <b>' + zpFmt(rest) + '</b></span>' +
         '<span>Мес. до срока: <b>' + (ml === null ? '—' : ml) + '</b></span>' +
         (perM !== null ? '<span style="grid-column:1/-1">План на месяц: <b>' + zpFmt(perM) + '</b></span>' : '<span class="expired"><b>Срок истёк — остаток не распределён</b></span>') +
+        (x.comment ? '<span class="cmnt" style="grid-column:1/-1">💬 ' + esc(x.comment) + '</span>' : '') +
         '</div></div>';
     }).join('');
   }
@@ -1020,7 +1080,7 @@ function renderZp() {
   });
   const now = new Date();
   let maxDiff = 0;
-  recs.forEach(x => { const ml = zpMonthsLeft(x.deadline); if (ml !== null && ml > maxDiff) maxDiff = ml; });
+  recs.forEach(x => { const ml = zpMonthsLeft(zpDeadline(x)); if (ml !== null && ml > maxDiff) maxDiff = ml; });
   if (maxDiff > 24) maxDiff = 24;
   const months = [];
   for (let d = 0; d <= maxDiff; d++) {
@@ -1033,8 +1093,9 @@ function renderZp() {
     '</tr></thead><tbody>';
   const totals = { plan: 0, spent: 0, dzp: 0, rest: 0, cells: {} };
   sorted.forEach(x => {
+    const dl = zpDeadline(x);
     const rest = x.plan - x.spent;
-    const ml = zpMonthsLeft(x.deadline);
+    const ml = zpMonthsLeft(dl);
     const perM = (ml && ml > 0) ? rest / ml : null;
     const isDzp = zpIsDzp(x);
     totals.plan += x.plan; totals.spent += x.spent; totals.rest += rest;
@@ -1050,7 +1111,7 @@ function renderZp() {
       '<td>' + (ml === null ? '—' : ml) + '</td>';
     months.forEach(mm => {
       const key = zpMonthKey(mm[0], mm[1]);
-      const inWindow = ml !== null && ml > 0 && x.deadline && mm[0] + '-' + (mm[1] < 10 ? '0' : '') + mm[1] <= x.deadline;
+      const inWindow = ml !== null && ml > 0 && dl && key <= dl;
       let cell = '';
       if (inWindow && perM !== null) {
         cell = zpFmt0(perM);
@@ -1067,6 +1128,69 @@ function renderZp() {
     months.map(mm => '<td>' + zpFmt0(totals.cells[zpMonthKey(mm[0], mm[1])] || 0) + '</td>').join('') +
     '</tr></tbody></table></div>';
   tbl.innerHTML = html;
+}
+
+function renderZpMonth() {
+  const info = document.getElementById('zpMonthInfo');
+  const pick = document.getElementById('zpMonthPick');
+  if (!pick.value) {
+    const n = new Date();
+    pick.value = n.getFullYear() + '-' + (n.getMonth() + 1 < 10 ? '0' : '') + (n.getMonth() + 1);
+  }
+  const recs = loadZp();
+  const p = pick.value.split('-');
+  const selY = parseInt(p[0], 10), selM = parseInt(p[1], 10);
+  const rows = [];
+  let sumPlan = 0, goz = 0, kom = 0, withDzp = 0, noDzp = 0, sumDzp = 0, sumRest = 0;
+  recs.forEach(x => {
+    const dl = zpDeadline(x);
+    if (!dl || pick.value > dl) return;
+    const rest = x.plan - x.spent;
+    const ml = zpMonthsLeft(dl);
+    if (ml === null || ml <= 0) return;
+    const isDzp = zpIsDzp(x);
+    const perM = rest / ml;
+    rows.push({ x: x, perM: perM, rest: rest, isDzp: isDzp });
+    sumPlan += perM; sumRest += rest;
+    if ((x.type || 'ГОЗ') === 'ГОЗ') goz++; else kom++;
+    if (isDzp) { withDzp++; sumDzp += x.dzp; } else noDzp++;
+  });
+  const sorted = rows.sort((a, b) => {
+    const ca = (a.x.contra || '').toLowerCase(), cb = (b.x.contra || '').toLowerCase();
+    if (ca !== cb) return ca.localeCompare(cb, 'ru');
+    return String(a.x.num).localeCompare(String(b.x.num), 'ru', { numeric: true });
+  });
+  const sumPlanCls = sumPlan < 0 ? 'neg-rest' : (sumPlan > 0 ? 'pos-rest' : '');
+  let html = '<div class="mgrid">' +
+    '<div class="counter"><div class="num">' + rows.length + '</div><div class="lbl">договоров</div></div>' +
+    '<div class="counter"><div class="num" style="color:var(--warn)">' + goz + ' / ' + kom + '</div><div class="lbl">ГОЗ / КОМ</div></div>' +
+    '<div class="counter"><div class="num" style="color:var(--accent-solid)">' + withDzp + ' / ' + noDzp + '</div><div class="lbl">с ДЗП / без</div></div>' +
+    '<div class="counter"><div class="num ' + sumPlanCls + '">' + zpFmt0(sumPlan) + '</div><div class="lbl">план на месяц</div></div>' +
+    '</div>' +
+    '<p style="font-size:13px; margin-bottom:8px">ФОТ остаток всего: <b class="' + sumPlanCls + '">' + zpFmt(sumRest) + '</b> · ДЗП (сумма по договорам с ДЗП): <b>' + zpFmt(sumDzp) + '</b></p>';
+  if (!rows.length) {
+    html += '<p class="note">На этот месяц активных договоров нет</p>';
+  } else {
+    html += '<div class="zp-wrap"><table class="zp-tbl"><thead><tr>' +
+      '<th class="zl">Договор</th><th class="zl">Контрагент</th><th>Тип</th><th>ДЗП</th><th>Остаток</th><th>План на месяц</th>' +
+      '</tr></thead><tbody>';
+    sorted.forEach(r => {
+      const isGoz = (r.x.type || 'ГОЗ') !== 'КОМ';
+      const restCls = r.rest < 0 ? 'neg-rest' : (r.rest > 0 ? 'pos-rest' : '');
+      html += '<tr class="' + (r.isDzp ? 'r-dzp' : 'r-nodzp') + '">' +
+        '<td class="zl"><span class="clickable" onclick="openZpModal(\'' + r.x.id + '\')"><b>' + esc(r.x.num) + '</b></span></td>' +
+        '<td class="zl">' + esc(r.x.contra || '—') + '</td>' +
+        '<td><span class="type-badge ' + (isGoz ? 'goz">ГОЗ' : 'kom">КОМ') + '</span></td>' +
+        '<td class="dzpc">' + (r.isDzp ? zpFmt(r.x.dzp) : '—') + '</td>' +
+        '<td class="' + restCls + '">' + zpFmt(r.rest) + '</td>' +
+        '<td><b>' + zpFmt0(r.perM) + '</b></td>' +
+        '</tr>';
+    });
+    html += '<tr class="total"><td class="zl">Итого</td><td></td><td></td>' +
+      '<td>' + zpFmt(sumDzp) + '</td><td class="' + sumPlanCls + '">' + zpFmt(sumRest) + '</td>' +
+      '<td class="' + sumPlanCls + '">' + zpFmt0(sumPlan) + '</td></tr></tbody></table></div>';
+  }
+  info.innerHTML = html;
 }
 
 // ===== часы =====
