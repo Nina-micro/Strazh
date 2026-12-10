@@ -38,6 +38,31 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 14px; max-width: 640px; margin: 0 auto; min-height: 100vh; transition: background 0.25s, color 0.25s; }
 
+  /* ===== режим компьютера: широкий экран ===== */
+  @media (min-width: 900px) {
+    body { max-width: 1200px; padding: 24px; font-size: 16px; }
+    .hero { padding: 24px 24px 48px; }
+    .hero h1 { font-size: 34px; }
+    .hero .subtitle { font-size: 15px; }
+    .tabs button { font-size: 14px; padding: 12px 4px; }
+    .tabs button .ico { font-size: 19px; }
+    .card { padding: 20px; border-radius: 18px; }
+    .card h3 { font-size: 18px; }
+    .counters { gap: 10px; }
+    .counter { padding: 12px 4px; }
+    .counter .num { font-size: 26px; }
+    .counter .lbl { font-size: 11px; }
+    .filters { grid-template-columns: repeat(4, 1fr); }
+    .task { font-size: 15px; padding: 12px; }
+    .calc-grid { grid-template-columns: repeat(3, 1fr); }
+    .zrec .zgrid { grid-template-columns: repeat(4, 1fr); }
+    .zp-tbl { font-size: 13px; }
+    .mgrid { grid-template-columns: repeat(8, 1fr); }
+    .modal { max-width: 640px; align-items: center; }
+    .fab { width: 64px; height: 64px; font-size: 34px; }
+    .note { font-size: 13px; }
+  }
+
   .hero { background: var(--hero-bg); border-radius: 18px; padding: 20px 18px 44px; margin-bottom: 14px; border: 1px solid var(--hero-border); position: relative; }
   .hero h1 { font-size: 28px; letter-spacing: 3px; color: #fff; }
   .hero .subtitle { color: var(--hero-sub); font-size: 13px; margin-top: 4px; }
@@ -170,9 +195,6 @@
   .ci.duo { flex-direction: row; gap: 6px; align-items: center; }
   .ci.duo input { flex: 1; }
   .ci.duo select { width: auto; flex: none; padding: 8px 6px; font-size: 13px; }
-  @media (max-width: 420px) {
-    .calc-grid { grid-template-columns: 1fr; }
-  }
 
   .zp-subtabs { display: flex; gap: 6px; margin-bottom: 12px; }
   .zp-subtabs button { flex: 1; padding: 10px 2px; border: 1px solid var(--border); background: var(--card-soft); color: var(--tab-btn); font-size: 12px; font-weight: 700; border-radius: 12px; cursor: pointer; }
@@ -184,7 +206,6 @@
   .zp-tbl th { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; text-align: right; }
   .zp-tbl th.zl, .zp-tbl td.zl { text-align: left; }
   .zp-tbl tr.total td { font-weight: 700; border-top: 2px solid var(--border); color: var(--head); }
-  .zp-tbl td.done { color: var(--ok); }
   .dzp-badge { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
   .dzp-badge.yes { background: rgba(129,140,248,0.18); color: var(--accent-solid); border: 1px solid rgba(129,140,248,0.45); }
   .dzp-badge.no { background: rgba(148,163,184,0.15); color: var(--muted); border: 1px solid var(--border); }
@@ -194,14 +215,13 @@
   .zrec.no-plan { border-left: 4px solid var(--bad); background: rgba(248,113,113,0.07); }
   .zname.no-plan { color: var(--bad); }
   .zp-tbl td.znum-no-plan, .zp-tbl td.znum-no-plan .clickable, .zp-tbl td.znum-no-plan .clickable b { color: var(--bad); }
+  /* закрытая ЗП в таблице: бледный текст, без цветной заливки строки */
   .zp-tbl tr.zp-closed td { opacity: 0.55; }
   .zrec .ztop { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
   .zrec .zname { font-weight: 700; color: var(--head); }
   .zrec .zgrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px 10px; font-size: 12px; color: var(--muted); margin-top: 6px; }
   .zrec .zgrid b { color: var(--text); font-weight: 600; }
   .zrec .zgrid .neg b { color: var(--bad); }
-  .zrec .zgrid .expired { grid-column: 1/-1; }
-  .zrec .zgrid .expired b { color: var(--bad); }
   .zrec .zgrid .manual-note { grid-column: 1/-1; }
   .zrec .zgrid .manual-note b { color: var(--accent-solid); }
   .zrec .zgrid .manual-note.unfilled b { color: var(--warn); }
