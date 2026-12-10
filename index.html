@@ -58,7 +58,7 @@
     .zrec .zgrid { grid-template-columns: repeat(4, 1fr); }
     .zp-tbl { font-size: 13px; }
     .mgrid { grid-template-columns: repeat(8, 1fr); }
-    .modal { max-width: 640px; align-items: center; }
+    .modal { max-width: 640px; }
     .fab { width: 64px; height: 64px; font-size: 34px; }
     .note { font-size: 13px; }
   }
@@ -195,17 +195,39 @@
   .ci.duo { flex-direction: row; gap: 6px; align-items: center; }
   .ci.duo input { flex: 1; }
   .ci.duo select { width: auto; flex: none; padding: 8px 6px; font-size: 13px; }
+  @media (max-width: 420px) {
+    .calc-grid { grid-template-columns: 1fr; }
+  }
 
   .zp-subtabs { display: flex; gap: 6px; margin-bottom: 12px; }
   .zp-subtabs button { flex: 1; padding: 10px 2px; border: 1px solid var(--border); background: var(--card-soft); color: var(--tab-btn); font-size: 12px; font-weight: 700; border-radius: 12px; cursor: pointer; }
   .zp-subtabs button.on { background: linear-gradient(135deg, var(--a1), var(--a2)); color: #fff; border-color: transparent; box-shadow: 0 4px 14px rgba(99,102,241,0.35); }
 
-  .zp-wrap { overflow-x: auto; }
-  .zp-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+  /* ===== сводная таблица: прокрутка и липкие колонки ===== */
+  .zp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+  .zp-tbl { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 12px; }
   .zp-tbl th, .zp-tbl td { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: right; white-space: nowrap; }
   .zp-tbl th { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; text-align: right; }
   .zp-tbl th.zl, .zp-tbl td.zl { text-align: left; }
   .zp-tbl tr.total td { font-weight: 700; border-top: 2px solid var(--border); color: var(--head); }
+  .zp-scroll-nav { display: flex; gap: 4px; }
+  .zp-scroll-nav button { width: 32px; height: 28px; padding: 0; font-size: 15px; line-height: 1; }
+  /* липкая шапка таблицы */
+  .zp-tbl thead th { position: sticky; top: 0; z-index: 6; background: var(--card); }
+  /* липкие первые две колонки: договор и контрагент */
+  .zp-tbl th:nth-child(1), .zp-tbl td:nth-child(1) {
+    position: sticky; left: 0; z-index: 5; background: var(--card);
+    min-width: 108px; max-width: 130px; overflow: hidden; text-overflow: ellipsis;
+    box-shadow: 2px 0 0 var(--border);
+  }
+  .zp-tbl th:nth-child(2), .zp-tbl td:nth-child(2) {
+    position: sticky; left: 130px; z-index: 5; background: var(--card);
+    min-width: 140px; max-width: 170px; overflow: hidden; text-overflow: ellipsis;
+    box-shadow: 2px 0 0 var(--border);
+  }
+  /* ячейка в углу (шапка + первая колонка) — поверх всего */
+  .zp-tbl thead th:nth-child(1), .zp-tbl thead th:nth-child(2) { z-index: 7; }
+
   .dzp-badge { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
   .dzp-badge.yes { background: rgba(129,140,248,0.18); color: var(--accent-solid); border: 1px solid rgba(129,140,248,0.45); }
   .dzp-badge.no { background: rgba(148,163,184,0.15); color: var(--muted); border: 1px solid var(--border); }
@@ -404,13 +426,17 @@
     <div class="card">
       <h3>Сводная таблица по месяцам
         <span style="display:flex; gap:6px">
+          <span class="zp-scroll-nav">
+            <button class="btn clear" onclick="zpScrollTable(-1)" title="Прокрутить влево">‹</button>
+            <button class="btn clear" onclick="zpScrollTable(1)" title="Прокрутить вправо">›</button>
+          </span>
           <button class="btn clear" id="zpVwC" onclick="zpSetView('compact')">компактный</button>
           <button class="btn clear" id="zpVwE" onclick="zpSetView('expanded')">расширенный</button>
           <button class="btn clear" onclick="zpExportTable()">⬇ Excel</button>
         </span>
       </h3>
       <div id="zpTable"></div>
-      <p class="note">Компактный — все не закрытые по ЗП договоры. Расширенный — все, включая закрытые (они показаны бледным текстом). Выгрузка Excel всегда по всем договорам.</p>
+      <p class="note">Компактный — все не закрытые по ЗП договоры. Расширенный — все, включая закрытые (они показаны бледным текстом). Выгрузка Excel всегда по всем договорам. Колонки «Договор» и «Контрагент» закреплены — листайте месяцы стрелками или колёсиком с зажатым Shift.</p>
     </div>
   </div>
   <div id="zpSecMonth" class="hidden">
@@ -1218,6 +1244,12 @@ function zpDistSum(x) {
 // компактный вид: показываем все незакрытые договоры (без ЗП тоже — они не закрыты)
 function zpIsActiveCompact(x) { return !x.closed; }
 
+// ===== прокрутка сводной таблицы =====
+function zpScrollTable(dir) {
+  const wrap = document.querySelector('#zpTable .zp-wrap');
+  if (wrap) wrap.scrollBy({ left: dir * 480, behavior: 'smooth' });
+}
+
 // ===== поиск и фильтры карточек ЗП =====
 function zpClearFilters() {
   document.getElementById('zSearch').value = '';
@@ -1383,8 +1415,8 @@ function renderZp() {
     if (x.dzp > 0) totals.dzp += x.dzp;
     const restCls = rest < 0 ? 'neg-rest' : (rest > 0 ? 'pos-rest' : '');
     html += '<tr' + (x.closed ? ' class="zp-closed"' : '') + '>' +
-      '<td class="zl' + (x.plan > 0 ? '' : ' znum-no-plan') + '"><span class="clickable" onclick="openZpModal(\'' + x.id + '\')"><b>' + esc(x.num) + '</b></span></td>' +
-      '<td class="zl">' + esc(x.contra || '—') + '</td>' +
+      '<td class="zl' + (x.plan > 0 ? '' : ' znum-no-plan') + '" title="' + esc(x.num) + '"><span class="clickable" onclick="openZpModal(\'' + x.id + '\')"><b>' + esc(x.num) + '</b></span></td>' +
+      '<td class="zl" title="' + esc(x.contra || '') + '">' + esc(x.contra || '—') + '</td>' +
       '<td class="typecell"><span class="type-badge ' + ((x.type === 'КОМ') ? 'kom">КОМ' : 'goz">ГОЗ') + '</span></td>' +
       '<td>' + zpDzpFlagText(x) + '</td>' +
       '<td class="dlcell">' + zpDlText(dl) + '</td>' +
@@ -1457,8 +1489,8 @@ function renderZpMonth() {
       const isGoz = (r.x.type || 'ГОЗ') !== 'КОМ';
       const restCls = r.rest < 0 ? 'neg-rest' : (r.rest > 0 ? 'pos-rest' : '');
       html += '<tr>' +
-        '<td class="zl' + (r.x.plan > 0 ? '' : ' znum-no-plan') + '"><span class="clickable" onclick="openZpModal(\'' + r.x.id + '\')"><b>' + esc(r.x.num) + '</b></span></td>' +
-        '<td class="zl">' + esc(r.x.contra || '—') + '</td>' +
+        '<td class="zl' + (r.x.plan > 0 ? '' : ' znum-no-plan') + '" title="' + esc(r.x.num) + '"><span class="clickable" onclick="openZpModal(\'' + r.x.id + '\')"><b>' + esc(r.x.num) + '</b></span></td>' +
+        '<td class="zl" title="' + esc(r.x.contra || '') + '">' + esc(r.x.contra || '—') + '</td>' +
         '<td><span class="type-badge ' + (isGoz ? 'goz">ГОЗ' : 'kom">КОМ') + '</span></td>' +
         '<td>' + zpDzpFlagText(r.x) + '</td>' +
         '<td class="dlcell">' + zpDlText(r.dl) + '</td>' +
