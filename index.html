@@ -1545,7 +1545,8 @@ function renderZp() {
     const dt = new Date(now.getFullYear(), now.getMonth() + d, 1);
     months.push([dt.getFullYear(), dt.getMonth() + 1]);
   }
-  const COLS = ['Договор', 'Контрагент', 'Тип', 'Признак ДЗП', 'Срок'];
+   const COLS = ['Договор', 'Контрагент', 'Тип', 'Признак ДЗП', 'Срок'];
+  const FIXED = ['ФОТ план', 'Затрачено', 'ДЗП', 'Остаток', 'Мес. до срока'];
   let html = '<div class="zp-wrap"><table class="zp-tbl"><thead><tr>' +
     COLS.map((h, i) => {
       const act = zpColFilters[i] !== undefined;
@@ -1553,6 +1554,7 @@ function renderZp() {
         '" title="Клик — фильтр по столбцу" onclick="zpOpenColFilter(event, ' + i + ')">' + h +
         (act ? ' <span class="fmark">▼</span>' : '') + '</th>';
     }).join('') +
+    FIXED.map(h => '<th>' + h + '</th>').join('') +
     months.map(mm => '<th>' + zpMonthLabel(mm[0], mm[1]) + '</th>').join('') +
     '</tr></thead><tbody>';
   const totals = { plan: 0, spent: 0, dzp: 0, rest: 0, cells: {} };
