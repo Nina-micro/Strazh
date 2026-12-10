@@ -278,6 +278,36 @@
   .dist-row input[type="number"] { flex: 1; margin-top: 0; padding: 7px; font-size: 13px; }
   .dist-row .del { flex: none; }
   .zrec .zbtns { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+  /* ===== Справочники ===== */
+  .ref-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px; margin: 8px 0; border-radius: 12px; background: var(--card-soft); border-left: 4px solid var(--accent-solid); }
+  .ref-item:last-child { margin-bottom: 0; }
+  .ref-item .rname { font-weight: 600; color: var(--head); font-size: 14px; }
+  .ref-item .rsub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ===== Документы ===== */
+  .doc-status-pill { display: inline-block; padding: 2px 10px; font-size: 11px; font-weight: 700; border-radius: 999px; border: 1px solid; cursor: pointer; user-select: none; }
+  .dss-vp { color: #a5b4fc; border-color: rgba(165,180,252,0.6); background: rgba(165,180,252,0.12); }
+  .dss-cust { color: var(--pause); border-color: rgba(34,211,238,0.6); background: rgba(34,211,238,0.12); }
+  .dss-fromvp { color: var(--warn); border-color: rgba(251,191,36,0.6); background: rgba(251,191,36,0.12); }
+  .dss-fromcust { color: var(--ok); border-color: rgba(74,222,128,0.5); background: rgba(74,222,128,0.1); }
+  .flag-pill { display: inline-block; padding: 2px 8px; font-size: 10px; font-weight: 700; border-radius: 999px; border: 1px solid; cursor: pointer; user-select: none; }
+  .fp-orig.on { color: var(--ok); border-color: rgba(74,222,128,0.5); background: rgba(74,222,128,0.1); }
+  .fp-copy.on { color: var(--accent-solid); border-color: rgba(129,140,248,0.5); background: rgba(129,140,248,0.12); }
+  .fp-sign.on { color: var(--warn); border-color: rgba(251,191,36,0.6); background: rgba(251,191,36,0.12); }
+  .flag-pill.off { color: var(--faint); border-color: var(--border); background: var(--card-soft); }
+  .wait-badge { display: inline-block; padding: 2px 8px; font-size: 10px; font-weight: 700; border-radius: 999px; background: #dc2626; color: #fff; white-space: nowrap; }
+  .ok-badge { display: inline-block; padding: 2px 8px; font-size: 10px; font-weight: 700; border-radius: 999px; background: rgba(74,222,128,0.15); color: var(--ok); border: 1px solid rgba(74,222,128,0.5); white-space: nowrap; }
+  .doc-card { display: flex; justify-content: space-between; align-items: flex-start; padding: 10px; margin: 8px 0; border-radius: 12px; font-size: 14px; gap: 8px; background: var(--card-soft); border-left: 4px solid #64748b; }
+  .doc-card:last-child { margin-bottom: 0; }
+  .doc-card .info { flex: 1; min-width: 0; }
+  .doc-card .name { font-weight: 600; color: var(--head); }
+  .doc-card .meta { color: var(--muted); font-size: 12px; margin-top: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .dd-filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; align-items: flex-end; }
+  .dd-filters > div { flex: 1; min-width: 120px; }
+  .check-row { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text); margin: 10px 0; }
+  .inline-flags { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+  .inline-flags label { display: flex; align-items: center; gap: 6px; margin-bottom: 0; font-size: 13px; }
+  .dd-count { font-size: 12px; color: var(--muted); font-weight: 400; }
 </style>
 </head>
 <body>
@@ -298,7 +328,9 @@
   <button id="tabTasks" class="on" onclick="showTab('tasks')"><span class="ico">📋</span>Задачи</button>
   <button id="tabCal" onclick="showTab('cal')"><span class="ico">🗓️</span>Календарь</button>
   <button id="tabCalc" onclick="showTab('calc')"><span class="ico">🧮</span>Калькулятор</button>
-  <button id="tabDoc" onclick="showTab('doc')"><span class="ico">📄</span>Договоры</button>
+  <button id="tabDoc" onclick="('doc')"><span class="ico">📄</span>Договоры</button>
+  <button id="tabRef" onclick="showTab('ref')"><span class="ico">📚</span>Справочники</button>
+  <button id="tabDd" onclick="showTab('dd')"><span class="ico">📨</span>Документы</button>
   <button id="tabZp" onclick="showTab('zp')"><span class="ico">💰</span>ЗП</button>
 </div>
 
@@ -467,6 +499,73 @@
     <p class="note">Показываются только договоры с планом на месяц больше нуля. План считается по текущему остатку: авто — до срока, пропорционально — с указанного месяца, вручную — введённые суммы.</p>
   </div>
 </div>
+<div id="secRef" class="hidden">
+  <div class="card">
+    <h3>Контрагенты <button class="btn clear" onclick="refAdd('contra')">+ добавить</button></h3>
+    <label style="margin-bottom:10px">Поиск <input type="text" id="refSearchContra" placeholder="Название" oninput="renderRef()"></label>
+    <div id="refListContra"><p class="note">Пусто</p></div>
+  </div>
+  <div class="card">
+    <h3>Номера договоров <button class="btn clear" onclick="refAdd('dnum')">+ добавить</button></h3>
+    <label style="margin-bottom:10px">Поиск <input type="text" id="refSearchDnum" placeholder="Номер, контрагент" oninput="renderRef()"></label>
+    <div id="refListDnum"><p class="note">Пусто</p></div>
+  </div>
+  <div class="card">
+    <h3>Продукция и услуги <button class="btn clear" onclick="refAdd('prod')">+ добавить</button></h3>
+    <label style="margin-bottom:10px">Поиск <input type="text" id="refSearchProd" placeholder="Наименование" oninput="renderRef()"></label>
+    <div id="refListProd"><p class="note">Пусто</p></div>
+    <p class="note">Справочники используются в разделах «Документы» и «ЗП»: контрагенты и номера договоров — везде, продукция — только в «Документах».</p>
+  </div>
+</div>
+
+<div id="secDd" class="hidden">
+  <div class="zp-subtabs">
+    <button id="ddTab1" class="on" onclick="ddShowSub('contract')">Договорные</button>
+    <button id="ddTab2" onclick="ddShowSub('ship')">Отгрузочные</button>
+  </div>
+
+  <div id="ddSecContract">
+    <div class="card">
+      <h3>Договорные документы <button class="btn clear" onclick="ddAddContract()">+ добавить</button></h3>
+      <div class="dd-filters">
+        <div><span class="small-lbl">Поиск</span><input type="text" id="ddCSearch" placeholder="Документ, договор, контрагент" oninput="renderDd()"></div>
+        <div><span class="small-lbl">Договор</span><select id="ddCDnum" onchange="renderDd()"></select></div>
+        <div><span class="small-lbl">Статус</span>
+          <select id="ddCStatus" onchange="renderDd()">
+            <option value="all">все</option>
+            <option value="sent_vp">отправлен в ВП</option>
+            <option value="sent_cust">отправлен заказчику</option>
+            <option value="from_vp">получено от ВП</option>
+            <option value="from_cust">получено от заказчика</option>
+          </select>
+        </div>
+        <div><span class="small-lbl">Оригинал</span>
+          <select id="ddCOrig" onchange="renderDd()">
+            <option value="all">все</option><option value="yes">есть</option><option value="no">нет</option>
+          </select>
+        </div>
+      </div>
+      <div id="ddContractList"></div>
+      <p class="note">Клик по статусу — смена на любой из четырёх, цепочка свободная. Клик по признакам «оригинал / копия / подписан только нами» — переключение. Голубая пилюля «отправлен в ВП» — документ в военном представительстве.</p>
+    </div>
+  </div>
+
+  <div id="ddSecShip" class="hidden">
+    <div class="card">
+      <h3>Отгрузочные документы <button class="btn clear" onclick="ddAddShip()">+ добавить</button></h3>
+      <div class="dd-filters">
+        <div><span class="small-lbl">Поиск</span><input type="text" id="ddSSearch" placeholder="Документ, номер, договор" oninput="renderDd()"></div>
+        <div><span class="small-lbl">Оригинал</span>
+          <select id="ddSOrig" onchange="renderDd()">
+            <option value="all">все</option><option value="wait">ждём оригинал</option><option value="got">получен</option>
+          </select>
+        </div>
+      </div>
+      <div id="ddShipList"></div>
+      <p class="note">Если дата отправки заполнена, а дата получения оригинала — нет, карточка подсвечивается красным: «ждём оригинал N дн.»</p>
+    </div>
+  </div>
+</div>
 
 <div id="statusMenu" class="status-menu hidden"></div>
 
@@ -498,6 +597,58 @@
       <button class="btn ghost" onclick="closeEditModal()">Отмена</button>
     </div>
     <button class="btn danger" onclick="delTaskFromEdit()">Удалить задачу</button>
+  </div>
+</div>
+<div id="refOverlay" class="overlay hidden" onclick="if(event.target === this) closeRefModal()">
+  <div class="modal">
+    <h3 id="refModalTitle">Добавить</h3>
+    <div id="refModalBody"></div>
+    <div class="modal-actions">
+      <button class="btn" onclick="saveRef()">Сохранить</button>
+      <button class="btn ghost" onclick="closeRefModal()">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<div id="ddCOverlay" class="overlay hidden" onclick="if(event.target === this) closeDdCModal()">
+  <div class="modal">
+    <h3 id="ddCModalTitle">Договорной документ</h3>
+    <label>Наименование документа <input type="text" id="ddCName" placeholder="Например: Спецификация № 1 к договору"></label>
+    <label>Договор <select id="ddCDnumSel" onchange="ddCSyncContra()"></select></label>
+    <label>Контрагент (подставится сам, можно исправить) <select id="ddCContraSel"></select></label>
+    <label>Статус <select id="ddCStatusSel">
+      <option value="sent_vp">отправлен в ВП</option>
+      <option value="sent_cust">отправлен заказчику</option>
+      <option value="from_vp">получено от ВП</option>
+      <option value="from_cust">получено от заказчика</option>
+    </select></label>
+    <div class="inline-flags">
+      <label><input type="checkbox" id="ddCOrig"> Оригинал есть</label>
+      <label><input type="checkbox" id="ddCCopy"> Копия есть</label>
+      <label><input type="checkbox" id="ddCSign"> Подписан только нами</label>
+    </div>
+    <label>Комментарий <textarea id="ddCComment" rows="2"></textarea></label>
+    <div class="modal-actions">
+      <button class="btn" onclick="saveDdContract()">Сохранить</button>
+      <button class="btn ghost" onclick="closeDdCModal()">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<div id="ddSOverlay" class="overlay hidden" onclick="if(event.target === this) closeDdSModal()">
+  <div class="modal">
+    <h3 id="ddSModalTitle">Отгрузочный документ</h3>
+    <label>Наименование документа <input type="text" id="ddSName" placeholder="Например: УПД"></label>
+    <label>Номер с датой <input type="text" id="ddSNumber" placeholder="Например: № 45 от 05.01.2027"></label>
+    <label>Договор <select id="ddSDnumSel" onchange="ddSSyncContra()"></select></label>
+    <label>Контрагент (подставится сам, можно исправить) <select id="ddSContraSel"></select></label>
+    <label>Отправлено заказчику <input type="date" id="ddSSentDate"></label>
+    <label>Оригинал получен <input type="date" id="ddSGotDate"></label>
+    <label>Комментарий <textarea id="ddSComment" rows="2"></textarea></label>
+    <div class="modal-actions">
+      <button class="btn" onclick="saveDdShip()">Сохранить</button>
+      <button class="btn ghost" onclick="closeDdSModal()">Отмена</button>
+    </div>
   </div>
 </div>
 
@@ -576,17 +727,25 @@ function showTab(name) {
   document.getElementById('secCal').classList.toggle('hidden', name !== 'cal');
   document.getElementById('secCalc').classList.toggle('hidden', name !== 'calc');
   document.getElementById('secDoc').classList.toggle('hidden', name !== 'doc');
+  document.getElementById('secRef').classList.toggle('hidden', name !== 'ref');
+  document.getElementById('secDd').classList.toggle('hidden', name !== 'dd');
   document.getElementById('secZp').classList.toggle('hidden', name !== 'zp');
   document.getElementById('tabTasks').classList.toggle('on', name === 'tasks');
   document.getElementById('tabCal').classList.toggle('on', name === 'cal');
   document.getElementById('tabCalc').classList.toggle('on', name === 'calc');
   document.getElementById('tabDoc').classList.toggle('on', name === 'doc');
+  document.getElementById('tabRef').classList.toggle('on', name === 'ref');
+  document.getElementById('tabDd').classList.toggle('on', name === 'dd');
   document.getElementById('tabZp').classList.toggle('on', name === 'zp');
   if (name === 'cal') { renderCal(); renderCalDay(); }
+  if (name === 'ref') renderRef();
+  if (name === 'dd') renderDd();
   if (name === 'zp') { renderZp(); zpShowSub(zpSub); }
 }
 function fabClick() {
   if (currentTab === 'doc') { alert('Раздел «Договорная работа» в разработке'); return; }
+  if (currentTab === 'ref') { refAdd('contra'); return; }
+  if (currentTab === 'dd') { if (ddSub === 'ship') ddAddShip(); else ddAddContract(); return; }
   if (currentTab === 'zp') { openZpModal(); return; }
   openTaskModal();
 }
@@ -1813,7 +1972,7 @@ tick(); setInterval(tick, 30000);
 buildWhoSelect();
 render();
 const savedTab = localStorage.getItem('strazh_tab');
-if (savedTab && ['tasks', 'cal', 'calc', 'doc', 'zp'].includes(savedTab)) showTab(savedTab);
+if (savedTab && ['tasks', 'cal', 'calc', 'doc', 'ref', 'dd', 'zp'].includes(savedTab)) showTab(savedTab);
 renderCal();
 </script>
 </body>
