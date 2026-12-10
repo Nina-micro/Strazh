@@ -84,6 +84,7 @@
   .filters { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
   .filters > div { flex: 1; min-width: 120px; }
   .small-lbl { font-size: 11px; color: var(--faint); display: block; }
+
   .task { display: flex; justify-content: space-between; align-items: flex-start; padding: 10px; margin: 8px 0; border-radius: 12px; font-size: 14px; gap: 8px; background: var(--card-soft); border-left: 4px solid var(--h-queue); }
   .task:last-child { margin-bottom: 0; }
   .task .info { flex: 1; min-width: 0; }
@@ -169,8 +170,8 @@
   .zgrid b { color: var(--text); }
   .zgrid .neg { color: var(--bad); }
   .type-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-  .type-badge.goz { color: #f97316; ... }   /* ГОЗ */
-  .type-badge.kom { color: #3b82f6; ... }   /* КОМ */
+  .type-badge.goz { color: #f97316; border: 1px solid rgba(249,115,22,0.6); background: transparent; }
+  .type-badge.kom { color: #3b82f6; border: 1px solid rgba(59,130,246,0.6); background: transparent; }
   .type-badge.closedb { color: #15803d; border: 1px solid rgba(21,128,61,0.55); background: transparent; }
   body.light .type-badge.goz { color: #ea580c; border-color: rgba(234,88,12,0.55); }
   body.light .type-badge.kom { color: #1d4ed8; border-color: rgba(29,78,216,0.5); }
@@ -207,29 +208,48 @@
   .ref-item .rname { font-weight: 600; color: var(--head); font-size: 14px; }
   .ref-item .rsub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
+  .rrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; margin: 5px 0; border-radius: 10px; background: var(--card-soft); border-left: 3px solid var(--accent-solid); }
+  .rrow:last-child { margin-bottom: 0; }
+  .rrow .rmain { flex: 1; min-width: 0; cursor: pointer; }
+  .rrow .rname { font-weight: 600; color: var(--head); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rrow:hover .rname { color: var(--accent-solid); }
+  .rrow .rsub { font-size: 11px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
   .doc-status-pill { display: inline-block; padding: 2px 10px; font-size: 11px; font-weight: 700; border-radius: 999px; border: 1px solid; cursor: pointer; user-select: none; }
   .dss-vp { color: #a5b4fc; border-color: rgba(165,180,252,0.6); background: rgba(165,180,252,0.12); }
   .dss-cust { color: var(--pause); border-color: rgba(34,211,238,0.6); background: rgba(34,211,238,0.12); }
   .dss-fromvp { color: var(--warn); border-color: rgba(251,191,36,0.6); background: rgba(251,191,36,0.12); }
   .dss-fromcust { color: var(--ok); border-color: rgba(74,222,128,0.5); background: rgba(74,222,128,0.1); }
   .flag-pill { display: inline-block; padding: 2px 8px; font-size: 10px; font-weight: 700; border-radius: 999px; border: 1px solid; cursor: pointer; user-select: none; }
-  .fp-orig.on { color: var(--ok); border-color: rgba(74,222,128,0.5); background: rgba(74,222,128,0.1); }
-  .fp-copy.on { color: var(--accent-solid); border-color: rgba(129,140,248,0.5); background: rgba(129,140,248,0.12); }
-  .fp-sign.on { color: var(--warn); border-color: rgba(251,191,36,0.6); background: rgba(251,191,36,0.12); }
-  .flag-pill.off { color: var(--faint); border-color: var(--border); background: var(--card-soft); }
+  .flag-pill.on.fp-orig { color: var(--ok); border-color: rgba(74,222,128,0.5); background: rgba(74,222,128,0.1); }
+  .flag-pill.on.fp-copy { color: var(--accent-solid); border-color: rgba(129,140,248,0.5); background: rgba(129,140,248,0.12); }
+  .flag-pill.on.fp-sign { color: var(--warn); border-color: rgba(251,191,36,0.6); background: rgba(251,191,36,0.12); }
+  .flag-pill.off { color: var(--faint); border-color: var(--border); background: transparent; }
   .wait-badge { display: inline-block; padding: 2px 8px; font-size: 10px; font-weight: 700; border-radius: 999px; background: #dc2626; color: #fff; white-space: nowrap; }
   .ok-badge { display: inline-block; padding: 2px 8px; font-size: 10px; font-weight: 700; border-radius: 999px; background: rgba(74,222,128,0.15); color: var(--ok); border: 1px solid rgba(74,222,128,0.5); white-space: nowrap; }
-  .doc-card { display: flex; justify-content: space-between; align-items: flex-start; padding: 10px; margin: 8px 0; border-radius: 12px; font-size: 14px; gap: 8px; background: var(--card-soft); border-left: 4px solid #64748b; }
+  .doc-card { display: flex; justify-content: space-between; align-items: flex-start; padding: 8px 10px; margin: 6px 0; border-radius: 12px; font-size: 13px; gap: 8px; background: var(--card-soft); border-left: 4px solid #64748b; }
   .doc-card:last-child { margin-bottom: 0; }
   .doc-card .info { flex: 1; min-width: 0; }
   .doc-card .name { font-weight: 600; color: var(--head); }
   .doc-card .meta { color: var(--muted); font-size: 12px; margin-top: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .dd-filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; align-items: flex-end; }
   .dd-filters > div { flex: 1; min-width: 120px; }
-  .check-row { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text); margin: 10px 0; }
   .inline-flags { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
   .inline-flags label { display: flex; align-items: center; gap: 6px; margin-bottom: 0; font-size: 13px; }
   .dd-count { font-size: 12px; color: var(--muted); font-weight: 400; }
+
+  .dcon-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px; margin: 8px 0; border-radius: 12px; background: var(--card-soft); border-left: 4px solid var(--accent-solid); cursor: pointer; }
+  .dcon-row:last-child { margin-bottom: 0; }
+  .dcon-row .name { font-weight: 600; color: var(--head); font-size: 14px; }
+  .dcon-row:hover .name { color: var(--accent-solid); }
+  .dcon-row .contra-line { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .dcon-badges { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  .cnt-badge { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; }
+  .cnt-badge.warn { color: #fff; border-color: transparent; background: #dc2626; }
+  .cnt-badge.act { color: var(--accent-solid); border-color: rgba(129,140,248,0.5); background: rgba(129,140,248,0.12); }
+  .dcon-card { margin: -4px 0 10px; padding: 8px 10px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); }
+  .dsec-title { font-size: 12px; font-weight: 700; color: var(--head); margin: 10px 0 4px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .dd-summary { font-size: 12px; color: var(--muted); margin-bottom: 8px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 </style>
 </head>
 <body>
@@ -341,7 +361,7 @@
             <option value="mm">человеко-месяцы</option>
             <option value="h">часы</option>
           </select></div>
-        <div><span class="small-lbl">Часов в месяц</span><input type="number" id="hpm" placeholder="164" value="" oninput="calc()"></div>
+        <div><span class="small-lbl">Часов в месяц</span><input type="number" id="hpm" placeholder="164" oninput="calc()"></div>
       </div>
       <div class="filters">
         <div><span class="small-lbl">Средняя ЗП (руб./мес.)</span><input type="number" id="avg" placeholder="0" oninput="calc()"></div>
@@ -369,68 +389,41 @@
     </div>
   </section>
 
-  <!-- ===== СПРАВОЧНИКИ ===== -->
+  <!-- ===== СПРАВОЧНИКИ (компакт) ===== -->
   <section id="secRef" class="hidden">
-    <div class="card">
-      <h3>Контрагенты <button class="btn clear" onclick="refAdd('contra')">+ добавить</button></h3>
-      <label style="margin-bottom:10px">Поиск <input type="text" id="refSearchContra" placeholder="Название" oninput="renderRef()"></label>
-      <div id="refListContra"><p class="note">Пусто</p></div>
+    <div class="zp-subtabs">
+      <button id="refTab1" class="on" onclick="refShowTab('contra')">Контрагенты</button>
+      <button id="refTab2" onclick="refShowTab('dnum')">Договоры</button>
+      <button id="refTab3" onclick="refShowTab('prod')">Продукция</button>
     </div>
     <div class="card">
-      <h3>Номера договоров <button class="btn clear" onclick="refAdd('dnum')">+ добавить</button></h3>
-      <label style="margin-bottom:10px">Поиск <input type="text" id="refSearchDnum" placeholder="Номер, контрагент" oninput="renderRef()"></label>
-      <div id="refListDnum"><p class="note">Пусто</p></div>
-    </div>
-    <div class="card">
-      <h3>Продукция и услуги <button class="btn clear" onclick="refAdd('prod')">+ добавить</button></h3>
-      <label style="margin-bottom:10px">Поиск <input type="text" id="refSearchProd" placeholder="Наименование" oninput="renderRef()"></label>
-      <div id="refListProd"><p class="note">Пусто</p></div>
-      <p class="note">Справочники используются в разделе «Документы»: контрагенты и номера договоров — везде, продукция — только в «Документах».</p>
+      <h3><span id="refTitle">Контрагенты</span> <button class="btn clear" onclick="refAdd(curRefType)">+ добавить</button></h3>
+      <label>Поиск <input type="text" id="refSearch" placeholder="Поиск" oninput="refRender()"></label>
+      <div id="refList"><p class="note">Пусто</p></div>
+      <p class="note">Клик по строке — редактирование, крестик — удаление. Договоры связываются с контрагентами и используются в разделе «Документы».</p>
     </div>
   </section>
 
-  <!-- ===== ДОКУМЕНТЫ ===== -->
+  <!-- ===== ДОКУМЕНТЫ (карточки договоров) ===== -->
   <section id="secDd" class="hidden">
-    <div class="zp-subtabs">
-      <button id="ddTab1" class="on" onclick="ddShowSub('contract')">Договорные</button>
-      <button id="ddTab2" onclick="ddShowSub('ship')">Отгрузочные</button>
-    </div>
-    <div id="ddSecContract">
-      <div class="card">
-        <h3>Договорные документы <button class="btn clear" onclick="ddAddContract()">+ добавить</button></h3>
-        <div class="dd-filters">
-          <div><span class="small-lbl">Поиск</span><input type="text" id="ddCSearch" placeholder="Документ, договор, контрагент" oninput="renderDd()"></div>
-          <div><span class="small-lbl">Договор</span><select id="ddCDnum" onchange="renderDd()"></select></div>
-          <div><span class="small-lbl">Статус</span>
-            <select id="ddCStatus" onchange="renderDd()">
-              <option value="all">все</option>
-              <option value="sent_vp">отправлен в ВП</option>
-              <option value="sent_cust">отправлен заказчику</option>
-              <option value="from_vp">получено от ВП</option>
-              <option value="from_cust">получено от заказчика</option>
-            </select></div>
-          <div><span class="small-lbl">Оригинал</span>
-            <select id="ddCOrig" onchange="renderDd()">
-              <option value="all">все</option><option value="yes">есть</option><option value="no">нет</option>
-            </select></div>
-        </div>
-        <div id="ddContractList"></div>
-        <p class="note">Клик по статусу — смена на любой из четырёх, цепочка свободная. Клик по признакам «оригинал / копия / подписан только нами» — переключение. Голубая пилюля «отправлен в ВП» — документ в военном представительстве.</p>
+    <div class="card">
+      <h3>Договоры с документами</h3>
+      <div class="dd-filters">
+        <div><span class="small-lbl">Поиск</span><input type="text" id="ddSearchAll" placeholder="Договор, контрагент" oninput="ddRender()"></div>
+        <div style="flex:0 0 auto; min-width:170px"><span class="small-lbl">Показать</span>
+          <select id="ddFMode" onchange="ddRender()">
+            <option value="all">все</option>
+            <option value="waitorig">ждут оригиналы</option>
+            <option value="signed_only">есть «подписан только нами»</option>
+          </select></div>
       </div>
-    </div>
-    <div id="ddSecShip" class="hidden">
-      <div class="card">
-        <h3>Отгрузочные документы <button class="btn clear" onclick="ddAddShip()">+ добавить</button></h3>
-        <div class="dd-filters">
-          <div><span class="small-lbl">Поиск</span><input type="text" id="ddSSearch" placeholder="Документ, номер, договор" oninput="renderDd()"></div>
-          <div><span class="small-lbl">Оригинал</span>
-            <select id="ddSOrig" onchange="renderDd()">
-              <option value="all">все</option><option value="wait">ждём оригинал</option><option value="got">получен</option>
-            </select></div>
-        </div>
-        <div id="ddShipList"></div>
-        <p class="note">Если дата отправки заполнена, а дата получения оригинала — нет, карточка подсвечивается красным: «ждём оригинал N дн.»</p>
+      <div class="dd-summary" id="ddSummary"></div>
+      <div id="ddConList"></div>
+      <div id="ddNoDnum" class="hidden" style="margin-top:10px">
+        <div class="load-title">Без договора <span class="dd-count" id="ddNoDnumCnt"></span></div>
+        <div id="ddNoDnumList"></div>
       </div>
+      <p class="note">Клик по договору — раскрывается карточка с документами. Новые документы создаются кнопками внутри карточки; сами договоры добавляются во вкладке «Справочники».</p>
     </div>
   </section>
 
@@ -584,6 +577,7 @@
 
 <!-- ===== модалка ЗП ===== -->
 <div id="zpOverlay" class="overlay hidden" onclick="if(event.target === this) closeZpModal()">
+
   <div class="modal">
     <h3 id="zpModalTitle">Новая запись</h3>
     <label>Номер договора <input type="text" id="zNum" placeholder="Например: 123-2027"></label>
@@ -659,10 +653,37 @@ function daysLeft(dateStr) {
   const now = new Date(); now.setHours(0,0,0,0);
   return Math.round((d - now) / 86400000);
 }
+function num(v) { const n = parseFloat(v); return isNaN(n) ? 0 : n; }
+function rub(v) {
+  return v.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' руб.';
+}
 
 // ===== вкладки =====
 let currentTab = 'tasks';
 function closeStatusMenu() { const m = document.getElementById('statusMenu'); if (m) m.classList.add('hidden'); }
+function showTab(name) {
+  closeStatusMenu();
+  currentTab = name;
+  localStorage.setItem('strazh_tab', name);
+  document.getElementById('secTasks').classList.toggle('hidden', name !== 'tasks');
+  document.getElementById('secCal').classList.toggle('hidden', name !== 'cal');
+  document.getElementById('secCalc').classList.toggle('hidden', name !== 'calc');
+  document.getElementById('secDoc').classList.toggle('hidden', name !== 'doc');
+  document.getElementById('secRef').classList.toggle('hidden', name !== 'ref');
+  document.getElementById('secDd').classList.toggle('hidden', name !== 'dd');
+  document.getElementById('secZp').classList.toggle('hidden', name !== 'zp');
+  document.getElementById('tabTasks').classList.toggle('on', name === 'tasks');
+  document.getElementById('tabCal').classList.toggle('on', name === 'cal');
+  document.getElementById('tabCalc').classList.toggle('on', name === 'calc');
+  document.getElementById('tabDoc').classList.toggle('on', name === 'doc');
+  document.getElementById('tabRef').classList.toggle('on', name === 'ref');
+  document.getElementById('tabDd').classList.toggle('on', name === 'dd');
+  document.getElementById('tabZp').classList.toggle('on', name === 'zp');
+  if (name === 'cal') { renderCal(); renderCalDay(); }
+  if (name === 'ref') refRender();
+  if (name === 'dd') ddRender();
+  if (name === 'zp') { renderZp(); zpShowSub(zpSub); }
+}
 
 // ===== задачи =====
 const STATUSES = [
@@ -688,7 +709,6 @@ function loadTasks() {
 }
 function saveTasksStore(r) { localStorage.setItem('strazh_tasks', JSON.stringify(r)); }
 
-// команда: имена собираются из задач; добавленные вручную — отдельный справочник
 function loadWho() { try { return JSON.parse(localStorage.getItem('strazh_who')) || []; } catch(e) { return []; } }
 function saveWho(a) { localStorage.setItem('strazh_who', JSON.stringify(a)); }
 function allWho(tasks) {
@@ -708,6 +728,7 @@ function fillWhoSelect(selId, cur) {
   let html = '<option value="">— выбрать —</option><option value="__custom">Свой вариант…</option>';
   names.forEach(n => { html += '<option value="' + esc(n) + '"' + (cur === n ? ' selected' : '') + '>' + esc(n) + '</option>'; });
   document.getElementById(selId).innerHTML = html;
+  document.getElementById(selId).value = cur || '';
 }
 function toggleCustomWho() {
   document.getElementById('tWhoCustomWrap').classList.toggle('hidden', document.getElementById('tWho').value !== '__custom');
@@ -743,30 +764,28 @@ function openEditModal(id) {
   editingId = id;
   document.getElementById('eName').value = t.name;
   document.getElementById('eDate').value = t.date || '';
-  fillWhoSelect('eWho', t.who || '');
-  if (t.who && !['__custom'].includes(t.who) && !allWho().includes(t.who)) fillWhoSelect('eWho', '__custom');
-  if ((t.who || '') && document.getElementById('eWho').value !== t.who) document.getElementById('eWho').value = '__custom';
-  document.getElementById('eWhoCustom').value = (document.getElementById('eWho').value === '__custom') ? (t.who || '') : '';
+  const known = allWho().indexOf(t.who || '') !== -1;
+  fillWhoSelect('eWho', known ? t.who : (t.who ? '__custom' : ''));
+  document.getElementById('eWhoCustom').value = known ? '' : (t.who || '');
   document.getElementById('eWhoCustomWrap').classList.toggle('hidden', document.getElementById('eWho').value !== '__custom');
   document.getElementById('editOverlay').classList.remove('hidden');
 }
 function closeEditModal() { document.getElementById('editOverlay').classList.add('hidden'); editingId = null; }
 function saveEdit() {
-  const t = loadTasks().find(x => x.id === editingId);
+  const r = loadTasks();
+  const t = r.find(x => x.id === editingId);
   if (!t) return;
   const name = document.getElementById('eName').value.trim();
   if (!name) { alert('Введите название задачи'); return; }
   let who = document.getElementById('eWho').value;
   if (who === '__custom') who = document.getElementById('eWhoCustom').value.trim();
   t.name = name; t.who = who; t.date = document.getElementById('eDate').value || '';
-  saveTasksStore(t.slice ? loadTasks() : []);
-  saveTasksStore(loadTasks().map(x => x.id === t.id ? t : x));
-  closeEditModal(); buildWhoSelect(); render();
+  saveTasksStore(r); closeEditModal(); buildWhoSelect(); render();
 }
 function delTaskFromEdit() {
   if (!confirm('Удалить задачу?')) return;
-  const r = loadTasks().filter(x => x.id !== editingId);
-  saveTasksStore(r); closeEditModal(); buildWhoSelect(); render();
+  saveTasksStore(loadTasks().filter(x => x.id !== editingId));
+  closeEditModal(); buildWhoSelect(); render();
 }
 function toggleDone(id) {
   const r = loadTasks();
@@ -778,11 +797,10 @@ function toggleDone(id) {
   saveTasksStore(r); render();
 }
 function delTask(id) {
-  const r = loadTasks().filter(x => x.id !== id);
-  saveTasksStore(r); buildWhoSelect(); render();
+  saveTasksStore(loadTasks().filter(x => x.id !== id));
+  buildWhoSelect(); render();
 }
 
-// меню статусов
 let menuTaskId = null;
 function openStatusMenu(ev, id) {
   ev.stopPropagation();
@@ -813,13 +831,12 @@ function pickStatus(v) {
 }
 document.addEventListener('click', function(e) {
   const menu = document.getElementById('statusMenu');
-  if (menu && !menu.classList.contains('hidden') && !e.target.closest('.status-menu') && !e.target.closest('.status-pill')) closeStatusMenu();
+  if (menu && !menu.classList.contains('hidden') && !e.target.closest('.status-menu') && !e.target.closest('.status-pill') && !e.target.closest('.doc-status-pill')) closeStatusMenu();
 });
 
 function taskDeadline(t) {
   if (t.status === 'done') return null;
-  if (t.date) return t.date;
-  return null;
+  return t.date || null;
 }
 function render() {
   const tasks = loadTasks();
@@ -838,7 +855,6 @@ function render() {
   document.getElementById('cSoon').textContent = soon;
   document.getElementById('cOver').textContent = over;
   document.getElementById('cDone').textContent = counts.done;
-  // полоса статусов
   const bar = document.getElementById('statusBar');
   const total = tasks.length;
   if (!total) { bar.innerHTML = ''; }
@@ -849,7 +865,6 @@ function render() {
       return '<div class="sb-' + s.v + '" style="width:' + (n / total * 100) + '%" title="' + s.t + ': ' + n + '"></div>';
     }).join('');
   }
-  // загрузка команды
   const names = allWho();
   const lb = document.getElementById('loadBlock');
   if (!names.length) lb.innerHTML = '<p class="note">Исполнителей нет — добавьте первую задачу</p>';
@@ -867,7 +882,6 @@ function render() {
       '<div class="load-track"><div class="load-fill' + (p.all === max && p.all > 0 ? ' max' : '') + '" style="width:' + (p.all / max * 100) + '%"></div></div></div>'
     ).join('');
   }
-  // горящее
   const hot = tasks.filter(t => { const d = taskDeadline(t); return d && daysLeft(d) < 0; })
     .sort((a, b) => daysLeft(a.date) - daysLeft(b.date));
   const hc = document.getElementById('hotCard');
@@ -879,7 +893,6 @@ function render() {
       '<div class="meta"><span class="badge over">просрочено на ' + Math.abs(daysLeft(t.date)) + ' дн.</span>' + (t.who ? '<span>' + esc(t.who) + '</span>' : '') + '</div></div></div>'
     ).join('');
   }
-  // список
   let list = tasks.filter(t => {
     if (fWho !== 'all' && t.who !== fWho) return false;
     if (fCat === 'done' && t.status !== 'done') return false;
@@ -901,7 +914,7 @@ function render() {
   const tl = document.getElementById('taskList');
   if (!list.length) { tl.innerHTML = '<p class="note">Задач нет — нажмите «+»</p>'; return; }
   if (vView === 'status') {
-    tl.innerHTML = STATUSES.filter(s => counts[s.v] > 0 || list.some(t => (t.status || 'queue') === s.v)).map(s => {
+    tl.innerHTML = STATUSES.map(s => {
       const grp = list.filter(t => (t.status || 'queue') === s.v);
       if (!grp.length) return '';
       return '<div class="load-title">' + s.t + ' · ' + grp.length + '</div>' + grp.map(t => taskCard(t)).join('');
@@ -939,23 +952,35 @@ function taskCard(t) {
     '<button class="del" title="' + (t.done ? 'Вернуть в работу' : 'Выполнено') + '" onclick="toggleDone(\'' + t.id + '\')">✓</button>' +
     '<button class="del" title="Удалить" onclick="delTask(\'' + t.id + '\')">✕</button></div></div>';
 }
+
 // ===== календарь =====
 let calCur = new Date();
 let calSelDate = null;
 function calKey(y, m, d) { return y + '-' + String(m+1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
+function renderCalDay() {
+  if (!calSelDate) return;
+  const p = calSelDate.split('-');
+  const d = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
+  const dd = String(d.getDate()).padStart(2,'0'), mm = String(d.getMonth()+1).padStart(2,'0');
+  const wd = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'][d.getDay()];
+  document.getElementById('calDayTitle').textContent = dd + '.' + mm + '.' + p[0] + ', ' + wd;
+  const list = loadTasks().filter(t => t.date === calSelDate);
+  document.getElementById('calDayList').innerHTML = list.length
+    ? list.map(t => taskCard(t)).join('')
+    : '<p class="note">На этот день задач нет</p>';
+}
 function renderCal() {
   const y = calCur.getFullYear(), m = calCur.getMonth();
   const months = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
   document.getElementById('calTitle').textContent = months[m] + ' ' + y;
   const first = new Date(y, m, 1);
-  let shift = (first.getDay() + 6) % 7; // неделя с понедельника
+  let shift = (first.getDay() + 6) % 7;
   const dim = new Date(y, m+1, 0).getDate();
   const grid = document.getElementById('calGrid');
   const tasks = loadTasks();
   const today = new Date();
   const tk = calKey(today.getFullYear(), today.getMonth(), today.getDate());
   let html = '';
-  const now = new Date(); now.setHours(0,0,0,0);
   for (let i = 0; i < 42; i++) {
     const dayNum = i - shift + 1;
     const cur = new Date(y, m, dayNum);
@@ -987,22 +1012,10 @@ function calMove(dir) {
 function calPick(dk) {
   calSelDate = dk;
   renderCal();
-  const p = dk.split('-');
-  const d = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
-  const dd = String(d.getDate()).padStart(2,'0'), mm = String(d.getMonth()+1).padStart(2,'0');
-  const wd = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'][d.getDay()];
-  document.getElementById('calDayTitle').textContent = dd + '.' + mm + '.' + p[0] + ', ' + wd;
-  const list = loadTasks().filter(t => t.date === dk);
-  document.getElementById('calDayList').innerHTML = list.length
-    ? list.map(t => taskCard(t)).join('')
-    : '<p class="note">На этот день задач нет</p>';
+  renderCalDay();
 }
 
 // ===== калькулятор =====
-function num(v) { const n = parseFloat(v); return isNaN(n) ? 0 : n; }
-function rub(v) {
-  return v.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' руб.';
-}
 function calc() {
   const f4 = num(document.getElementById('f4').value);
   const f6 = num(document.getElementById('f6').value);
@@ -1038,7 +1051,7 @@ function calc() {
     '<p class="big-line"><span>Полная себестоимость</span><b>' + rub(full) + '</b></p>';
 }
 
-// сумма прописью
+// ===== сумма прописью =====
 function sumWords() {
   const s = Math.round(num(document.getElementById('swSum').value) * 100) / 100;
   const res = document.getElementById('swRes');
@@ -1083,6 +1096,7 @@ function sumWords() {
   out += ' ' + String(kops).padStart(2, '0') + ' ' + form(kops, 'копейка', 'копейки', 'копеек');
   res.innerHTML = '<p style="white-space:normal">' + esc(out) + '</p>';
 }
+
 // ===== раздел ЗП =====
 function zpLoad() {
   let r = [];
@@ -1106,15 +1120,13 @@ function zpShowSub(sub) {
   if (sub === 'table') renderZpTable();
   if (sub === 'month') renderZpMonth();
 }
-function zpMonthAdd(m, n) { // 'YYYY-MM' + n месяцев
+function zpMonthAdd(m, n) {
   const p = m.split('-');
   const d = new Date(parseInt(p[0],10), parseInt(p[1],10)-1 + n, 1);
   return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
 }
 function zpMonthCmp(a, b) { return a < b ? -1 : (a > b ? 1 : 0); }
-function zpDistFor(rec) { // список {m, v} — сохранённое распределение
-  return (rec.distItems || []).filter(x => x.m && num(x.v) !== 0);
-}
+function zpDistFor(rec) { return (rec.distItems || []).filter(x => x.m && num(x.v) !== 0); }
 function zpRemainder(rec) {
   const spent = num(rec.spent);
   const dzp = rec.dzpFlag === 'yes' ? num(rec.dzp) : 0;
@@ -1195,7 +1207,6 @@ function addZpDistRow(m, v) {
   wrap.appendChild(div);
 }
 function zpCalcDist(mode, plan, deadline, noTerm, distStart, payTerm, payDate) {
-  // старт: дата оплаты + срок, иначе текущий месяц
   let start;
   const nowM = new Date().getFullYear() + '-' + String(new Date().getMonth()+1).padStart(2,'0');
   if (payDate && payTerm) start = zpMonthAdd(payDate.slice(0,7), parseInt(payTerm,10));
@@ -1269,7 +1280,7 @@ function saveZp() {
 function zpDel(id) {
   if (!confirm('Удалить запись?')) return;
   zpSaveStore(zpLoad().filter(x => x.id !== id));
-  renderZp(); renderZpTable();
+  renderZp();
 }
 function zpToggleClosed(id) {
   const r = zpLoad();
@@ -1277,7 +1288,7 @@ function zpToggleClosed(id) {
   if (!x) return;
   x.closed = !x.closed;
   x.closedAt = x.closed ? new Date().toISOString() : null;
-  zpSaveStore(r); renderZp(); renderZpTable();
+  zpSaveStore(r); renderZp();
 }
 function zpState(rec) {
   if (rec.closed) return 'closed';
@@ -1292,6 +1303,10 @@ function zpStateBadge(st) {
   if (st === 'noterm') return '<span class="dzp-badge no">срок не определён</span>';
   if (st === 'expired') return '<span class="badge over">срок истёк</span>';
   return '';
+}
+function zpTermShort(m) {
+  const p = m.split('-');
+  return p[1] + '.' + p[0];
 }
 function renderZp() {
   const r = zpLoad();
@@ -1321,7 +1336,7 @@ function renderZp() {
       ? dist.slice(0, 4).map(it => zpTermShort(it.m) + ': ' + rub(it.v)).join(' · ') + (dist.length > 4 ? ' …' : '')
       : '';
     return '<div class="zrec' + (st === 'closed' ? ' closed' : '') + (st === 'noterm' ? ' no-term' : '') + '">' +
-      '<div class="ztop"><div class="zname' + (!x.num ? ' no-plan' : '') + '" onclick="zpEdit(\'' + x.id + '\')">' +
+      '<div class="ztop"><div class="zname" onclick="zpEdit(\'' + x.id + '\')">' +
       (x.num ? esc(x.num) : 'без номера') +
       ' <span class="type-badge ' + (x.type === 'ГОЗ' ? 'goz' : 'kom') + '">' + esc(x.type) + '</span> ' +
       '<span class="dzp-badge ' + (x.dzpFlag === 'yes' ? 'yes' : 'no') + '">' + (x.dzpFlag === 'yes' ? 'с ДЗП' : 'без ДЗП') + '</span> ' +
@@ -1337,200 +1352,14 @@ function renderZp() {
       '<span>Остаток: <b class="' + (rest < 0 ? 'neg' : '') + '">' + rub(rest) + '</b></span>' +
       (x.dzpFlag === 'yes' && num(x.dzp) ? '<span>ДЗП: <b>' + rub(num(x.dzp)) + '</b></span>' : '<span></span>') +
       '</div>' +
-      (distStr ? '<div class="meta" style="font-size:12px; color:var(--muted); margin-top:6px">Распределение: ' + esc(distStr) + '</div>' : '') +
+      (distStr ? '<div style="font-size:12px; color:var(--muted); margin-top:6px">Распределение: ' + esc(distStr) + '</div>' : '') +
       (x.comment ? '<div class="cmnt">💬 ' + esc(x.comment) + '</div>' : '') +
       '</div>';
   }).join('');
 }
-function zpTermShort(m) {
-  const p = m.split('-');
-  return p[1] + '.' + p[0];
-}
-
-// ===== сводная по месяцам =====
-let zpView = 'compact';
-let zpColFilters = { num: [], contra: [], type: [], dzp: [], term: [] };
-function zpSetView(v) {
-  zpView = v;
-  document.getElementById('zpVwC').classList.toggle('on', v === 'compact');
-  document.getElementById('zpVwE').classList.toggle('on', v === 'expanded');
-  renderZpTable();
-}
-function zpClearColFilters() { zpColFilters = { num: [], contra: [], type: [], dzp: [], term: [] }; renderZpTable(); }
-function zpMonthsAll(r) {
-  const set = [];
-  const cm = new Date().getFullYear() + '-' + String(new Date().getMonth()+1).padStart(2,'0');
-  if (set.indexOf(cm) === -1) set.push(cm);
-  r.forEach(x => {
-    (x.distItems || []).forEach(it => { if (it.m && set.indexOf(it.m) === -1) set.push(it.m); });
-    if (x.deadline && !x.noTerm && set.indexOf(x.deadline) === -1) set.push(x.deadline);
-  });
-  set.sort(zpMonthCmp);
-  return set;
-}
-function zpPassFilters(x) {
-  if (zpColFilters.num.length && zpColFilters.num.indexOf(x.num || '(без номера)') === -1) return false;
-  if (zpColFilters.contra.length && zpColFilters.contra.indexOf(x.contra || '(без контрагента)') === -1) return false;
-  if (zpColFilters.type.length && zpColFilters.type.indexOf(x.type) === -1) return false;
-  if (zpColFilters.dzp.length && zpColFilters.dzp.indexOf(x.dzpFlag === 'yes' ? 'с ДЗП' : 'без ДЗП') === -1) return false;
-  if (zpColFilters.term.length && zpColFilters.term.indexOf(zpTermText(x)) === -1) return false;
-  return true;
-}
-function zpOpenColFilter(ev, col, title) {
-  ev.stopPropagation();
-  closeStatusMenu();
-  const r = zpLoad().filter(x => !x.closed || true);
-  const vals = [];
-  r.forEach(x => {
-    const v = col === 'num' ? (x.num || '(без номера)') : col === 'contra' ? (x.contra || '(без контрагента)') :
-      col === 'type' ? x.type : col === 'dzp' ? (x.dzpFlag === 'yes' ? 'с ДЗП' : 'без ДЗП') : zpTermText(x);
-    if (vals.indexOf(v) === -1) vals.push(v);
-  });
-  vals.sort();
-  const menu = document.getElementById('statusMenu');
-  const rct = ev.currentTarget.getBoundingClientRect();
-  menu.style.top = Math.min(rct.bottom + 6, window.innerHeight - 320) + 'px';
-  menu.style.left = Math.max(8, Math.min(rct.left, window.innerWidth - 246)) + 'px';
-  const cur = zpColFilters[col] || [];
-  menu.innerHTML = '<div class="fmenu-title">' + title + '</div>' +
-    '<div class="fmenu-actions"><button class="btn clear" onclick="zpFilterAll(\'' + col + '\')">Выделить все</button>' +
-    '<button class="btn clear" onclick="zpFilterNone(\'' + col + '\')">Снять все</button></div>' +
-    '<div class="fmenu-list">' + vals.map(v =>
-      '<label class="fmenu-item"><input type="checkbox" onchange="zpFilterPick(\'' + col + '\', this)" value="' + esc(v) + '"' + (cur.indexOf(v) !== -1 ? ' checked' : '') + '>' + esc(v) + '</label>'
-    ).join('') + '</div>';
-  menu.classList.remove('hidden');
-}
-function zpFilterPick(col, cb) {
-  const arr = zpColFilters[col];
-  const v = cb.value;
-  const i = arr.indexOf(v);
-  if (cb.checked && i === -1) arr.push(v);
-  if (!cb.checked && i !== -1) arr.splice(i, 1);
-  renderZpTable();
-  // меню перерисовывается renderZpTable-скрытием? нет: меню остаётся открытым
-}
-function zpFilterAll(col) {
-  const r = zpLoad();
-  zpColFilters[col] = [];
-  renderZpTable();
-}
-function zpFilterNone(col) { zpColFilters[col] = []; renderZpTable(); }
-function zpTableHtml() {
-  const r = zpLoad().filter(zpPassFilters);
-  const months = zpMonthsAll(r);
-   const thf = (t, col, title, zl) => '<th' + (zl ? ' class="zl col-filter' : ' class="col-filter') + ((zpColFilters[col]||[]).length ? ' f-active' : '') + '" onclick="zpOpenColFilter(event,\'' + col + '\',\'' + title + '\')">' + t + ((zpColFilters[col]||[]).length ? '<span class="fmark"> •</span>' : '') + '</th>';
-  let html = '<table class="zp-tbl"><thead><tr>' +
-    thf('Договор', 'num', 'Договор', true) + thf('Контрагент', 'contra', 'Контрагент') +
-    thf('Тип', 'type', 'Тип') + thf('ДЗП', 'dzp', 'Признак ДЗП') + thf('Срок', 'term', 'Срок') +
-    months.map(m => '<th>' + zpTermShort(m) + '</th>').join('') +
-    '<th>План</th><th>Затрачено</th><th>Остаток</th></tr></thead><tbody>';
-  if (zpView === 'compact') {
-    const gsum = {}, ksum = {}, tot = {};
-    months.forEach(m => { gsum[m] = 0; ksum[m] = 0; tot[m] = 0; });
-    let gTot = 0, kTot = 0, allTot = 0;
-    r.forEach(x => {
-      const tgt = x.type === 'ГОЗ' ? gsum : ksum;
-      (x.distItems || []).forEach(it => {
-        if (tgt[it.m] !== undefined) { tgt[it.m] += num(it.v); tot[it.m] += num(it.v); }
-      });
-      if (x.type === 'ГОЗ') gTot += num(x.plan); else kTot += num(x.plan);
-      allTot += num(x.plan);
-    });
-    const row = (lbl, obj, t) => '<tr><td class="zl" colspan="5">' + lbl + '</td>' +
-      months.map(m => '<td>' + (obj[m] ? rub(obj[m]) : '') + '</td>').join('') +
-      '<td class="total">' + rub(t) + '</td><td></td><td></td></tr>';
-    html += row('ГОЗ', gsum, gTot) + row('КОМ', ksum, kTot) + row('Всего', tot, allTot);
-  } else {
-    r.forEach(x => {
-      const dist = {}; zpDistFor(x).forEach(it => { dist[it.m] = num(it.v); });
-      const rest = zpRemainder(x);
-      const monthCells = months.map(m => '<td>' + (dist[m] ? rub(dist[m]) : '') + '</td>').join('');
-      const cls = x.closed ? ' class="zp-closed"' : '';
-      html += '<tr' + cls + '><td class="zl clickable" onclick="zpEdit(\'' + x.id + '\')">' + esc(x.num || '(без номера)') + '</td>' +
-        '<td>' + esc(x.contra || '') + '</td>' +
-        '<td><span class="type-badge ' + (x.type === 'ГОЗ' ? 'goz' : 'kom') + '">' + esc(x.type) + '</span></td>' +
-        '<td class="dzpc">' + (x.dzpFlag === 'yes' ? 'да' : 'нет') + '</td>' +
-        '<td>' + zpTermText(x) + '</td>' + monthCells +
-        '<td class="total">' + rub(num(x.plan)) + '</td>' +
-        '<td>' + rub(num(x.spent)) + '</td>' +
-        '<td class="' + (rest < 0 ? 'neg-rest' : 'pos-rest') + '">' + rub(rest) + '</td></tr>';
-    });
-    // итоговая строка
-    let sPlan = 0, sSpent = 0, sDzp = 0;
-    const msum = {}; months.forEach(m => msum[m] = 0);
-    r.forEach(x => {
-      zpDistFor(x).forEach(it => { if (msum[it.m] !== undefined) msum[it.m] += num(it.v); });
-      sPlan += num(x.plan); sSpent += num(x.spent);
-      if (x.dzpFlag === 'yes') sDzp += num(x.dzp);
-    });
-    html += '<tr class="total"><td class="zl" colspan="5">Итого</td>' +
-      months.map(m => '<td>' + (msum[m] ? rub(msum[m]) : '') + '</td>').join('') +
-      '<td>' + rub(sPlan) + '</td><td>' + rub(sSpent) + '</td>' +
-      '<td>' + rub(sPlan - sSpent - sDzp) + '</td></tr>';
-  }
-  html += '</tbody></table>';
-  return html;
-}
-function renderZpTable() {
-  document.getElementById('zpTable').innerHTML = zpTableHtml();
-}
-function zpScrollTable(dir) {
-  const w = document.querySelector('.zp-wrap');
-  if (w) w.scrollLeft += dir * 320;
-}
-function zpExportTable() {
-  const html = '<html><head><meta charset="UTF-8"></head><body>' + zpTableHtml() + '</body></html>';
-  const blob = new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  const d = new Date(); const p = n => (n < 10 ? '0' : '') + n;
-  a.download = 'zp_table_' + d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + '.xls';
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-}
-
-// ===== план на месяц =====
-function renderZpMonth() {
-  const mv = document.getElementById('zpMonthPick').value;
-  const el = document.getElementById('zpMonthInfo');
-  if (!mv) { el.innerHTML = '<p class="note">Выберите месяц</p>'; return; }
-  const r = zpLoad();
-  const rows = [];
-  let tot = 0, totG = 0, totK = 0;
-  r.forEach(x => {
-    const v = zpDistFor(x).filter(it => it.m === mv).reduce((s, it) => s + num(it.v), 0);
-    if (!v) return;
-    const rest = zpRemainder(x);
-    rows.push({ x: x, v: v, rest: rest });
-    tot += v;
-    if (x.type === 'ГОЗ') totG += v; else totK += v;
-  });
-  el.innerHTML = (rows.length
-    ? rows.map(rr => '<div class="zrec' + (rr.x.closed ? ' closed' : '') + '"><div class="ztop"><div class="zname" onclick="zpEdit(\'' + rr.x.id + '\')">' +
-        esc(rr.x.num || '(без номера)') +
-        ' <span class="type-badge ' + (rr.x.type === 'ГОЗ' ? 'goz' : 'kom') + '">' + esc(rr.x.type) + '</span></div>' +
-        '<div class="zbtns"></div></div>' +
-        '<div class="zgrid"><span>Контрагент: <b>' + esc(rr.x.contra || '') + '</b></span>' +
-        '<span>План на месяц: <b>' + rub(rr.v) + '</b></span>' +
-        '<span>Остаток по договору: <b class="' + (rr.rest < 0 ? 'neg' : '') + '">' + rub(rr.rest) + '</b></span>' +
-        '<span></span></div></div>').join('')
-    : '<p class="note">На этот месяц распределений нет</p>') +
-    (rows.length ? '<hr class="hr"><div class="zgrid"><span>ГОЗ: <b>' + rub(totG) + '</b></span>' +
-      '<span>КОМ: <b>' + rub(totK) + '</b></span><span>Всего: <b>' + rub(tot) + '</b></span><span></span></div>' : '');
-}
-function zpExportMonth() {
-  const mv = document.getElementById('zpMonthPick').value;
-  if (!mv) { alert('Выберите месяц'); return; }
-  const html = '<html><head><meta charset="UTF-8"></head><body><h3>План на ' + zpTermShort(mv) + '</h3>' +
-    document.getElementById('zpMonthInfo').innerHTML + '</body></html>';
-  const blob = new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'zp_month_' + mv + '.xls';
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-}
-// ===== справочники: контрагенты, номера договоров, продукция =====
-let refEditType = null, refEditId = null, refModalType = null;
-
+// ===== справочники (компакт) =====
+let curRefType = 'contra';
+const REF_TITLES = { contra: 'Контрагенты', dnum: 'Договоры', prod: 'Продукция и услуги' };
 function refLoad() {
   let r = { contra: [], dnum: [], prod: [] };
   try { r = Object.assign(r, JSON.parse(localStorage.getItem('strazh_refs')) || {}); } catch(e) {}
@@ -1543,23 +1372,50 @@ function refLoad() {
   return r;
 }
 function refSaveStore(r) { localStorage.setItem('strazh_refs', JSON.stringify(r)); }
-
+function refContraName(contraId) {
+  const c = refLoad().contra.find(x => x.id === contraId);
+  return c ? c.name : '';
+}
+function refShowTab(type) {
+  curRefType = type;
+  document.getElementById('refTab1').classList.toggle('on', type === 'contra');
+  document.getElementById('refTab2').classList.toggle('on', type === 'dnum');
+  document.getElementById('refTab3').classList.toggle('on', type === 'prod');
+  document.getElementById('refSearch').value = '';
+  refRender();
+}
+function refRender() {
+  const refs = refLoad();
+  const q = (document.getElementById('refSearch').value || '').trim().toLowerCase();
+  const list = refs[curRefType] || [];
+  document.getElementById('refTitle').textContent = REF_TITLES[curRefType] + ' · ' + list.length;
+  const filtered = list.filter(x => {
+    if (!q) return true;
+    const hay = (x.name || '') + (curRefType === 'dnum' ? ' ' + refContraName(x.contraId) : '');
+    return hay.toLowerCase().indexOf(q) !== -1;
+  });
+  const el = document.getElementById('refList');
+  if (!filtered.length) { el.innerHTML = '<p class="note">' + (q ? 'Ничего не найдено' : 'Пусто — добавьте кнопкой «+ добавить»') + '</p>'; return; }
+  el.innerHTML = filtered.map(x =>
+    '<div class="rrow"><div class="rmain" onclick="refEdit(\'' + curRefType + '\',\'' + x.id + '\')"><div class="rname">' + esc(x.name) + '</div>' +
+    (curRefType === 'dnum' && x.contraId ? '<div class="rsub">' + esc(refContraName(x.contraId)) + '</div>' : '') +
+    '</div><button class="del" onclick="refDel(\'' + curRefType + '\',\'' + x.id + '\')">✕</button></div>'
+  ).join('');
+}
 function refAdd(type) {
-  refModalType = type; refEditType = null; refEditId = null;
-  const titles = { contra: 'Контрагент', dnum: 'Номер договора', prod: 'Продукция / услуга' };
-  document.getElementById('refModalTitle').textContent = 'Добавить — ' + titles[type];
+  refModalType = type; refEditId = null;
+  document.getElementById('refModalTitle').textContent = 'Добавить — ' + REF_TITLES[type];
   renderRefModalBody(null);
   document.getElementById('refOverlay').classList.remove('hidden');
 }
 function refEdit(type, id) {
-  refModalType = type; refEditType = type; refEditId = id;
-  const titles = { contra: 'Контрагент', dnum: 'Номер договора', prod: 'Продукция / услуга' };
-  document.getElementById('refModalTitle').textContent = 'Редактировать — ' + titles[type];
-  const refs = refLoad();
-  const item = refs[type].find(x => x.id === id);
+  refModalType = type; refEditId = id;
+  document.getElementById('refModalTitle').textContent = 'Редактировать — ' + REF_TITLES[type];
+  const item = refLoad()[type].find(x => x.id === id);
   renderRefModalBody(item || null);
   document.getElementById('refOverlay').classList.remove('hidden');
 }
+let refModalType = null, refEditId = null;
 function closeRefModal() { document.getElementById('refOverlay').classList.add('hidden'); refModalType = null; refEditId = null; }
 function renderRefModalBody(item) {
   const type = refModalType;
@@ -1575,7 +1431,7 @@ function renderRefModalBody(item) {
     });
     html = '<label>Номер договора <input type="text" id="refName" value="' + esc(item ? (item.name || '') : '') + '" placeholder="Например: 123-2027"></label>' +
       '<label>Контрагент <select id="refDnumContra">' + opts + '</select></label>';
-  } else if (type === 'prod') {
+  } else {
     html = '<label>Наименование продукции или услуги <input type="text" id="refName" value="' + esc(item ? (item.name || '') : '') + '" placeholder="Например: РКМ - изделие - ХХХП"></label>';
   }
   document.getElementById('refModalBody').innerHTML = html;
@@ -1585,74 +1441,26 @@ function saveRef() {
   const name = (document.getElementById('refName').value || '').trim();
   if (!name) { alert('Введите наименование'); return; }
   const refs = refLoad();
-  if (refModalType === 'contra') {
-    if (refEditId) {
-      const it = refs.contra.find(x => x.id === refEditId);
-      if (it) it.name = name;
-    } else {
-      refs.contra.unshift({ id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2,7), name: name });
-    }
-  } else if (refModalType === 'dnum') {
-    const cid = document.getElementById('refDnumContra').value || '';
-    if (refEditId) {
-      const it = refs.dnum.find(x => x.id === refEditId);
-      if (it) { it.name = name; it.contraId = cid; }
-    } else {
-      refs.dnum.unshift({ id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2,7), name: name, contraId: cid });
-    }
-  } else if (refModalType === 'prod') {
-    if (refEditId) {
-      const it = refs.prod.find(x => x.id === refEditId);
-      if (it) it.name = name;
-    } else {
-      refs.prod.unshift({ id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2,7), name: name });
-    }
+  const t = refModalType;
+  if (refEditId) {
+    const it = refs[t].find(x => x.id === refEditId);
+    if (it) { it.name = name; if (t === 'dnum') it.contraId = document.getElementById('refDnumContra').value || ''; }
+  } else {
+    const rec = { id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2,7), name: name };
+    if (t === 'dnum') rec.contraId = document.getElementById('refDnumContra').value || '';
+    refs[t].unshift(rec);
   }
-  refSaveStore(refs);
-  closeRefModal();
-  renderRef();
+  refSaveStore(refs); closeRefModal(); refRender();
 }
 function refDel(type, id) {
   if (!confirm('Удалить запись из справочника? Если она используется в документах, там останется сохранённый текст.')) return;
   const refs = refLoad();
   const i = refs[type].findIndex(x => x.id === id);
   if (i !== -1) refs[type].splice(i, 1);
-  refSaveStore(refs);
-  renderRef();
+  refSaveStore(refs); refRender();
 }
-function refContraName(contraId) {
-  const refs = refLoad();
-  const c = refs.contra.find(x => x.id === contraId);
-  return c ? c.name : '';
-}
-function renderRef() {
-  const refs = refLoad();
-  const qC = (document.getElementById('refSearchContra') ? document.getElementById('refSearchContra').value : '').trim().toLowerCase();
-  const qD = (document.getElementById('refSearchDnum') ? document.getElementById('refSearchDnum').value : '').trim().toLowerCase();
-  const qP = (document.getElementById('refSearchProd') ? document.getElementById('refSearchProd').value : '').trim().toLowerCase();
-  const lc = document.getElementById('refListContra');
-  const ld = document.getElementById('refListDnum');
-  const lp = document.getElementById('refListProd');
-  const contraFiltered = refs.contra.filter(x => !qC || (x.name || '').toLowerCase().indexOf(qC) !== -1);
-  const dnumFiltered = refs.dnum.filter(x => {
-    if (!qD) return true;
-    const hay = ((x.name || '') + ' ' + refContraName(x.contraId)).toLowerCase();
-    return hay.indexOf(qD) !== -1;
-  });
-  const prodFiltered = refs.prod.filter(x => !qP || (x.name || '').toLowerCase().indexOf(qP) !== -1);
-  lc.innerHTML = contraFiltered.length
-    ? contraFiltered.map(x => '<div class="ref-item"><div><div class="rname clickable" onclick="refEdit(\'contra\',\'' + x.id + '\')">' + esc(x.name) + '</div></div><button class="del" onclick="refDel(\'contra\',\'' + x.id + '\')">✕</button></div>').join('')
-    : '<p class="note">Контрагентов нет — добавь первого кнопкой «+ добавить»</p>';
-  ld.innerHTML = dnumFiltered.length
-    ? dnumFiltered.map(x => '<div class="ref-item"><div><div class="rname clickable" onclick="refEdit(\'dnum\',\'' + x.id + '\')">' + esc(x.name) + '</div>' +
-      (x.contraId ? '<div class="rsub">' + esc(refContraName(x.contraId)) + '</div>' : '') + '</div>' +
-      '<button class="del" onclick="refDel(\'dnum\',\'' + x.id + '\')">✕</button></div>').join('')
-    : '<p class="note">Договоров нет — добавь первый кнопкой «+ добавить»</p>';
-  lp.innerHTML = prodFiltered.length
-    ? prodFiltered.map(x => '<div class="ref-item"><div><div class="rname clickable" onclick="refEdit(\'prod\',\'' + x.id + '\')">' + esc(x.name) + '</div></div><button class="del" onclick="refDel(\'prod\',\'' + x.id + '\')">✕</button></div>').join('')
-    : '<p class="note">Пусто — добавь первое наименование кнопкой «+ добавить»</p>';
-}
-// ===== документы: договорные и отгрузочные =====
+
+// ===== документы: договоры-карточки =====
 const DD_STATUSES = [
   { v: 'sent_vp', t: 'отправлен в ВП', c: 'dss-vp' },
   { v: 'sent_cust', t: 'отправлен заказчику', c: 'dss-cust' },
@@ -1660,8 +1468,7 @@ const DD_STATUSES = [
   { v: 'from_cust', t: 'получено от заказчика', c: 'dss-fromcust' }
 ];
 function ddStatusInfo(v) { return DD_STATUSES.find(s => s.v === v) || DD_STATUSES[0]; }
-let ddSub = 'contract';
-
+let ddOpenIds = [];
 function ddLoad() {
   let r = { contract: [], ship: [] };
   try { r = Object.assign(r, JSON.parse(localStorage.getItem('strazh_docs')) || {}); } catch(e) {}
@@ -1674,37 +1481,15 @@ function ddLoad() {
   return r;
 }
 function ddSaveStore(r) { localStorage.setItem('strazh_docs', JSON.stringify(r)); }
-
-// договоры хранят копии названий: если запись справочника удалят, текст останется
-function ddDnumName(dnumId) { return refLoad().dnum.find(x => x.id === dnumId); }
-function ddDnumText(id, fallback) {
-  const d = ddDnumName(id);
-  if (d) return d.name;
-  return fallback || '';
-}
-function ddContraText(id, fallback) {
-  const refs = refLoad();
-  const c = refs.contra.find(x => x.id === id);
-  if (c) return c.name;
-  return fallback || '';
-}
-
-function ddShowSub(sub) {
-  ddSub = sub;
-  document.getElementById('ddSecContract').classList.toggle('hidden', sub !== 'contract');
-  document.getElementById('ddSecShip').classList.toggle('hidden', sub !== 'ship');
-  document.getElementById('ddTab1').classList.toggle('on', sub === 'contract');
-  document.getElementById('ddTab2').classList.toggle('on', sub === 'ship');
-}
-
 function ddFillDnumSelect(selId, cur) {
   const refs = refLoad();
-  let html = '<option value="">— без договора —</option>';
+  let html = '<option value="">— выбрать договор —</option>';
   refs.dnum.forEach(d => {
     const cName = refContraName(d.contraId);
     html += '<option value="' + d.id + '"' + (cur === d.id ? ' selected' : '') + '>' + esc(d.name) + (cName ? ' — ' + esc(cName) : '') + '</option>';
   });
   document.getElementById(selId).innerHTML = html;
+  document.getElementById(selId).value = cur || '';
 }
 function ddFillContraSelect(selId, cur, customVal) {
   const refs = refLoad();
@@ -1715,25 +1500,22 @@ function ddFillContraSelect(selId, cur, customVal) {
   html += '<option value="__custom"' + (cur === '__custom' ? ' selected' : '') + '>Свой вариант…</option>';
   const sel = document.getElementById(selId);
   sel.innerHTML = html;
+  sel.value = cur || '';
   if (customVal && cur === '__custom') sel.setAttribute('data-custom', customVal);
 }
 function ddSyncContra(prefix) {
-  const dnumId = document.getElementById(prefix + 'DnumSel').value;
-  const d = ddDnumName(dnumId);
-  if (d && d.contraId) {
-    ddFillContraSelect(prefix + 'ContraSel', d.contraId, '');
-    document.getElementById(prefix + 'ContraSel').value = d.contraId;
-  }
+  const d = refLoad().dnum.find(x => x.id === document.getElementById(prefix + 'DnumSel').value);
+  if (d && d.contraId) document.getElementById(prefix + 'ContraSel').value = d.contraId;
 }
-
 let ddCEditingId = null, ddSEditingId = null;
-function ddAddContract() {
+function ddAddContract(dnumId) {
   closeStatusMenu();
   ddCEditingId = null;
   document.getElementById('ddCModalTitle').textContent = 'Договорной документ';
   document.getElementById('ddCName').value = '';
-  ddFillDnumSelect('ddCDnumSel', '');
+  ddFillDnumSelect('ddCDnumSel', dnumId || '');
   ddFillContraSelect('ddCContraSel', '', '');
+  if (dnumId) ddSyncContra('ddC');
   document.getElementById('ddCStatusSel').value = 'sent_vp';
   document.getElementById('ddCOrig').checked = false;
   document.getElementById('ddCCopy').checked = false;
@@ -1764,6 +1546,7 @@ function saveDdContract() {
   const name = document.getElementById('ddCName').value.trim();
   if (!name) { alert('Введите наименование документа'); return; }
   const dnumId = document.getElementById('ddCDnumSel').value || '';
+  if (!dnumId) { alert('Выберите договор. Если договора нет — добавьте его во вкладке «Справочники»'); return; }
   const contraRaw = document.getElementById('ddCContraSel').value || '';
   let contraId = '', contraName = '';
   if (contraRaw === '__custom') {
@@ -1773,13 +1556,11 @@ function saveDdContract() {
   } else if (contraRaw) {
     contraId = contraRaw;
     contraName = refContraName(contraRaw);
-  }
+  } else { alert('Выберите контрагента'); return; }
   const rec = {
-    name: name,
-    dnumId: dnumId,
-    dnumName: ddDnumText(dnumId, ''),
-    contraId: contraId,
-    contraName: contraName,
+    name: name, dnumId: dnumId,
+    dnumName: (refLoad().dnum.find(x => x.id === dnumId) || {}).name || '',
+    contraId: contraId, contraName: contraName,
     status: document.getElementById('ddCStatusSel').value,
     orig: document.getElementById('ddCOrig').checked,
     copy: document.getElementById('ddCCopy').checked,
@@ -1795,16 +1576,15 @@ function saveDdContract() {
     rec.id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
     r.contract.unshift(rec);
   }
-  ddSaveStore(r); closeDdCModal(); renderDd();
+  ddSaveStore(r); closeDdCModal(); ddRender();
 }
 function ddDelContract(id) {
   if (!confirm('Удалить договорной документ?')) return;
   const r = ddLoad();
   const i = r.contract.findIndex(t => t.id === id);
   if (i !== -1) r.contract.splice(i, 1);
-  ddSaveStore(r); renderDd();
+  ddSaveStore(r); ddRender();
 }
-// смена статуса кликом по пилюле — свободно, цепочка любая
 let ddMenuDocId = null;
 function ddOpenStatusMenu(ev, id) {
   ev.stopPropagation();
@@ -1814,8 +1594,7 @@ function ddOpenStatusMenu(ev, id) {
   const rct = ev.currentTarget.getBoundingClientRect();
   menu.style.top = Math.min(rct.bottom + 6, window.innerHeight - 260) + 'px';
   menu.style.left = Math.max(8, Math.min(rct.left, window.innerWidth - 246)) + 'px';
-  const docs = ddLoad();
-  const x = docs.contract.find(t => t.id === id);
+  const x = ddLoad().contract.find(t => t.id === id);
   const cur = x ? (x.status || 'sent_vp') : 'sent_vp';
   menu.innerHTML = DD_STATUSES.map(s =>
     '<div class="opt" onclick="ddPickStatus(\'' + s.v + '\')"><span>' + esc(s.t) + '</span>' + (s.v === cur ? '<b>✓</b>' : '') + '</div>'
@@ -1829,77 +1608,49 @@ function ddPickStatus(v) {
   const r = ddLoad();
   const x = r.contract.find(t => t.id === id);
   if (!x) return;
-  x.status = v;
-  x.statusDate = new Date().toISOString();
-  ddSaveStore(r); renderDd();
+  x.status = v; x.statusDate = new Date().toISOString();
+  ddSaveStore(r); ddRender();
 }
 function ddToggleFlag(id, field) {
   const r = ddLoad();
   const x = r.contract.find(t => t.id === id);
   if (!x) return;
   x[field] = !x[field];
-  ddSaveStore(r); renderDd();
+  ddSaveStore(r); ddRender();
 }
-function ddFlagText(on, label) { return '<span class="flag-pill ' + (on ? 'on' : 'off') + '">' + label + '</span>'; }
-
-function renderDd() {
-  const refs = refLoad();
-  // фильтр договоров в списке договорных документов
-  const dnumSel = document.getElementById('ddCDnum');
-  if (dnumSel && dnumSel.options.length !== refs.dnum.length + 1) {
-    let h = '<option value="all">все</option>';
-    refs.dnum.forEach(d => {
-      const cName = refContraName(d.contraId);
-      h += '<option value="' + d.id + '">' + esc(d.name) + (cName ? ' — ' + esc(cName) : '') + '</option>';
-    });
-    dnumSel.innerHTML = h;
-  }
-  const docs = ddLoad();
-  // договорные
-  const qC = (document.getElementById('ddCSearch').value || '').trim().toLowerCase();
-  const fDnum = dnumSel.value;
-  const fSt = document.getElementById('ddCStatus').value;
-  const fOrig = document.getElementById('ddCOrig').value;
-  const contractFiltered = docs.contract.filter(x => {
-    if (qC) {
-      const hay = ((x.name || '') + ' ' + (x.dnumName || '') + ' ' + (x.contraName || '') + ' ' + (x.comment || '')).toLowerCase();
-      if (hay.indexOf(qC) === -1) return false;
-    }
-    if (fDnum !== 'all' && (x.dnumId || '') !== fDnum) return false;
-    if (fSt !== 'all' && (x.status || 'sent_vp') !== fSt) return false;
-    if (fOrig === 'yes' && !x.orig) return false;
-    if (fOrig === 'no' && x.orig) return false;
-    return true;
-  });
-  const cl = document.getElementById('ddContractList');
-  cl.innerHTML = contractFiltered.length ? contractFiltered.map(x => {
-    const st = ddStatusInfo(x.status);
-    return '<div class="doc-card" style="border-left-color:' + (st.v === 'from_cust' ? 'var(--ok)' : (st.v === 'sent_vp' ? '#a5b4fc' : (st.v === 'sent_cust' ? 'var(--pause)' : 'var(--warn)'))) + '">' +
-      '<div class="info">' +
-      '<div class="name"><span class="clickable" onclick="ddEditContract(\'' + x.id + '\')">' + esc(x.name) + '</span></div>' +
-      '<div class="meta">' +
-      (x.dnumName ? '<span class="who">' + esc(x.dnumName) + '</span>' : '') +
-      (x.contraName ? '<span>' + esc(x.contraName) + '</span>' : '') +
-      '<span class="doc-status-pill ' + st.c + '" onclick="ddOpenStatusMenu(event, \'' + x.id + '\')">' + esc(st.t) + '</span>' +
-      (x.statusDate ? '<span class="stdate">' + fmtDT(x.statusDate) + '</span>' : '') +
-      ddFlagText(x.orig, 'оригинал') + ddFlagText(x.copy, 'копия') + ddFlagText(x.sign, 'подписан только нами') +
-      '</div>' +
-      (x.comment ? '<div class="cmnt">💬 ' + esc(x.comment) + '</div>' : '') +
-      '</div>' +
-      '<div><button class="del" title="Удалить" onclick="ddDelContract(\'' + x.id + '\')">✕</button></div></div>';
-  }).join('') : '<p class="note">Договорных документов нет — добавь первый кнопкой «+ добавить»</p>';
-  // отгрузочные рендерятся в части 5 (ddRenderShip вызывается оттуда)
-  if (typeof ddRenderShip === 'function') ddRenderShip();
+function ddFlagPill(on, label, field, id) {
+  return '<span class="flag-pill ' + (on ? 'on ' : 'off ') + 'fp-' + field + '" onclick="ddToggleFlag(\'' + id + '\',\'' + field + '\')">' + label + '</span>';
 }
-// ===== отгрузочные документы =====
-function ddAddShip() {
+function docCardHtml(x) {
+  const st = ddStatusInfo(x.status);
+  const border = st.v === 'from_cust' ? 'var(--ok)' : st.v === 'sent_vp' ? '#a5b4fc' : st.v === 'sent_cust' ? 'var(--pause)' : 'var(--warn)';
+  return '<div class="doc-card" style="border-left-color:' + border + '">' +
+    '<div class="info"><div class="name"><span class="clickable" onclick="ddEditContract(\'' + x.id + '\')">' + esc(x.name) + '</span></div>' +
+    '<div class="meta">' +
+    (x.dnumName ? '<span class="who">' + esc(x.dnumName) + '</span>' : '') +
+    (x.contraName ? '<span>' + esc(x.contraName) + '</span>' : '') +
+    '<span class="doc-status-pill ' + st.c + '" onclick="ddOpenStatusMenu(event, \'' + x.id + '\')">' + esc(st.t) + '</span>' +
+    (x.statusDate ? '<span class="stdate">' + fmtDT(x.statusDate) + '</span>' : '') +
+    ddFlagPill(x.orig, 'оригинал', 'orig', x.id) +
+    ddFlagPill(x.copy, 'копия', 'copy', x.id) +
+    ddFlagPill(x.sign, 'подписан только нами', 'sign', x.id) +
+    '</div>' +
+    (x.comment ? '<div class="cmnt">💬 ' + esc(x.comment) + '</div>' : '') +
+    '</div><div><button class="del" title="Удалить" onclick="ddDelContract(\'' + x.id + '\')">✕</button></div></div>';
+}
+function ddConDocsHtml(dnumId) {
+  const docs = ddLoad().contract.filter(x => x.dnumId === dnumId);
+  return docs.length ? docs.map(x => docCardHtml(x)).join('') : '<p class="note" style="padding:6px 0">Документов пока нет</p>';
+}
+function ddAddShip(dnumId) {
   closeStatusMenu();
   ddSEditingId = null;
   document.getElementById('ddSModalTitle').textContent = 'Отгрузочный документ';
   document.getElementById('ddSName').value = '';
   document.getElementById('ddSNumber').value = '';
-  ddFillDnumSelect('ddSDnumSel', '');
+  ddFillDnumSelect('ddSDnumSel', dnumId || '');
   ddFillContraSelect('ddSContraSel', '', '');
+  if (dnumId) ddSyncContra('ddS');
   document.getElementById('ddSSentDate').value = '';
   document.getElementById('ddSGotDate').value = '';
   document.getElementById('ddSComment').value = '';
@@ -1927,6 +1678,7 @@ function saveDdShip() {
   const name = document.getElementById('ddSName').value.trim();
   if (!name) { alert('Введите наименование документа'); return; }
   const dnumId = document.getElementById('ddSDnumSel').value || '';
+  if (!dnumId) { alert('Выберите договор. Если договора нет — добавьте его во вкладке «Справочники»'); return; }
   const contraRaw = document.getElementById('ddSContraSel').value || '';
   let contraId = '', contraName = '';
   if (contraRaw === '__custom') {
@@ -1936,19 +1688,15 @@ function saveDdShip() {
   } else if (contraRaw) {
     contraId = contraRaw;
     contraName = refContraName(contraRaw);
-  }
+  } else { alert('Выберите контрагента'); return; }
   const sentDate = document.getElementById('ddSSentDate').value || '';
   const gotDate = document.getElementById('ddSGotDate').value || '';
   if (sentDate && gotDate && gotDate < sentDate) { alert('Дата получения оригинала не может быть раньше даты отправки'); return; }
   const rec = {
-    name: name,
-    number: document.getElementById('ddSNumber').value.trim(),
-    dnumId: dnumId,
-    dnumName: ddDnumText(dnumId, ''),
-    contraId: contraId,
-    contraName: contraName,
-    sentDate: sentDate,
-    gotDate: gotDate,
+    name: name, number: document.getElementById('ddSNumber').value.trim(),
+    dnumId: dnumId, dnumName: (refLoad().dnum.find(x => x.id === dnumId) || {}).name || '',
+    contraId: contraId, contraName: contraName,
+    sentDate: sentDate, gotDate: gotDate,
     comment: document.getElementById('ddSComment').value.trim()
   };
   const r = ddLoad();
@@ -1959,61 +1707,99 @@ function saveDdShip() {
     rec.id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
     r.ship.unshift(rec);
   }
-  ddSaveStore(r); closeDdSModal(); renderDd();
+  ddSaveStore(r); closeDdSModal(); ddRender();
 }
 function ddDelShip(id) {
   if (!confirm('Удалить отгрузочный документ?')) return;
   const r = ddLoad();
   const i = r.ship.findIndex(t => t.id === id);
   if (i !== -1) r.ship.splice(i, 1);
-  ddSaveStore(r); renderDd();
+  ddSaveStore(r); ddRender();
 }
-function ddDaysSince(dateStr) {
-  if (!dateStr) return null;
-  const p = dateStr.split('-');
+function ddDaysSince(ds) {
+  if (!ds) return null;
+  const p = ds.split('-');
   const d = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
   if (isNaN(d.getTime())) return null;
   return Math.floor((new Date() - d) / 86400000);
 }
-function ddRenderShip() {
-  const docs = ddLoad();
-  const qS = (document.getElementById('ddSSearch').value || '').trim().toLowerCase();
-  const fOrig = document.getElementById('ddSOrig').value;
-  const shipFiltered = docs.ship.filter(x => {
-    if (qS) {
-      const hay = ((x.name || '') + ' ' + (x.number || '') + ' ' + (x.dnumName || '') + ' ' + (x.contraName || '') + ' ' + (x.comment || '')).toLowerCase();
-      if (hay.indexOf(qS) === -1) return false;
-    }
-    const waiting = x.sentDate && !x.gotDate;
-    if (fOrig === 'wait' && !waiting) return false;
-    if (fOrig === 'got' && (!x.gotDate)) return false;
-    return true;
-  });
-  const sl = document.getElementById('ddShipList');
-  const nWait = docs.ship.filter(x => x.sentDate && !x.gotDate).length;
-  sl.innerHTML = (nWait ? '<p style="font-size:13px; margin-bottom:8px">Оригиналов ждём: <b class="wait-badge">' + nWait + '</b></p>' : '') +
-    (shipFiltered.length ? shipFiltered.map(x => {
-      const waiting = x.sentDate && !x.gotDate;
-      const waitDays = waiting ? ddDaysSince(x.sentDate) : null;
-      let badge;
-      if (x.gotDate) badge = '<span class="ok-badge">оригинал получен</span>';
-      else if (waiting) badge = '<span class="wait-badge">ждём оригинал ' + (waitDays !== null && waitDays > 0 ? waitDays + ' дн.' : 'сегодня') + '</span>';
-      else badge = '<span class="flag-pill off">не отправлен</span>';
-      return '<div class="doc-card" style="border-left-color:' + (x.gotDate ? 'var(--ok)' : (waiting ? 'var(--bad)' : '#64748b')) + '">' +
-        '<div class="info">' +
-        '<div class="name"><span class="clickable" onclick="ddEditShip(\'' + x.id + '\')">' + esc(x.name) + (x.number ? ' · ' + esc(x.number) : '') + '</span></div>' +
-        '<div class="meta">' +
-        (x.dnumName ? '<span class="who">' + esc(x.dnumName) + '</span>' : '') +
-        (x.contraName ? '<span>' + esc(x.contraName) + '</span>' : '') +
-        (x.sentDate ? '<span>отправлено: ' + fmtDate(x.sentDate) + '</span>' : '') +
-        (x.gotDate ? '<span>оригинал: ' + fmtDate(x.gotDate) + '</span>' : '') +
-        badge +
-        '</div>' +
-        (x.comment ? '<div class="cmnt">💬 ' + esc(x.comment) + '</div>' : '') +
-        '</div>' +
-        '<div><button class="del" title="Удалить" onclick="ddDelShip(\'' + x.id + '\')">✕</button></div></div>';
-    }).join('') : '<p class="note">Отгрузочных документов нет — добавь первый кнопкой «+ добавить»</p>');
+function shipCardHtml(x) {
+  const waiting = x.sentDate && !x.gotDate;
+  const wd = waiting ? ddDaysSince(x.sentDate) : null;
+  let badge;
+  if (x.gotDate) badge = '<span class="ok-badge">оригинал получен</span>';
+  else if (waiting) badge = '<span class="wait-badge">ждём оригинал ' + (wd !== null && wd > 0 ? wd + ' дн.' : 'сегодня') + '</span>';
+  else badge = '<span class="flag-pill off">не отправлен</span>';
+  const border = x.gotDate ? 'var(--ok)' : waiting ? 'var(--bad)' : '#64748b';
+  return '<div class="doc-card" style="border-left-color:' + border + '">' +
+    '<div class="info"><div class="name"><span class="clickable" onclick="ddEditShip(\'' + x.id + '\')">' + esc(x.name) + (x.number ? ' · ' + esc(x.number) : '') + '</span></div>' +
+    '<div class="meta">' +
+    (x.dnumName ? '<span class="who">' + esc(x.dnumName) + '</span>' : '') +
+    (x.contraName ? '<span>' + esc(x.contraName) + '</span>' : '') +
+    (x.sentDate ? '<span>отправлено: ' + fmtDate(x.sentDate) + '</span>' : '') +
+    (x.gotDate ? '<span>оригинал: ' + fmtDate(x.gotDate) + '</span>' : '') +
+    badge + '</div>' +
+    (x.comment ? '<div class="cmnt">💬 ' + esc(x.comment) + '</div>' : '') +
+    '</div><div><button class="del" title="Удалить" onclick="ddDelShip(\'' + x.id + '\')">✕</button></div></div>';
 }
+function ddShipHtml(dnumId) {
+  const docs = ddLoad().ship.filter(x => x.dnumId === dnumId);
+  return docs.length ? docs.map(x => shipCardHtml(x)).join('') : '<p class="note" style="padding:6px 0">Отгрузок пока нет</p>';
+}
+function ddToggleOpen(id) {
+  const i = ddOpenIds.indexOf(id);
+  if (i === -1) ddOpenIds.push(id); else ddOpenIds.splice(i, 1);
+  ddRender();
+}
+function ddRender() {
+  const refs = refLoad();
+  const docs = ddLoad();
+  const q = (document.getElementById('ddSearchAll').value || '').trim().toLowerCase();
+  const mode = document.getElementById('ddFMode').value;
+  const byD = {};
+  refs.dnum.forEach(d => { byD[d.id] = { ref: d, docs: [], ship: [] }; });
+  const noD = [];
+  docs.contract.forEach(x => { if (x.dnumId && byD[x.dnumId]) byD[x.dnumId].docs.push(x); else noD.push({ k: 'contract', x: x }); });
+  docs.ship.forEach(x => { if (x.dnumId && byD[x.dnumId]) byD[x.dnumId].ship.push(x); else noD.push({ k: 'ship', x: x }); });
+  const waitTotal = docs.ship.filter(x => x.sentDate && !x.gotDate).length;
+  const signTotal = docs.contract.filter(x => x.sign).length;
+  document.getElementById('ddSummary').innerHTML =
+    'Договоров: <b>' + Object.keys(byD).length + '</b> · договорных документов: <b>' + docs.contract.length + '</b> · отгрузочных: <b>' + docs.ship.length + '</b>' +
+    (waitTotal ? ' · <span class="wait-badge">оригиналов ждём: ' + waitTotal + '</span>' : ' · оригиналов ждём: 0') +
+    ' · «подписан только нами»: <b>' + signTotal + '</b>';
+  let rows = Object.values(byD);
+  if (q) rows = rows.filter(it => (((it.ref.name || '') + ' ' + refContraName(it.ref.contraId)).toLowerCase().indexOf(q) !== -1));
+  if (mode === 'waitorig') rows = rows.filter(it => it.ship.some(x => x.sentDate && !x.gotDate));
+  if (mode === 'signed_only') rows = rows.filter(it => it.docs.some(x => x.sign));
+  const conEl = document.getElementById('ddConList');
+  conEl.innerHTML = rows.length ? rows.map(it => {
+    const d = it.ref;
+    const w = it.ship.filter(x => x.sentDate && !x.gotDate).length;
+    const open = ddOpenIds.indexOf(d.id) !== -1;
+    let html = '<div class="dcon-row" onclick="ddToggleOpen(\'' + d.id + '\')">' +
+      '<div><div class="name">' + esc(d.name) + '</div>' +
+      (d.contraId ? '<div class="contra-line">' + esc(refContraName(d.contraId)) + '</div>' : '') + '</div>' +
+      '<div class="dcon-badges">' +
+      '<span class="cnt-badge act">док: ' + it.docs.length + '</span>' +
+      '<span class="cnt-badge">отгр: ' + it.ship.length + '</span>' +
+      (w ? '<span class="cnt-badge warn">ориг: ' + w + '</span>' : '') +
+      '</div></div>';
+    if (open) html += '<div class="dcon-card">' +
+      '<div class="dsec-title">Договорные документы <button class="btn clear" onclick="ddAddContract(\'' + d.id + '\')">+ документ</button></div>' +
+      ddConDocsHtml(d.id) +
+      '<div class="dsec-title">Отгрузочные <button class="btn clear" onclick="ddAddShip(\'' + d.id + '\')">+ отгрузочный</button></div>' +
+      ddShipHtml(d.id) +
+      '</div>';
+    return html;
+  }).join('') : '<p class="note">Договоров нет — добавьте во вкладке «Справочники»</p>';
+  const ndWrap = document.getElementById('ddNoDnum');
+  if (noD.length) {
+    ndWrap.classList.remove('hidden');
+    document.getElementById('ddNoDnumCnt').textContent = '· ' + noD.length;
+    document.getElementById('ddNoDnumList').innerHTML = noD.map(it => it.k === 'contract' ? docCardHtml(it.x) : shipCardHtml(it.x)).join('');
+  } else ndWrap.classList.add('hidden');
+}
+
 // ===== бэкап и перенос данных =====
 function dataBackup() {
   const data = {
@@ -2030,9 +1816,7 @@ function dataBackup() {
   const d = new Date();
   const p = n => (n < 10 ? '0' : '') + n;
   a.download = 'strazh_backup_' + d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + '.json';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
 }
 function dataRestore(input) {
   const file = input.files && input.files[0];
@@ -2056,7 +1840,7 @@ function dataRestore(input) {
     if (data.refs && typeof data.refs === 'object') localStorage.setItem('strazh_refs', JSON.stringify(data.refs));
     if (data.docs && typeof data.docs === 'object') localStorage.setItem('strazh_docs', JSON.stringify(data.docs));
     input.value = '';
-    buildWhoSelect(); render(); renderCal(); renderZp(); renderRef(); renderDd();
+    buildWhoSelect(); render(); renderCal(); renderZp(); refRender(); ddRender();
     alert('Данные загружены');
   };
   reader.readAsText(file);
