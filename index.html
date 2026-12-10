@@ -263,15 +263,16 @@
   .mgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; margin-bottom: 12px; }
   .zp-tbl td.pos-rest { color: var(--ok); font-weight: 700; }
   .zp-tbl td.neg-rest { color: var(--bad); font-weight: 700; }
-  /* ===== бейджи ГОЗ/КОМ: цветной текст без заливки —
+    /* ===== бейджи ГОЗ/КОМ: цветной текст без заливки —
      при копировании в Excel текст сохранит цвет шрифта ===== */
   .type-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-  .type-badge.goz { color: #b45309; border: 1px solid rgba(180,83,9,0.55); background: transparent; }
-  .type-badge.kom { color: #4338ca; border: 1px solid rgba(67,56,202,0.55); background: transparent; }
+  .type-badge.goz { color: #f97316; border: 1px solid rgba(249,115,22,0.6); background: transparent; }
+  .type-badge.kom { color: #3b82f6; border: 1px solid rgba(59,130,246,0.6); background: transparent; }
   .type-badge.closedb { color: #15803d; border: 1px solid rgba(21,128,61,0.55); background: transparent; }
-  body.light .type-badge.goz { color: #92400e; }
-  body.light .type-badge.kom { color: #3730a3; }
-  body.light .type-badge.closedb { color: #166534; }
+  /* светлая тема: чистый оранжевый для ГОЗ и чистый синий для КОМ */
+  body.light .type-badge.goz { color: #ea580c; border-color: rgba(234,88,12,0.55); }
+  body.light .type-badge.kom { color: #1d4ed8; border-color: rgba(29,78,216,0.5); }
+  body.light .type-badge.closedb { color: #166534; border-color: rgba(22,101,52,0.5); }
   .dist-row { display: flex; gap: 6px; margin-bottom: 6px; align-items: center; }
   .dist-row input[type="month"] { flex: 1.2; margin-top: 0; padding: 7px; font-size: 13px; }
   .dist-row input[type="number"] { flex: 1; margin-top: 0; padding: 7px; font-size: 13px; }
