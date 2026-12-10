@@ -169,8 +169,8 @@
   .zgrid b { color: var(--text); }
   .zgrid .neg { color: var(--bad); }
   .type-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-  .type-badge.goz { color: #f97316; border: 1px solid rgba(249,115,22,0.6); background: transparent; }
-  .type-badge.kom { color: #3b82f6; border: 1px solid rgba(59,130,246,0.6); background: transparent; }
+  .type-badge.goz { color: #f97316; ... }   /* ГОЗ */
+  .type-badge.kom { color: #3b82f6; ... }   /* КОМ */
   .type-badge.closedb { color: #15803d; border: 1px solid rgba(21,128,61,0.55); background: transparent; }
   body.light .type-badge.goz { color: #ea580c; border-color: rgba(234,88,12,0.55); }
   body.light .type-badge.kom { color: #1d4ed8; border-color: rgba(29,78,216,0.5); }
@@ -1418,10 +1418,10 @@ function zpFilterNone(col) { zpColFilters[col] = []; renderZpTable(); }
 function zpTableHtml() {
   const r = zpLoad().filter(zpPassFilters);
   const months = zpMonthsAll(r);
-  const th = (t, col, title) => '<th class="zl col-filter' + ((zpColFilters[col]||[]).length ? ' f-active' : '') + '" onclick="zpOpenColFilter(event,\'' + col + '\',\'' + title + '\')">' + t + ((zpColFilters[col]||[]).length ? '<span class="fmark"> •</span>' : '') + '</th>';
+   const thf = (t, col, title, zl) => '<th' + (zl ? ' class="zl col-filter' : ' class="col-filter') + ((zpColFilters[col]||[]).length ? ' f-active' : '') + '" onclick="zpOpenColFilter(event,\'' + col + '\',\'' + title + '\')">' + t + ((zpColFilters[col]||[]).length ? '<span class="fmark"> •</span>' : '') + '</th>';
   let html = '<table class="zp-tbl"><thead><tr>' +
-    th('Договор', 'num', 'Договор') + th('Контрагент', 'contra', 'Контрагент') +
-    th('Тип', 'type', 'Тип') + th('ДЗП', 'dzp', 'Признак ДЗП') + th('Срок', 'term', 'Срок') +
+    thf('Договор', 'num', 'Договор', true) + thf('Контрагент', 'contra', 'Контрагент') +
+    thf('Тип', 'type', 'Тип') + thf('ДЗП', 'dzp', 'Признак ДЗП') + thf('Срок', 'term', 'Срок') +
     months.map(m => '<th>' + zpTermShort(m) + '</th>').join('') +
     '<th>План</th><th>Затрачено</th><th>Остаток</th></tr></thead><tbody>';
   if (zpView === 'compact') {
