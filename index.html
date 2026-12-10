@@ -122,7 +122,6 @@
   .btn.clear.on { background: linear-gradient(135deg, var(--a1), var(--a2)); color: #fff; }
   .btn.ghost { background: var(--card-soft); color: var(--text); }
   .btn.danger { background: rgba(248,113,113,0.12); color: var(--bad); border: 1px solid rgba(248,113,113,0.4); width: 100%; font-size: 13px; padding: 9px; border-radius: 10px; margin-top: 8px; }
-
   .hot-title { color: var(--bad); }
   .task { display: flex; justify-content: space-between; align-items: flex-start; padding: 10px; margin: 8px 0; border-radius: 12px; font-size: 14px; gap: 8px; background: var(--card-soft); border-left: 4px solid #64748b; }
   .task:last-child { margin-bottom: 0; }
@@ -213,9 +212,7 @@
   .zp-tbl tr.total td { font-weight: 700; border-top: 2px solid var(--border); color: var(--head); }
   .zp-scroll-nav { display: flex; gap: 4px; }
   .zp-scroll-nav button { width: 32px; height: 28px; padding: 0; font-size: 15px; line-height: 1; }
-  /* липкая шапка таблицы */
   .zp-tbl thead th { position: sticky; top: 0; z-index: 6; background: var(--card); }
-  /* липкие первые две колонки: фиксированные ширины — без разрыва между ними */
   .zp-tbl th:nth-child(1), .zp-tbl td:nth-child(1) {
     position: sticky; left: 0; z-index: 5;
     background: var(--card) !important;
@@ -230,15 +227,15 @@
     overflow: hidden; text-overflow: ellipsis;
     box-shadow: 3px 0 8px -2px rgba(0,0,0,0.45);
   }
-  /* ячейка в углу (шапка + первая колонка) — поверх всего */
   .zp-tbl thead th:nth-child(1), .zp-tbl thead th:nth-child(2) { z-index: 7; }
 
-  /* фильтр по заголовку столбца (как в Excel) */
   .zp-tbl th.col-filter { cursor: pointer; }
   .zp-tbl th.col-filter:hover { color: var(--accent-solid); }
   .zp-tbl th.f-active { color: var(--accent-solid); }
   .fmark { font-size: 8px; vertical-align: middle; }
   .fmenu-title { padding: 8px 10px 4px; font-size: 12px; color: var(--muted); font-weight: 700; }
+  .fmenu-actions { display: flex; gap: 6px; padding: 4px 6px; }
+  .fmenu-actions .btn.clear { flex: 1; font-size: 11px; padding: 6px 4px; text-align: center; }
   .fmenu-list { max-height: 220px; overflow-y: auto; }
   .fmenu-item { display: flex; align-items: center; gap: 8px; padding: 6px 10px; font-size: 13px; color: var(--head); cursor: pointer; margin: 0; }
   .fmenu-item input { width: auto; margin: 0; }
@@ -252,8 +249,6 @@
   .zrec.no-plan { border-left: 4px solid var(--bad); background: rgba(248,113,113,0.07); }
   .zname.no-plan { color: var(--bad); }
   .zp-tbl td.znum-no-plan, .zp-tbl td.znum-no-plan .clickable, .zp-tbl td.znum-no-plan .clickable b { color: var(--bad); }
-  /* закрытая ЗП: бледный текст; закреплённые колонки не делаем прозрачными,
-     иначе сквозь них просвечивают прокручиваемые месяцы */
   .zp-tbl tr.zp-closed td { color: var(--faint); }
   .zp-tbl tr.zp-closed td:not(.zl) { opacity: 0.55; }
   .zrec .ztop { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
@@ -268,11 +263,15 @@
   .mgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; margin-bottom: 12px; }
   .zp-tbl td.pos-rest { color: var(--ok); font-weight: 700; }
   .zp-tbl td.neg-rest { color: var(--bad); font-weight: 700; }
-  /* плотные читаемые бейджи типа договора */
-  .type-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; }
-  .type-badge.goz { background: #b45309; }
-  .type-badge.kom { background: #4338ca; }
-  .type-badge.closedb { background: #15803d; }
+  /* ===== бейджи ГОЗ/КОМ: цветной текст без заливки —
+     при копировании в Excel текст сохранит цвет шрифта ===== */
+  .type-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .type-badge.goz { color: #b45309; border: 1px solid rgba(180,83,9,0.55); background: transparent; }
+  .type-badge.kom { color: #4338ca; border: 1px solid rgba(67,56,202,0.55); background: transparent; }
+  .type-badge.closedb { color: #15803d; border: 1px solid rgba(21,128,61,0.55); background: transparent; }
+  body.light .type-badge.goz { color: #92400e; }
+  body.light .type-badge.kom { color: #3730a3; }
+  body.light .type-badge.closedb { color: #166534; }
   .dist-row { display: flex; gap: 6px; margin-bottom: 6px; align-items: center; }
   .dist-row input[type="month"] { flex: 1.2; margin-top: 0; padding: 7px; font-size: 13px; }
   .dist-row input[type="number"] { flex: 1; margin-top: 0; padding: 7px; font-size: 13px; }
@@ -455,7 +454,7 @@
         </span>
       </h3>
       <div id="zpTable"></div>
-      <p class="note">Компактный — все не закрытые по ЗП договоры. Расширенный — все, включая закрытые (бледным текстом). Таблицу можно перетаскивать мышью: зажми в любом месте и тяни в любую сторону. Клик по заголовку столбца — фильтр по его значениям с галочками, как в Excel; «фильтры ×» сбрасывает их все. Выгрузка Excel всегда по всем договорам.</p>
+      <p class="note">Компактный — все не закрытые по ЗП договоры. Расширенный — все, включая закрытые (бледным текстом). Таблицу можно перетаскивать мышью: зажми в любом месте и тяни в любую сторону. Клик по заголовку столбца — фильтр по его значениям с галочками, как в Excel: внутри есть «Выделить все» и «Снять все», «фильтры ×» сбрасывает их все. Выгрузка Excel всегда по всем договорам.</p>
     </div>
   </div>
   <div id="zpSecMonth" class="hidden">
@@ -533,7 +532,6 @@
     </div>
   </div>
 </div>
-
 <script>
 const TEAM = ['Нина', 'Аня', 'Маша', 'Вика', 'Алина'];
 let currentTab = 'tasks';
@@ -1071,7 +1069,6 @@ function sumWords() {
     '<hr class="hr">' +
     '<p style="font-size:13px; line-height:1.6">' + sumInWords(s) + ', в том числе НДС 22% — ' + sumInWords(nds) + '</p>';
 }
-
 // ===== раздел ЗП =====
 function loadZp() {
   let r = [];
@@ -1344,7 +1341,11 @@ function zpOpenColFilter(ev, col) {
 function renderColFilterMenu() {
   const menu = document.getElementById('statusMenu');
   const cur = zpColFilters[zpFilterCol] || null;
-  let html = '<div class="fmenu-title">Фильтр столбца</div><div class="fmenu-list">';
+  let html = '<div class="fmenu-title">Фильтр столбца</div>' +
+    '<div class="fmenu-actions">' +
+    '<button class="btn clear" onclick="zpSelectAllFilterVals(true)">Выделить все</button>' +
+    '<button class="btn clear" onclick="zpSelectAllFilterVals(false)">Снять все</button>' +
+    '</div><div class="fmenu-list">';
   zpFilterVals.forEach((v, i) => {
     const checked = !cur || cur.indexOf(v) !== -1;
     html += '<label class="fmenu-item"><input type="checkbox" ' + (checked ? 'checked' : '') +
@@ -1354,6 +1355,12 @@ function renderColFilterMenu() {
     '<button class="btn" style="margin-top:0; padding:8px; font-size:12px" onclick="zpApplyColFilter()">Применить</button>' +
     '<button class="btn ghost" style="margin-top:0; padding:8px; font-size:12px" onclick="zpClearColFilter()">Сбросить</button></div>';
   menu.innerHTML = html;
+}
+function zpSelectAllFilterVals(all) {
+  // «Выделить все» очищает фильтр столбца (все значения активны),
+  // «Снять все» оставляет пустой набор — после «Применить» строк не останется
+  zpColFilters[zpFilterCol] = all ? zpFilterVals.slice() : [];
+  renderColFilterMenu();
 }
 function zpToggleFilterVal(i, checked) {
   const v = zpFilterVals[i];
