@@ -143,7 +143,7 @@
   .ss-rework { color: #fb923c; border-color: rgba(251,146,60,0.6); background: rgba(251,146,60,0.12); }
   .ss-done { color: var(--ok); border-color: rgba(74,222,128,0.5); background: rgba(74,222,128,0.1); }
 
-  .status-menu { position: fixed; z-index: 50; background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,0.4); padding: 6px; min-width: 230px; }
+  .status-menu { position: fixed; z-index: 50; background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,0.4); padding: 6px; min-width: 230px; max-height: 70vh; overflow-y: auto; }
   .status-menu .opt { padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--head); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
   .status-menu .opt:active { background: var(--row-hover); }
   .sdot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; vertical-align: middle; }
@@ -203,8 +203,9 @@
   .zp-subtabs button { flex: 1; padding: 10px 2px; border: 1px solid var(--border); background: var(--card-soft); color: var(--tab-btn); font-size: 12px; font-weight: 700; border-radius: 12px; cursor: pointer; }
   .zp-subtabs button.on { background: linear-gradient(135deg, var(--a1), var(--a2)); color: #fff; border-color: transparent; box-shadow: 0 4px 14px rgba(99,102,241,0.35); }
 
-  /* ===== сводная таблица: прокрутка и липкие колонки ===== */
-  .zp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+  /* ===== сводная таблица: прокрутка, перетаскивание мышью, липкие колонки ===== */
+  .zp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; cursor: grab; }
+  .zp-wrap.dragging { cursor: grabbing; user-select: none; }
   .zp-tbl { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 12px; }
   .zp-tbl th, .zp-tbl td { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: right; white-space: nowrap; }
   .zp-tbl th { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; text-align: right; }
@@ -214,22 +215,33 @@
   .zp-scroll-nav button { width: 32px; height: 28px; padding: 0; font-size: 15px; line-height: 1; }
   /* липкая шапка таблицы */
   .zp-tbl thead th { position: sticky; top: 0; z-index: 6; background: var(--card); }
-  /* липкие первые две колонки: договор и контрагент.
-     Фон непрозрачный всегда — иначе сквозь ячейку просвечивают прокручиваемые месяцы */
+  /* липкие первые две колонки: фиксированные ширины — без разрыва между ними */
   .zp-tbl th:nth-child(1), .zp-tbl td:nth-child(1) {
     position: sticky; left: 0; z-index: 5;
     background: var(--card) !important;
-    min-width: 108px; max-width: 130px; overflow: hidden; text-overflow: ellipsis;
+    width: 130px; min-width: 130px; max-width: 130px;
+    overflow: hidden; text-overflow: ellipsis;
     box-shadow: 3px 0 8px -2px rgba(0,0,0,0.45);
   }
   .zp-tbl th:nth-child(2), .zp-tbl td:nth-child(2) {
     position: sticky; left: 130px; z-index: 5;
     background: var(--card) !important;
-    min-width: 140px; max-width: 170px; overflow: hidden; text-overflow: ellipsis;
+    width: 180px; min-width: 180px; max-width: 180px;
+    overflow: hidden; text-overflow: ellipsis;
     box-shadow: 3px 0 8px -2px rgba(0,0,0,0.45);
   }
   /* ячейка в углу (шапка + первая колонка) — поверх всего */
   .zp-tbl thead th:nth-child(1), .zp-tbl thead th:nth-child(2) { z-index: 7; }
+
+  /* фильтр по заголовку столбца (как в Excel) */
+  .zp-tbl th.col-filter { cursor: pointer; }
+  .zp-tbl th.col-filter:hover { color: var(--accent-solid); }
+  .zp-tbl th.f-active { color: var(--accent-solid); }
+  .fmark { font-size: 8px; vertical-align: middle; }
+  .fmenu-title { padding: 8px 10px 4px; font-size: 12px; color: var(--muted); font-weight: 700; }
+  .fmenu-list { max-height: 220px; overflow-y: auto; }
+  .fmenu-item { display: flex; align-items: center; gap: 8px; padding: 6px 10px; font-size: 13px; color: var(--head); cursor: pointer; margin: 0; }
+  .fmenu-item input { width: auto; margin: 0; }
 
   .dzp-badge { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
   .dzp-badge.yes { background: rgba(129,140,248,0.18); color: var(--accent-solid); border: 1px solid rgba(129,140,248,0.45); }
@@ -256,10 +268,11 @@
   .mgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; margin-bottom: 12px; }
   .zp-tbl td.pos-rest { color: var(--ok); font-weight: 700; }
   .zp-tbl td.neg-rest { color: var(--bad); font-weight: 700; }
-  .type-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
-  .type-badge.goz { background: rgba(251,191,36,0.18); color: #d97706; border: 1px solid rgba(251,191,36,0.5); }
-  .type-badge.kom { background: rgba(129,140,248,0.15); color: var(--accent-solid); border: 1px solid rgba(129,140,248,0.4); }
-  .type-badge.closedb { background: rgba(74,222,128,0.18); color: var(--ok); border: 1px solid rgba(74,222,128,0.5); }
+  /* плотные читаемые бейджи типа договора */
+  .type-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; }
+  .type-badge.goz { background: #b45309; }
+  .type-badge.kom { background: #4338ca; }
+  .type-badge.closedb { background: #15803d; }
   .dist-row { display: flex; gap: 6px; margin-bottom: 6px; align-items: center; }
   .dist-row input[type="month"] { flex: 1.2; margin-top: 0; padding: 7px; font-size: 13px; }
   .dist-row input[type="number"] { flex: 1; margin-top: 0; padding: 7px; font-size: 13px; }
@@ -430,18 +443,19 @@
   <div id="zpSecTable" class="hidden">
     <div class="card">
       <h3>Сводная таблица по месяцам
-        <span style="display:flex; gap:6px">
+        <span style="display:flex; gap:6px; flex-wrap:wrap">
           <span class="zp-scroll-nav">
             <button class="btn clear" onclick="zpScrollTable(-1)" title="Прокрутить влево">‹</button>
             <button class="btn clear" onclick="zpScrollTable(1)" title="Прокрутить вправо">›</button>
           </span>
+          <button class="btn clear" onclick="zpClearColFilters()">фильтры ×</button>
           <button class="btn clear" id="zpVwC" onclick="zpSetView('compact')">компактный</button>
           <button class="btn clear" id="zpVwE" onclick="zpSetView('expanded')">расширенный</button>
           <button class="btn clear" onclick="zpExportTable()">⬇ Excel</button>
         </span>
       </h3>
       <div id="zpTable"></div>
-      <p class="note">Компактный — все не закрытые по ЗП договоры. Расширенный — все, включая закрытые (они показаны бледным текстом). Выгрузка Excel всегда по всем договорам. Колонки «Договор» и «Контрагент» закреплены — листайте месяцы стрелками или колёсиком с зажатым Shift.</p>
+      <p class="note">Компактный — все не закрытые по ЗП договоры. Расширенный — все, включая закрытые (бледным текстом). Таблицу можно перетаскивать мышью: зажми в любом месте и тяни в любую сторону. Клик по заголовку столбца — фильтр по его значениям с галочками, как в Excel; «фильтры ×» сбрасывает их все. Выгрузка Excel всегда по всем договорам.</p>
     </div>
   </div>
   <div id="zpSecMonth" class="hidden">
@@ -528,6 +542,11 @@ function esc(v) {
   return String(v === null || v === undefined ? '' : v)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
+
+// ===== фильтры столбцов сводной таблицы (состояние объявлено заранее) =====
+let zpColFilters = {};   // {индекс столбца: массив выбранных значений}
+let zpFilterVals = [];   // уникальные значения открытого столбца
+let zpFilterCol = -1;
 
 // ===== тема =====
 function applyTheme(mode) {
@@ -701,7 +720,7 @@ function openWhoMenu(ev, id) {
 function closeStatusMenu() {
   const menu = document.getElementById('statusMenu');
   if (menu) menu.classList.add('hidden');
-  menuTaskId = null; menuWhoTaskId = null;
+  menuTaskId = null; menuWhoTaskId = null; zpFilterCol = -1;
 }
 function renderStatusMenu() {
   const menu = document.getElementById('statusMenu');
@@ -1204,7 +1223,6 @@ function zpMonthLabel(y, m) { return ['янв','фев','мар','апр','ма�
 function zpMonthKey(y, m) { return y + '-' + (m < 10 ? '0' : '') + m; }
 function zpIsDzp(x) { return !x.dzpFlag || x.dzpFlag === 'yes'; }
 // остаток ФОТ: признак влияет только на формулу; цифра ДЗП отображается всегда
-// с ДЗП = план - затрачено - ДЗП; без ДЗП = план - затрачено
 function zpRest(x) { return zpIsDzp(x) ? x.plan - x.spent - x.dzp : x.plan - x.spent; }
 function zpDlText(dl) { return dl ? zpMonthLabel(parseInt(dl.slice(0,4),10), parseInt(dl.slice(5,7),10)) : '—'; }
 function zpDzpFlagText(x) { return zpIsDzp(x) ? 'с ДЗП' : 'без ДЗП'; }
@@ -1214,7 +1232,6 @@ function zpDistLabel(x) {
   if (d.mode === 'prop' && d.start) return 'пропорц. с ' + zpMonthLabel(parseInt(d.start.slice(0,4),10), parseInt(d.start.slice(5,7),10));
   return 'авто';
 }
-// план на конкретный месяц: авто / пропорционально с месяца / вручную; у закрытых ЗП план не начисляется
 function zpPlanMonth(x, key) {
   if (x.closed) return 0;
   const dist = x.dist || {};
@@ -1246,13 +1263,124 @@ function zpDistSum(x) {
   if ((d.mode || 'auto') !== 'custom' || !d.items) return 0;
   return d.items.reduce((s, it) => s + (Number(it.v) || 0), 0);
 }
-// компактный вид: показываем все незакрытые договоры (без ЗП тоже — они не закрыты)
 function zpIsActiveCompact(x) { return !x.closed; }
 
 // ===== прокрутка сводной таблицы =====
 function zpScrollTable(dir) {
   const wrap = document.querySelector('#zpTable .zp-wrap');
   if (wrap) wrap.scrollBy({ left: dir * 480, behavior: 'smooth' });
+}
+
+// ===== перетаскивание таблиц мышью (как в Excel) =====
+let zpDrag = null, zpSuppressClick = false;
+document.addEventListener('pointerdown', function(e) {
+  if (e.button !== 0 || e.pointerType === 'touch') return;
+  const wrap = e.target.closest ? e.target.closest('.zp-wrap') : null;
+  if (!wrap) return;
+  zpDrag = { wrap: wrap, startX: e.clientX, startLeft: wrap.scrollLeft, moved: false };
+});
+document.addEventListener('pointermove', function(e) {
+  if (!zpDrag) return;
+  const dx = e.clientX - zpDrag.startX;
+  if (!zpDrag.moved && Math.abs(dx) > 6) {
+    zpDrag.moved = true;
+    zpDrag.wrap.classList.add('dragging');
+  }
+  if (zpDrag.moved) zpDrag.wrap.scrollLeft = zpDrag.startLeft - dx;
+});
+function zpEndDrag() {
+  if (!zpDrag) return;
+  if (zpDrag.moved) {
+    zpSuppressClick = true;
+    zpDrag.wrap.classList.remove('dragging');
+  }
+  zpDrag = null;
+}
+document.addEventListener('pointerup', zpEndDrag);
+document.addEventListener('pointercancel', zpEndDrag);
+// после перетаскивания один клик гасим, чтобы не открылось редактирование по ошибке
+document.addEventListener('click', function(e) {
+  if (zpSuppressClick) {
+    e.stopPropagation(); e.preventDefault();
+    zpSuppressClick = false;
+  }
+}, true);
+
+// ===== фильтры по столбцам сводной таблицы (как в Excel) =====
+function zpColValue(x, col) {
+  switch (col) {
+    case 0: return x.num;
+    case 1: return x.contra || '—';
+    case 2: return (x.type === 'КОМ') ? 'КОМ' : 'ГОЗ';
+    case 3: return zpDzpFlagText(x);
+    case 4: return zpDlText(zpDeadline(x));
+    default: return '';
+  }
+}
+function zpPassesColFilters(x) {
+  for (const c in zpColFilters) {
+    const arr = zpColFilters[c];
+    if (!arr || !arr.length) continue;
+    if (arr.indexOf(zpColValue(x, Number(c))) === -1) return false;
+  }
+  return true;
+}
+function zpOpenColFilter(ev, col) {
+  ev.stopPropagation();
+  closeStatusMenu();
+  zpFilterCol = col;
+  const recs = loadZp();
+  const vals = [];
+  recs.forEach(x => { const v = zpColValue(x, col); if (vals.indexOf(v) === -1) vals.push(v); });
+  vals.sort((a, b) => String(a).localeCompare(String(b), 'ru'));
+  zpFilterVals = vals;
+  const menu = document.getElementById('statusMenu');
+  const r = ev.currentTarget.getBoundingClientRect();
+  menu.style.top = Math.min(r.bottom + 6, window.innerHeight - 360) + 'px';
+  menu.style.left = Math.max(8, Math.min(r.left - 40, window.innerWidth - 270)) + 'px';
+  renderColFilterMenu();
+  menu.classList.remove('hidden');
+}
+function renderColFilterMenu() {
+  const menu = document.getElementById('statusMenu');
+  const cur = zpColFilters[zpFilterCol] || null;
+  let html = '<div class="fmenu-title">Фильтр столбца</div><div class="fmenu-list">';
+  zpFilterVals.forEach((v, i) => {
+    const checked = !cur || cur.indexOf(v) !== -1;
+    html += '<label class="fmenu-item"><input type="checkbox" ' + (checked ? 'checked' : '') +
+      ' onchange="zpToggleFilterVal(' + i + ', this.checked)"><span>' + esc(v) + '</span></label>';
+  });
+  html += '</div><div style="display:flex; gap:6px; padding:8px 6px 6px">' +
+    '<button class="btn" style="margin-top:0; padding:8px; font-size:12px" onclick="zpApplyColFilter()">Применить</button>' +
+    '<button class="btn ghost" style="margin-top:0; padding:8px; font-size:12px" onclick="zpClearColFilter()">Сбросить</button></div>';
+  menu.innerHTML = html;
+}
+function zpToggleFilterVal(i, checked) {
+  const v = zpFilterVals[i];
+  let cur = zpColFilters[zpFilterCol] ? zpColFilters[zpFilterCol].slice() : zpFilterVals.slice();
+  if (checked) {
+    if (cur.indexOf(v) === -1) cur.push(v);
+  } else {
+    const j = cur.indexOf(v);
+    if (j !== -1) cur.splice(j, 1);
+  }
+  zpColFilters[zpFilterCol] = cur;
+}
+function zpApplyColFilter() {
+  const cur = zpColFilters[zpFilterCol];
+  // если выбраны все значения — фильтр смысла не имеет, снимаем
+  if (cur && cur.length === zpFilterVals.length) delete zpColFilters[zpFilterCol];
+  closeStatusMenu();
+  renderZp();
+}
+function zpClearColFilter() {
+  delete zpColFilters[zpFilterCol];
+  closeStatusMenu();
+  renderZp();
+}
+function zpClearColFilters() {
+  zpColFilters = {};
+  renderZp();
 }
 
 // ===== поиск и фильтры карточек ЗП =====
@@ -1383,9 +1511,12 @@ function renderZp() {
     if (ca !== cb) return ca.localeCompare(cb, 'ru');
     return String(a.num).localeCompare(String(b.num), 'ru', { numeric: true });
   });
-  const shownRecs = zpView === 'compact' ? sorted.filter(zpIsActiveCompact) : sorted;
+  let shownRecs = zpView === 'compact' ? sorted.filter(zpIsActiveCompact) : sorted;
+  shownRecs = shownRecs.filter(zpPassesColFilters);
   if (!shownRecs.length) {
-    tbl.innerHTML = '<p class="note">' + (zpView === 'compact' ? 'Незакрытых договоров нет — переключите на расширенный вид' : 'Нет данных для таблицы') + '</p>';
+    const filtered = Object.keys(zpColFilters).some(k => zpColFilters[k] && zpColFilters[k].length);
+    tbl.innerHTML = '<p class="note">' + (filtered ? 'Под фильтры столбцов ничего не подошло — нажми «фильтры ×»' :
+      (zpView === 'compact' ? 'Незакрытых договоров нет — переключите на расширенный вид' : 'Нет данных для таблицы')) + '</p>';
     return;
   }
   let maxDiff = 0;
@@ -1407,8 +1538,14 @@ function renderZp() {
     const dt = new Date(now.getFullYear(), now.getMonth() + d, 1);
     months.push([dt.getFullYear(), dt.getMonth() + 1]);
   }
+  const COLS = ['Договор', 'Контрагент', 'Тип', 'Признак ДЗП', 'Срок'];
   let html = '<div class="zp-wrap"><table class="zp-tbl"><thead><tr>' +
-    '<th class="zl">Договор</th><th class="zl">Контрагент</th><th>Тип</th><th>Признак ДЗП</th><th>Срок</th><th>ФОТ план</th><th>Затрачено</th><th>ДЗП</th><th>Остаток</th><th>Мес.</th>' +
+    COLS.map((h, i) => {
+      const act = zpColFilters[i] !== undefined;
+      return '<th class="' + (i < 2 ? 'zl ' : '') + 'col-filter' + (act ? ' f-active' : '') +
+        '" title="Клик — фильтр по столбцу" onclick="zpOpenColFilter(event, ' + i + ')">' + h +
+        (act ? ' <span class="fmark">▼</span>' : '') + '</th>';
+    }).join('') +
     months.map(mm => '<th>' + zpMonthLabel(mm[0], mm[1]) + '</th>').join('') +
     '</tr></thead><tbody>';
   const totals = { plan: 0, spent: 0, dzp: 0, rest: 0, cells: {} };
@@ -1422,7 +1559,7 @@ function renderZp() {
     html += '<tr' + (x.closed ? ' class="zp-closed"' : '') + '>' +
       '<td class="zl' + (x.plan > 0 ? '' : ' znum-no-plan') + '" title="' + esc(x.num) + '"><span class="clickable" onclick="openZpModal(\'' + x.id + '\')"><b>' + esc(x.num) + '</b></span></td>' +
       '<td class="zl" title="' + esc(x.contra || '') + '">' + esc(x.contra || '—') + '</td>' +
-      '<td class="typecell"><span class="type-badge ' + ((x.type === 'КОМ') ? 'kom">КОМ' : 'goz">ГОЗ') + '</span></td>' +
+      '<td><span class="type-badge ' + ((x.type === 'КОМ') ? 'kom">КОМ' : 'goz">ГОЗ') + '</span></td>' +
       '<td>' + zpDzpFlagText(x) + '</td>' +
       '<td class="dlcell">' + zpDlText(dl) + '</td>' +
       '<td>' + zpFmt(x.plan) + '</td><td>' + zpFmt(x.spent) + '</td>' +
