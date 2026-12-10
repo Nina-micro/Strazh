@@ -122,6 +122,7 @@
   .btn.clear.on { background: linear-gradient(135deg, var(--a1), var(--a2)); color: #fff; }
   .btn.ghost { background: var(--card-soft); color: var(--text); }
   .btn.danger { background: rgba(248,113,113,0.12); color: var(--bad); border: 1px solid rgba(248,113,113,0.4); width: 100%; font-size: 13px; padding: 9px; border-radius: 10px; margin-top: 8px; }
+
   .hot-title { color: var(--bad); }
   .task { display: flex; justify-content: space-between; align-items: flex-start; padding: 10px; margin: 8px 0; border-radius: 12px; font-size: 14px; gap: 8px; background: var(--card-soft); border-left: 4px solid #64748b; }
   .task:last-child { margin-bottom: 0; }
@@ -212,7 +213,9 @@
   .zp-tbl tr.total td { font-weight: 700; border-top: 2px solid var(--border); color: var(--head); }
   .zp-scroll-nav { display: flex; gap: 4px; }
   .zp-scroll-nav button { width: 32px; height: 28px; padding: 0; font-size: 15px; line-height: 1; }
+  /* липкая шапка таблицы */
   .zp-tbl thead th { position: sticky; top: 0; z-index: 6; background: var(--card); }
+  /* липкие первые две колонки: фиксированные ширины — без разрыва между ними */
   .zp-tbl th:nth-child(1), .zp-tbl td:nth-child(1) {
     position: sticky; left: 0; z-index: 5;
     background: var(--card) !important;
@@ -227,15 +230,15 @@
     overflow: hidden; text-overflow: ellipsis;
     box-shadow: 3px 0 8px -2px rgba(0,0,0,0.45);
   }
+  /* ячейка в углу (шапка + первая колонка) — поверх всего */
   .zp-tbl thead th:nth-child(1), .zp-tbl thead th:nth-child(2) { z-index: 7; }
 
+  /* фильтр по заголовку столбца (как в Excel) */
   .zp-tbl th.col-filter { cursor: pointer; }
   .zp-tbl th.col-filter:hover { color: var(--accent-solid); }
   .zp-tbl th.f-active { color: var(--accent-solid); }
   .fmark { font-size: 8px; vertical-align: middle; }
   .fmenu-title { padding: 8px 10px 4px; font-size: 12px; color: var(--muted); font-weight: 700; }
-  .fmenu-actions { display: flex; gap: 6px; padding: 4px 6px; }
-  .fmenu-actions .btn.clear { flex: 1; font-size: 11px; padding: 6px 4px; text-align: center; }
   .fmenu-list { max-height: 220px; overflow-y: auto; }
   .fmenu-item { display: flex; align-items: center; gap: 8px; padding: 6px 10px; font-size: 13px; color: var(--head); cursor: pointer; margin: 0; }
   .fmenu-item input { width: auto; margin: 0; }
@@ -249,6 +252,8 @@
   .zrec.no-plan { border-left: 4px solid var(--bad); background: rgba(248,113,113,0.07); }
   .zname.no-plan { color: var(--bad); }
   .zp-tbl td.znum-no-plan, .zp-tbl td.znum-no-plan .clickable, .zp-tbl td.znum-no-plan .clickable b { color: var(--bad); }
+  /* закрытая ЗП: бледный текст; закреплённые колонки не делаем прозрачными,
+     иначе сквозь них просвечивают прокручиваемые месяцы */
   .zp-tbl tr.zp-closed td { color: var(--faint); }
   .zp-tbl tr.zp-closed td:not(.zl) { opacity: 0.55; }
   .zrec .ztop { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
@@ -263,21 +268,46 @@
   .mgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; margin-bottom: 12px; }
   .zp-tbl td.pos-rest { color: var(--ok); font-weight: 700; }
   .zp-tbl td.neg-rest { color: var(--bad); font-weight: 700; }
-    /* ===== бейджи ГОЗ/КОМ: цветной текст без заливки —
-     при копировании в Excel текст сохранит цвет шрифта ===== */
-  .type-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-  .type-badge.goz { color: #f97316; border: 1px solid rgba(249,115,22,0.6); background: transparent; }
-  .type-badge.kom { color: #3b82f6; border: 1px solid rgba(59,130,246,0.6); background: transparent; }
-  .type-badge.closedb { color: #15803d; border: 1px solid rgba(21,128,61,0.55); background: transparent; }
-  /* светлая тема: чистый оранжевый для ГОЗ и чистый синий для КОМ */
-  body.light .type-badge.goz { color: #ea580c; border-color: rgba(234,88,12,0.55); }
-  body.light .type-badge.kom { color: #1d4ed8; border-color: rgba(29,78,216,0.5); }
-  body.light .type-badge.closedb { color: #166534; border-color: rgba(22,101,52,0.5); }
+  /* плотные читаемые бейджи типа договора */
+  .type-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; }
+  .type-badge.goz { background: #b45309; }
+  .type-badge.kom { background: #4338ca; }
+  .type-badge.closedb { background: #15803d; }
   .dist-row { display: flex; gap: 6px; margin-bottom: 6px; align-items: center; }
   .dist-row input[type="month"] { flex: 1.2; margin-top: 0; padding: 7px; font-size: 13px; }
   .dist-row input[type="number"] { flex: 1; margin-top: 0; padding: 7px; font-size: 13px; }
   .dist-row .del { flex: none; }
   .zrec .zbtns { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+  /* ===== Справочники ===== */
+  .ref-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px; margin: 8px 0; border-radius: 12px; background: var(--card-soft); border-left: 4px solid var(--accent-solid); }
+  .ref-item:last-child { margin-bottom: 0; }
+  .ref-item .rname { font-weight: 600; color: var(--head); font-size: 14px; }
+  .ref-item .rsub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ===== Документы ===== */
+  .doc-status-pill { display: inline-block; padding: 2px 10px; font-size: 11px; font-weight: 700; border-radius: 999px; border: 1px solid; cursor: pointer; user-select: none; }
+  .dss-vp { color: #a5b4fc; border-color: rgba(165,180,252,0.6); background: rgba(165,180,252,0.12); }
+  .dss-cust { color: var(--pause); border-color: rgba(34,211,238,0.6); background: rgba(34,211,238,0.12); }
+  .dss-fromvp { color: var(--warn); border-color: rgba(251,191,36,0.6); background: rgba(251,191,36,0.12); }
+  .dss-fromcust { color: var(--ok); border-color: rgba(74,222,128,0.5); background: rgba(74,222,128,0.1); }
+  .flag-pill { display: inline-block; padding: 2px 8px; font-size: 10px; font-weight: 700; border-radius: 999px; border: 1px solid; cursor: pointer; user-select: none; }
+  .fp-orig.on { color: var(--ok); border-color: rgba(74,222,128,0.5); background: rgba(74,222,128,0.1); }
+  .fp-copy.on { color: var(--accent-solid); border-color: rgba(129,140,248,0.5); background: rgba(129,140,248,0.12); }
+  .fp-sign.on { color: var(--warn); border-color: rgba(251,191,36,0.6); background: rgba(251,191,36,0.12); }
+  .flag-pill.off { color: var(--faint); border-color: var(--border); background: var(--card-soft); }
+  .wait-badge { display: inline-block; padding: 2px 8px; font-size: 10px; font-weight: 700; border-radius: 999px; background: #dc2626; color: #fff; white-space: nowrap; }
+  .ok-badge { display: inline-block; padding: 2px 8px; font-size: 10px; font-weight: 700; border-radius: 999px; background: rgba(74,222,128,0.15); color: var(--ok); border: 1px solid rgba(74,222,128,0.5); white-space: nowrap; }
+  .doc-card { display: flex; justify-content: space-between; align-items: flex-start; padding: 10px; margin: 8px 0; border-radius: 12px; font-size: 14px; gap: 8px; background: var(--card-soft); border-left: 4px solid #64748b; }
+  .doc-card:last-child { margin-bottom: 0; }
+  .doc-card .info { flex: 1; min-width: 0; }
+  .doc-card .name { font-weight: 600; color: var(--head); }
+  .doc-card .meta { color: var(--muted); font-size: 12px; margin-top: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .dd-filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; align-items: flex-end; }
+  .dd-filters > div { flex: 1; min-width: 120px; }
+  .check-row { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text); margin: 10px 0; }
+  .inline-flags { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+  .inline-flags label { display: flex; align-items: center; gap: 6px; margin-bottom: 0; font-size: 13px; }
+  .dd-count { font-size: 12px; color: var(--muted); font-weight: 400; }
 </style>
 </head>
 <body>
@@ -298,7 +328,9 @@
   <button id="tabTasks" class="on" onclick="showTab('tasks')"><span class="ico">📋</span>Задачи</button>
   <button id="tabCal" onclick="showTab('cal')"><span class="ico">🗓️</span>Календарь</button>
   <button id="tabCalc" onclick="showTab('calc')"><span class="ico">🧮</span>Калькулятор</button>
-  <button id="tabDoc" onclick="showTab('doc')"><span class="ico">📄</span>Договоры</button>
+  <button id="tabDoc" onclick="('doc')"><span class="ico">📄</span>Договоры</button>
+  <button id="tabRef" onclick="showTab('ref')"><span class="ico">📚</span>Справочники</button>
+  <button id="tabDd" onclick="showTab('dd')"><span class="ico">📨</span>Документы</button>
   <button id="tabZp" onclick="showTab('zp')"><span class="ico">💰</span>ЗП</button>
 </div>
 
@@ -455,7 +487,7 @@
         </span>
       </h3>
       <div id="zpTable"></div>
-      <p class="note">Компактный — все не закрытые по ЗП договоры. Расширенный — все, включая закрытые (бледным текстом). Таблицу можно перетаскивать мышью: зажми в любом месте и тяни в любую сторону. Клик по заголовку столбца — фильтр по его значениям с галочками, как в Excel: внутри есть «Выделить все» и «Снять все», «фильтры ×» сбрасывает их все. Выгрузка Excel всегда по всем договорам.</p>
+      <p class="note">Компактный — все не закрытые по ЗП договоры. Расширенный — все, включая закрытые (бледным текстом). Таблицу можно перетаскивать мышью: зажми в любом месте и тяни в любую сторону. Клик по заголовку столбца — фильтр по его значениям с галочками, как в Excel; «фильтры ×» сбрасывает их все. Выгрузка Excel всегда по всем договорам.</p>
     </div>
   </div>
   <div id="zpSecMonth" class="hidden">
@@ -465,6 +497,73 @@
       <div id="zpMonthInfo"></div>
     </div>
     <p class="note">Показываются только договоры с планом на месяц больше нуля. План считается по текущему остатку: авто — до срока, пропорционально — с указанного месяца, вручную — введённые суммы.</p>
+  </div>
+</div>
+<div id="secRef" class="hidden">
+  <div class="card">
+    <h3>Контрагенты <button class="btn clear" onclick="refAdd('contra')">+ добавить</button></h3>
+    <label style="margin-bottom:10px">Поиск <input type="text" id="refSearchContra" placeholder="Название" oninput="renderRef()"></label>
+    <div id="refListContra"><p class="note">Пусто</p></div>
+  </div>
+  <div class="card">
+    <h3>Номера договоров <button class="btn clear" onclick="refAdd('dnum')">+ добавить</button></h3>
+    <label style="margin-bottom:10px">Поиск <input type="text" id="refSearchDnum" placeholder="Номер, контрагент" oninput="renderRef()"></label>
+    <div id="refListDnum"><p class="note">Пусто</p></div>
+  </div>
+  <div class="card">
+    <h3>Продукция и услуги <button class="btn clear" onclick="refAdd('prod')">+ добавить</button></h3>
+    <label style="margin-bottom:10px">Поиск <input type="text" id="refSearchProd" placeholder="Наименование" oninput="renderRef()"></label>
+    <div id="refListProd"><p class="note">Пусто</p></div>
+    <p class="note">Справочники используются в разделах «Документы» и «ЗП»: контрагенты и номера договоров — везде, продукция — только в «Документах».</p>
+  </div>
+</div>
+
+<div id="secDd" class="hidden">
+  <div class="zp-subtabs">
+    <button id="ddTab1" class="on" onclick="ddShowSub('contract')">Договорные</button>
+    <button id="ddTab2" onclick="ddShowSub('ship')">Отгрузочные</button>
+  </div>
+
+  <div id="ddSecContract">
+    <div class="card">
+      <h3>Договорные документы <button class="btn clear" onclick="ddAddContract()">+ добавить</button></h3>
+      <div class="dd-filters">
+        <div><span class="small-lbl">Поиск</span><input type="text" id="ddCSearch" placeholder="Документ, договор, контрагент" oninput="renderDd()"></div>
+        <div><span class="small-lbl">Договор</span><select id="ddCDnum" onchange="renderDd()"></select></div>
+        <div><span class="small-lbl">Статус</span>
+          <select id="ddCStatus" onchange="renderDd()">
+            <option value="all">все</option>
+            <option value="sent_vp">отправлен в ВП</option>
+            <option value="sent_cust">отправлен заказчику</option>
+            <option value="from_vp">получено от ВП</option>
+            <option value="from_cust">получено от заказчика</option>
+          </select>
+        </div>
+        <div><span class="small-lbl">Оригинал</span>
+          <select id="ddCOrig" onchange="renderDd()">
+            <option value="all">все</option><option value="yes">есть</option><option value="no">нет</option>
+          </select>
+        </div>
+      </div>
+      <div id="ddContractList"></div>
+      <p class="note">Клик по статусу — смена на любой из четырёх, цепочка свободная. Клик по признакам «оригинал / копия / подписан только нами» — переключение. Голубая пилюля «отправлен в ВП» — документ в военном представительстве.</p>
+    </div>
+  </div>
+
+  <div id="ddSecShip" class="hidden">
+    <div class="card">
+      <h3>Отгрузочные документы <button class="btn clear" onclick="ddAddShip()">+ добавить</button></h3>
+      <div class="dd-filters">
+        <div><span class="small-lbl">Поиск</span><input type="text" id="ddSSearch" placeholder="Документ, номер, договор" oninput="renderDd()"></div>
+        <div><span class="small-lbl">Оригинал</span>
+          <select id="ddSOrig" onchange="renderDd()">
+            <option value="all">все</option><option value="wait">ждём оригинал</option><option value="got">получен</option>
+          </select>
+        </div>
+      </div>
+      <div id="ddShipList"></div>
+      <p class="note">Если дата отправки заполнена, а дата получения оригинала — нет, карточка подсвечивается красным: «ждём оригинал N дн.»</p>
+    </div>
   </div>
 </div>
 
@@ -500,6 +599,58 @@
     <button class="btn danger" onclick="delTaskFromEdit()">Удалить задачу</button>
   </div>
 </div>
+<div id="refOverlay" class="overlay hidden" onclick="if(event.target === this) closeRefModal()">
+  <div class="modal">
+    <h3 id="refModalTitle">Добавить</h3>
+    <div id="refModalBody"></div>
+    <div class="modal-actions">
+      <button class="btn" onclick="saveRef()">Сохранить</button>
+      <button class="btn ghost" onclick="closeRefModal()">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<div id="ddCOverlay" class="overlay hidden" onclick="if(event.target === this) closeDdCModal()">
+  <div class="modal">
+    <h3 id="ddCModalTitle">Договорной документ</h3>
+    <label>Наименование документа <input type="text" id="ddCName" placeholder="Например: Спецификация № 1 к договору"></label>
+    <label>Договор <select id="ddCDnumSel" onchange="ddCSyncContra()"></select></label>
+    <label>Контрагент (подставится сам, можно исправить) <select id="ddCContraSel"></select></label>
+    <label>Статус <select id="ddCStatusSel">
+      <option value="sent_vp">отправлен в ВП</option>
+      <option value="sent_cust">отправлен заказчику</option>
+      <option value="from_vp">получено от ВП</option>
+      <option value="from_cust">получено от заказчика</option>
+    </select></label>
+    <div class="inline-flags">
+      <label><input type="checkbox" id="ddCOrig"> Оригинал есть</label>
+      <label><input type="checkbox" id="ddCCopy"> Копия есть</label>
+      <label><input type="checkbox" id="ddCSign"> Подписан только нами</label>
+    </div>
+    <label>Комментарий <textarea id="ddCComment" rows="2"></textarea></label>
+    <div class="modal-actions">
+      <button class="btn" onclick="saveDdContract()">Сохранить</button>
+      <button class="btn ghost" onclick="closeDdCModal()">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<div id="ddSOverlay" class="overlay hidden" onclick="if(event.target === this) closeDdSModal()">
+  <div class="modal">
+    <h3 id="ddSModalTitle">Отгрузочный документ</h3>
+    <label>Наименование документа <input type="text" id="ddSName" placeholder="Например: УПД"></label>
+    <label>Номер с датой <input type="text" id="ddSNumber" placeholder="Например: № 45 от 05.01.2027"></label>
+    <label>Договор <select id="ddSDnumSel" onchange="ddSSyncContra()"></select></label>
+    <label>Контрагент (подставится сам, можно исправить) <select id="ddSContraSel"></select></label>
+    <label>Отправлено заказчику <input type="date" id="ddSSentDate"></label>
+    <label>Оригинал получен <input type="date" id="ddSGotDate"></label>
+    <label>Комментарий <textarea id="ddSComment" rows="2"></textarea></label>
+    <div class="modal-actions">
+      <button class="btn" onclick="saveDdShip()">Сохранить</button>
+      <button class="btn ghost" onclick="closeDdSModal()">Отмена</button>
+    </div>
+  </div>
+</div>
 
 <div id="zpOverlay" class="overlay hidden" onclick="if(event.target === this) closeZpModal()">
   <div class="modal">
@@ -533,6 +684,7 @@
     </div>
   </div>
 </div>
+
 <script>
 const TEAM = ['Нина', 'Аня', 'Маша', 'Вика', 'Алина'];
 let currentTab = 'tasks';
@@ -575,17 +727,25 @@ function showTab(name) {
   document.getElementById('secCal').classList.toggle('hidden', name !== 'cal');
   document.getElementById('secCalc').classList.toggle('hidden', name !== 'calc');
   document.getElementById('secDoc').classList.toggle('hidden', name !== 'doc');
+  document.getElementById('secRef').classList.toggle('hidden', name !== 'ref');
+  document.getElementById('secDd').classList.toggle('hidden', name !== 'dd');
   document.getElementById('secZp').classList.toggle('hidden', name !== 'zp');
   document.getElementById('tabTasks').classList.toggle('on', name === 'tasks');
   document.getElementById('tabCal').classList.toggle('on', name === 'cal');
   document.getElementById('tabCalc').classList.toggle('on', name === 'calc');
   document.getElementById('tabDoc').classList.toggle('on', name === 'doc');
+  document.getElementById('tabRef').classList.toggle('on', name === 'ref');
+  document.getElementById('tabDd').classList.toggle('on', name === 'dd');
   document.getElementById('tabZp').classList.toggle('on', name === 'zp');
   if (name === 'cal') { renderCal(); renderCalDay(); }
+  if (name === 'ref') renderRef();
+  if (name === 'dd') renderDd();
   if (name === 'zp') { renderZp(); zpShowSub(zpSub); }
 }
 function fabClick() {
   if (currentTab === 'doc') { alert('Раздел «Договорная работа» в разработке'); return; }
+  if (currentTab === 'ref') { refAdd('contra'); return; }
+  if (currentTab === 'dd') { if (ddSub === 'ship') ddAddShip(); else ddAddContract(); return; }
   if (currentTab === 'zp') { openZpModal(); return; }
   openTaskModal();
 }
@@ -1070,6 +1230,131 @@ function sumWords() {
     '<hr class="hr">' +
     '<p style="font-size:13px; line-height:1.6">' + sumInWords(s) + ', в том числе НДС 22% — ' + sumInWords(nds) + '</p>';
 }
+// ===== справочники: контрагенты, номера договоров, продукция =====
+let refEditType = null, refEditId = null, refModalType = null;
+
+function refLoad() {
+  let r = { contra: [], dnum: [], prod: [] };
+  try { r = Object.assign(r, JSON.parse(localStorage.getItem('strazh_refs')) || {}); } catch(e) {}
+  ['contra','dnum','prod'].forEach(k => { if (!Array.isArray(r[k])) r[k] = []; });
+  let changed = false;
+  ['contra','dnum','prod'].forEach(k => {
+    r[k].forEach(x => { if (!x.id) { x.id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); changed = true; } });
+  });
+  if (changed) refSaveStore(r);
+  return r;
+}
+function refSaveStore(r) { localStorage.setItem('strazh_refs', JSON.stringify(r)); }
+
+function refAdd(type) {
+  refModalType = type; refEditType = null; refEditId = null;
+  const titles = { contra: 'Контрагент', dnum: 'Номер договора', prod: 'Продукция / услуга' };
+  document.getElementById('refModalTitle').textContent = 'Добавить — ' + titles[type];
+  renderRefModalBody(null);
+  document.getElementById('refOverlay').classList.remove('hidden');
+}
+function refEdit(type, id) {
+  refModalType = type; refEditType = type; refEditId = id;
+  const titles = { contra: 'Контрагент', dnum: 'Номер договора', prod: 'Продукция / услуга' };
+  document.getElementById('refModalTitle').textContent = 'Редактировать — ' + titles[type];
+  const refs = refLoad();
+  const item = refs[type].find(x => x.id === id);
+  renderRefModalBody(item || null);
+  document.getElementById('refOverlay').classList.remove('hidden');
+}
+function closeRefModal() { document.getElementById('refOverlay').classList.add('hidden'); refModalType = null; refEditId = null; }
+function renderRefModalBody(item) {
+  const type = refModalType;
+  const refs = refLoad();
+  let html = '';
+  if (type === 'contra') {
+    html = '<label>Наименование организации <input type="text" id="refName" value="' + esc(item ? (item.name || '') : '') + '"></label>';
+  } else if (type === 'dnum') {
+    let opts = '<option value="">— без контрагента —</option>';
+    refs.contra.forEach(c => {
+      const sel = item && item.contraId === c.id ? ' selected' : '';
+      opts += '<option value="' + c.id + '"' + sel + '>' + esc(c.name) + '</option>';
+    });
+    html = '<label>Номер договора <input type="text" id="refName" value="' + esc(item ? (item.name || '') : '') + '" placeholder="Например: 123-2027"></label>' +
+      '<label>Контрагент <select id="refDnumContra">' + opts + '</select></label>';
+  } else if (type === 'prod') {
+    html = '<label>Наименование продукции или услуги <input type="text" id="refName" value="' + esc(item ? (item.name || '') : '') + '" placeholder="Например: РКМ - изделие - ХХХП"></label>';
+  }
+  document.getElementById('refModalBody').innerHTML = html;
+  if (item) document.getElementById('refName').focus();
+}
+function saveRef() {
+  const name = (document.getElementById('refName').value || '').trim();
+  if (!name) { alert('Введите наименование'); return; }
+  const refs = refLoad();
+  if (refModalType === 'contra') {
+    if (refEditId) {
+      const it = refs.contra.find(x => x.id === refEditId);
+      if (it) it.name = name;
+    } else {
+      refs.contra.unshift({ id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2,7), name: name });
+    }
+  } else if (refModalType === 'dnum') {
+    const cid = document.getElementById('refDnumContra').value || '';
+    if (refEditId) {
+      const it = refs.dnum.find(x => x.id === refEditId);
+      if (it) { it.name = name; it.contraId = cid; }
+    } else {
+      refs.dnum.unshift({ id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2,7), name: name, contraId: cid });
+    }
+  } else if (refModalType === 'prod') {
+    if (refEditId) {
+      const it = refs.prod.find(x => x.id === refEditId);
+      if (it) it.name = name;
+    } else {
+      refs.prod.unshift({ id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2,7), name: name });
+    }
+  }
+  refSaveStore(refs);
+  closeRefModal();
+  renderRef();
+}
+function refDel(type, id) {
+  if (!confirm('Удалить запись из справочника? Если она используется в документах, там останется сохранённый текст.')) return;
+  const refs = refLoad();
+  const i = refs[type].findIndex(x => x.id === id);
+  if (i !== -1) refs[type].splice(i, 1);
+  refSaveStore(refs);
+  renderRef();
+}
+function refContraName(contraId) {
+  const refs = refLoad();
+  const c = refs.contra.find(x => x.id === contraId);
+  return c ? c.name : '';
+}
+function renderRef() {
+  const refs = refLoad();
+  const qC = (document.getElementById('refSearchContra') ? document.getElementById('refSearchContra').value : '').trim().toLowerCase();
+  const qD = (document.getElementById('refSearchDnum') ? document.getElementById('refSearchDnum').value : '').trim().toLowerCase();
+  const qP = (document.getElementById('refSearchProd') ? document.getElementById('refSearchProd').value : '').trim().toLowerCase();
+  const lc = document.getElementById('refListContra');
+  const ld = document.getElementById('refListDnum');
+  const lp = document.getElementById('refListProd');
+  const contraFiltered = refs.contra.filter(x => !qC || (x.name || '').toLowerCase().indexOf(qC) !== -1);
+  const dnumFiltered = refs.dnum.filter(x => {
+    if (!qD) return true;
+    const hay = ((x.name || '') + ' ' + refContraName(x.contraId)).toLowerCase();
+    return hay.indexOf(qD) !== -1;
+  });
+  const prodFiltered = refs.prod.filter(x => !qP || (x.name || '').toLowerCase().indexOf(qP) !== -1);
+  lc.innerHTML = contraFiltered.length
+    ? contraFiltered.map(x => '<div class="ref-item"><div><div class="rname clickable" onclick="refEdit(\'contra\',\'' + x.id + '\')">' + esc(x.name) + '</div></div><button class="del" onclick="refDel(\'contra\',\'' + x.id + '\')">✕</button></div>').join('')
+    : '<p class="note">Контрагентов нет — добавь первого кнопкой «+ добавить»</p>';
+  ld.innerHTML = dnumFiltered.length
+    ? dnumFiltered.map(x => '<div class="ref-item"><div><div class="rname clickable" onclick="refEdit(\'dnum\',\'' + x.id + '\')">' + esc(x.name) + '</div>' +
+      (x.contraId ? '<div class="rsub">' + esc(refContraName(x.contraId)) + '</div>' : '') + '</div>' +
+      '<button class="del" onclick="refDel(\'dnum\',\'' + x.id + '\')">✕</button></div>').join('')
+    : '<p class="note">Договоров нет — добавь первый кнопкой «+ добавить»</p>';
+  lp.innerHTML = prodFiltered.length
+    ? prodFiltered.map(x => '<div class="ref-item"><div><div class="rname clickable" onclick="refEdit(\'prod\',\'' + x.id + '\')">' + esc(x.name) + '</div></div><button class="del" onclick="refDel(\'prod\',\'' + x.id + '\')">✕</button></div>').join('')
+    : '<p class="note">Пусто — добавь первое наименование кнопкой «+ добавить»</p>';
+}
+
 // ===== раздел ЗП =====
 function loadZp() {
   let r = [];
@@ -1342,11 +1627,7 @@ function zpOpenColFilter(ev, col) {
 function renderColFilterMenu() {
   const menu = document.getElementById('statusMenu');
   const cur = zpColFilters[zpFilterCol] || null;
-  let html = '<div class="fmenu-title">Фильтр столбца</div>' +
-    '<div class="fmenu-actions">' +
-    '<button class="btn clear" onclick="zpSelectAllFilterVals(true)">Выделить все</button>' +
-    '<button class="btn clear" onclick="zpSelectAllFilterVals(false)">Снять все</button>' +
-    '</div><div class="fmenu-list">';
+  let html = '<div class="fmenu-title">Фильтр столбца</div><div class="fmenu-list">';
   zpFilterVals.forEach((v, i) => {
     const checked = !cur || cur.indexOf(v) !== -1;
     html += '<label class="fmenu-item"><input type="checkbox" ' + (checked ? 'checked' : '') +
@@ -1356,12 +1637,6 @@ function renderColFilterMenu() {
     '<button class="btn" style="margin-top:0; padding:8px; font-size:12px" onclick="zpApplyColFilter()">Применить</button>' +
     '<button class="btn ghost" style="margin-top:0; padding:8px; font-size:12px" onclick="zpClearColFilter()">Сбросить</button></div>';
   menu.innerHTML = html;
-}
-function zpSelectAllFilterVals(all) {
-  // «Выделить все» очищает фильтр столбца (все значения активны),
-  // «Снять все» оставляет пустой набор — после «Применить» строк не останется
-  zpColFilters[zpFilterCol] = all ? zpFilterVals.slice() : [];
-  renderColFilterMenu();
 }
 function zpToggleFilterVal(i, checked) {
   const v = zpFilterVals[i];
@@ -1546,8 +1821,7 @@ function renderZp() {
     const dt = new Date(now.getFullYear(), now.getMonth() + d, 1);
     months.push([dt.getFullYear(), dt.getMonth() + 1]);
   }
-   const COLS = ['Договор', 'Контрагент', 'Тип', 'Признак ДЗП', 'Срок'];
-  const FIXED = ['ФОТ план', 'Затрачено', 'ДЗП', 'Остаток', 'Мес. до срока'];
+  const COLS = ['Договор', 'Контрагент', 'Тип', 'Признак ДЗП', 'Срок'];
   let html = '<div class="zp-wrap"><table class="zp-tbl"><thead><tr>' +
     COLS.map((h, i) => {
       const act = zpColFilters[i] !== undefined;
@@ -1555,7 +1829,6 @@ function renderZp() {
         '" title="Клик — фильтр по столбцу" onclick="zpOpenColFilter(event, ' + i + ')">' + h +
         (act ? ' <span class="fmark">▼</span>' : '') + '</th>';
     }).join('') +
-    FIXED.map(h => '<th>' + h + '</th>').join('') +
     months.map(mm => '<th>' + zpMonthLabel(mm[0], mm[1]) + '</th>').join('') +
     '</tr></thead><tbody>';
   const totals = { plan: 0, spent: 0, dzp: 0, rest: 0, cells: {} };
@@ -1766,8 +2039,247 @@ function zpExportMonth() {
   rows.push(['Итого', '', '', '', '', zpNumCsv(sumFot), zpNumCsv(sumSpent), zpNumCsv(sumDzp), zpNumCsv(sumRest), zpNumCsv(sumPlan)]);
   zpCsvDownload('svod_mesyac_' + pick.value + '.csv', rows);
 }
+// ===== документы: договорные и отгрузочные =====
+const DD_STATUSES = [
+  { v: 'sent_vp', t: 'отправлен в ВП', c: 'dss-vp' },
+  { v: 'sent_cust', t: 'отправлен заказчику', c: 'dss-cust' },
+  { v: 'from_vp', t: 'получено от ВП', c: 'dss-fromvp' },
+  { v: 'from_cust', t: 'получено от заказчика', c: 'dss-fromcust' }
+];
+function ddStatusInfo(v) { return DD_STATUSES.find(s => s.v === v) || DD_STATUSES[0]; }
+let ddSub = 'contract';
 
-// ===== бэкап и перенос данных =====
+function ddLoad() {
+  let r = { contract: [], ship: [] };
+  try { r = Object.assign(r, JSON.parse(localStorage.getItem('strazh_docs')) || {}); } catch(e) {}
+  ['contract','ship'].forEach(k => { if (!Array.isArray(r[k])) r[k] = []; });
+  let changed = false;
+  ['contract','ship'].forEach(k => {
+    r[k].forEach(x => { if (!x.id) { x.id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); changed = true; } });
+  });
+  if (changed) ddSaveStore(r);
+  return r;
+}
+function ddSaveStore(r) { localStorage.setItem('strazh_docs', JSON.stringify(r)); }
+
+// договоры хранят копии названий: если запись справочника удалят, текст останется
+function ddDnumName(dnumId) { return refLoad().dnum.find(x => x.id === dnumId); }
+function ddDnumText(id, fallback) {
+  const d = ddDnumName(id);
+  if (d) return d.name;
+  return fallback || '';
+}
+function ddContraText(id, fallback) {
+  const refs = refLoad();
+  const c = refs.contra.find(x => x.id === id);
+  if (c) return c.name;
+  return fallback || '';
+}
+
+function ddShowSub(sub) {
+  ddSub = sub;
+  document.getElementById('ddSecContract').classList.toggle('hidden', sub !== 'contract');
+  document.getElementById('ddSecShip').classList.toggle('hidden', sub !== 'ship');
+  document.getElementById('ddTab1').classList.toggle('on', sub === 'contract');
+  document.getElementById('ddTab2').classList.toggle('on', sub === 'ship');
+}
+
+function ddFillDnumSelect(selId, cur) {
+  const refs = refLoad();
+  let html = '<option value="">— без договора —</option>';
+  refs.dnum.forEach(d => {
+    const cName = refContraName(d.contraId);
+    html += '<option value="' + d.id + '"' + (cur === d.id ? ' selected' : '') + '>' + esc(d.name) + (cName ? ' — ' + esc(cName) : '') + '</option>';
+  });
+  document.getElementById(selId).innerHTML = html;
+}
+function ddFillContraSelect(selId, cur, customVal) {
+  const refs = refLoad();
+  let html = '<option value="">— выбрать —</option>';
+  refs.contra.forEach(c => {
+    html += '<option value="' + c.id + '"' + (cur === c.id ? ' selected' : '') + '>' + esc(c.name) + '</option>';
+  });
+  html += '<option value="__custom"' + (cur === '__custom' ? ' selected' : '') + '>Свой вариант…</option>';
+  const sel = document.getElementById(selId);
+  sel.innerHTML = html;
+  if (customVal && cur === '__custom') sel.setAttribute('data-custom', customVal);
+}
+function ddSyncContra(prefix) {
+  const dnumId = document.getElementById(prefix + 'DnumSel').value;
+  const d = ddDnumName(dnumId);
+  if (d && d.contraId) {
+    ddFillContraSelect(prefix + 'ContraSel', d.contraId, '');
+    document.getElementById(prefix + 'ContraSel').value = d.contraId;
+  }
+}
+
+let ddCEditingId = null, ddSEditingId = null;
+function ddAddContract() {
+  closeStatusMenu();
+  ddCEditingId = null;
+  document.getElementById('ddCModalTitle').textContent = 'Договорной документ';
+  document.getElementById('ddCName').value = '';
+  ddFillDnumSelect('ddCDnumSel', '');
+  ddFillContraSelect('ddCContraSel', '', '');
+  document.getElementById('ddCStatusSel').value = 'sent_vp';
+  document.getElementById('ddCOrig').checked = false;
+  document.getElementById('ddCCopy').checked = false;
+  document.getElementById('ddCSign').checked = false;
+  document.getElementById('ddCComment').value = '';
+  document.getElementById('ddCOverlay').classList.remove('hidden');
+  document.getElementById('ddCName').focus();
+}
+function ddEditContract(id) {
+  closeStatusMenu();
+  const x = ddLoad().contract.find(t => t.id === id);
+  if (!x) return;
+  ddCEditingId = id;
+  document.getElementById('ddCModalTitle').textContent = 'Договорной документ';
+  document.getElementById('ddCName').value = x.name || '';
+  ddFillDnumSelect('ddCDnumSel', x.dnumId || '');
+  if (x.contraId === '__custom') ddFillContraSelect('ddCContraSel', '__custom', x.contraName || '');
+  else ddFillContraSelect('ddCContraSel', x.contraId || '', '');
+  document.getElementById('ddCStatusSel').value = x.status || 'sent_vp';
+  document.getElementById('ddCOrig').checked = !!x.orig;
+  document.getElementById('ddCCopy').checked = !!x.copy;
+  document.getElementById('ddCSign').checked = !!x.sign;
+  document.getElementById('ddCComment').value = x.comment || '';
+  document.getElementById('ddCOverlay').classList.remove('hidden');
+}
+function closeDdCModal() { document.getElementById('ddCOverlay').classList.add('hidden'); ddCEditingId = null; }
+function saveDdContract() {
+  const name = document.getElementById('ddCName').value.trim();
+  if (!name) { alert('Введите наименование документа'); return; }
+  const dnumId = document.getElementById('ddCDnumSel').value || '';
+  const contraRaw = document.getElementById('ddCContraSel').value || '';
+  let contraId = '', contraName = '';
+  if (contraRaw === '__custom') {
+    contraId = '__custom';
+    contraName = (document.getElementById('ddCContraSel').getAttribute('data-custom') || '').trim();
+    if (!contraName) { alert('Впишите контрагента или выберите из списка'); return; }
+  } else if (contraRaw) {
+    contraId = contraRaw;
+    contraName = refContraName(contraRaw);
+  }
+  const rec = {
+    name: name,
+    dnumId: dnumId,
+    dnumName: ddDnumText(dnumId, ''),
+    contraId: contraId,
+    contraName: contraName,
+    status: document.getElementById('ddCStatusSel').value,
+    orig: document.getElementById('ddCOrig').checked,
+    copy: document.getElementById('ddCCopy').checked,
+    sign: document.getElementById('ddCSign').checked,
+    comment: document.getElementById('ddCComment').value.trim(),
+    statusDate: new Date().toISOString()
+  };
+  const r = ddLoad();
+  if (ddCEditingId) {
+    const i = r.contract.findIndex(t => t.id === ddCEditingId);
+    if (i !== -1) { rec.statusDate = r.contract[i].statusDate || rec.statusDate; r.contract[i] = Object.assign({ id: ddCEditingId }, rec); }
+  } else {
+    rec.id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+    r.contract.unshift(rec);
+  }
+  ddSaveStore(r); closeDdCModal(); renderDd();
+}
+function ddDelContract(id) {
+  if (!confirm('Удалить договорной документ?')) return;
+  const r = ddLoad();
+  const i = r.contract.findIndex(t => t.id === id);
+  if (i !== -1) r.contract.splice(i, 1);
+  ddSaveStore(r); renderDd();
+}
+// смена статуса кликом по пилюле — свободно, цепочка любая
+let ddMenuDocId = null;
+function ddOpenStatusMenu(ev, id) {
+  ev.stopPropagation();
+  closeStatusMenu();
+  ddMenuDocId = id;
+  const menu = document.getElementById('statusMenu');
+  const rct = ev.currentTarget.getBoundingClientRect();
+  menu.style.top = Math.min(rct.bottom + 6, window.innerHeight - 260) + 'px';
+  menu.style.left = Math.max(8, Math.min(rct.left, window.innerWidth - 246)) + 'px';
+  const docs = ddLoad();
+  const x = docs.contract.find(t => t.id === id);
+  const cur = x ? (x.status || 'sent_vp') : 'sent_vp';
+  menu.innerHTML = DD_STATUSES.map(s =>
+    '<div class="opt" onclick="ddPickStatus(\'' + s.v + '\')"><span>' + esc(s.t) + '</span>' + (s.v === cur ? '<b>✓</b>' : '') + '</div>'
+  ).join('');
+  menu.classList.remove('hidden');
+}
+function ddPickStatus(v) {
+  const id = ddMenuDocId;
+  closeStatusMenu();
+  if (!id) return;
+  const r = ddLoad();
+  const x = r.contract.find(t => t.id === id);
+  if (!x) return;
+  x.status = v;
+  x.statusDate = new Date().toISOString();
+  ddSaveStore(r); renderDd();
+}
+function ddToggleFlag(id, field) {
+  const r = ddLoad();
+  const x = r.contract.find(t => t.id === id);
+  if (!x) return;
+  x[field] = !x[field];
+  ddSaveStore(r); renderDd();
+}
+function ddFlagText(on, label) { return '<span class="flag-pill ' + (on ? 'on' : 'off') + '">' + label + '</span>'; }
+
+function renderDd() {
+  const refs = refLoad();
+  // фильтр договоров в списке договорных документов
+  const dnumSel = document.getElementById('ddCDnum');
+  if (dnumSel && dnumSel.options.length !== refs.dnum.length + 1) {
+    let h = '<option value="all">все</option>';
+    refs.dnum.forEach(d => {
+      const cName = refContraName(d.contraId);
+      h += '<option value="' + d.id + '">' + esc(d.name) + (cName ? ' — ' + esc(cName) : '') + '</option>';
+    });
+    dnumSel.innerHTML = h;
+  }
+  const docs = ddLoad();
+  // договорные
+  const qC = (document.getElementById('ddCSearch').value || '').trim().toLowerCase();
+  const fDnum = dnumSel.value;
+  const fSt = document.getElementById('ddCStatus').value;
+  const fOrig = document.getElementById('ddCOrig').value;
+  const contractFiltered = docs.contract.filter(x => {
+    if (qC) {
+      const hay = ((x.name || '') + ' ' + (x.dnumName || '') + ' ' + (x.contraName || '') + ' ' + (x.comment || '')).toLowerCase();
+      if (hay.indexOf(qC) === -1) return false;
+    }
+    if (fDnum !== 'all' && (x.dnumId || '') !== fDnum) return false;
+    if (fSt !== 'all' && (x.status || 'sent_vp') !== fSt) return false;
+    if (fOrig === 'yes' && !x.orig) return false;
+    if (fOrig === 'no' && x.orig) return false;
+    return true;
+  });
+  const cl = document.getElementById('ddContractList');
+  cl.innerHTML = contractFiltered.length ? contractFiltered.map(x => {
+    const st = ddStatusInfo(x.status);
+    return '<div class="doc-card" style="border-left-color:' + (st.v === 'from_cust' ? 'var(--ok)' : (st.v === 'sent_vp' ? '#a5b4fc' : (st.v === 'sent_cust' ? 'var(--pause)' : 'var(--warn)'))) + '">' +
+      '<div class="info">' +
+      '<div class="name"><span class="clickable" onclick="ddEditContract(\'' + x.id + '\')">' + esc(x.name) + '</span></div>' +
+      '<div class="meta">' +
+      (x.dnumName ? '<span class="who">' + esc(x.dnumName) + '</span>' : '') +
+      (x.contraName ? '<span>' + esc(x.contraName) + '</span>' : '') +
+      '<span class="doc-status-pill ' + st.c + '" onclick="ddOpenStatusMenu(event, \'' + x.id + '\')">' + esc(st.t) + '</span>' +
+      (x.statusDate ? '<span class="stdate">' + fmtDT(x.statusDate) + '</span>' : '') +
+      ddFlagText(x.orig, 'оригинал') + ddFlagText(x.copy, 'копия') + ddFlagText(x.sign, 'подписан только нами') +
+      '</div>' +
+      (x.comment ? '<div class="cmnt">💬 ' + esc(x.comment) + '</div>' : '') +
+      '</div>' +
+      '<div><button class="del" title="Удалить" onclick="ddDelContract(\'' + x.id + '\')">✕</button></div></div>';
+  }).join('') : '<p class="note">Договорных документов нет — добавь первый кнопкой «+ добавить»</p>';
+  // отгрузочные рендерятся в части 5 (ddRenderShip вызывается оттуда)
+  if (typeof ddRenderShip === 'function') ddRenderShip();
+}
+
+
 function dataBackup() {
   const data = {
     v: 1,
@@ -1823,7 +2335,7 @@ tick(); setInterval(tick, 30000);
 buildWhoSelect();
 render();
 const savedTab = localStorage.getItem('strazh_tab');
-if (savedTab && ['tasks', 'cal', 'calc', 'doc', 'zp'].includes(savedTab)) showTab(savedTab);
+if (savedTab && ['tasks', 'cal', 'calc', 'doc', 'ref', 'dd', 'zp'].includes(savedTab)) showTab(savedTab);
 renderCal();
 </script>
 </body>
