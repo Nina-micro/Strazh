@@ -291,6 +291,14 @@
   .inv-row.paid { border-left-color: var(--ok); opacity: 0.7; }
   .ctr-row .c-right { flex: none; font-size: 10.5px; color: var(--muted); text-align: right; white-space: nowrap; }
   .ctr-row.done { border-left-color: var(--ok); }
+  .ctr-row.noorig { background: rgba(248,113,113,0.14); border-left-color: var(--bad); }
+  .ctr-row.noorig .c-num, .ctr-row.noorig .c-who { color: var(--bad); }
+  .c-date { font-weight: 400; font-size: 10.5px; color: var(--faint); }
+  .ctr-row.noorig .c-date { color: var(--bad); opacity: 0.8; }
+  .inv-row .c-ctr { font-size: 10.5px; color: var(--faint); font-weight: 400; white-space: nowrap; }
+  .inv-row.noorig, .doc-group-h .gadd { border: 1px solid var(--border); background: var(--card); color: var(--accent-solid); border-radius: 8px; padding: 2px 8px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
+  .doc-group-h { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 4px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .doc-group-h:first-child { margin-top: 4px; }
   .doc-row { display: flex; align-items: center; gap: 6px; padding: 5px 8px; margin: 4px 0; border-radius: 8px; background: var(--card-soft); font-size: 12.5px; }
   .doc-row .d-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--head); font-weight: 600; cursor: pointer; }
   .doc-row .d-date { flex: none; font-size: 10.5px; color: var(--faint); white-space: nowrap; }
@@ -443,7 +451,7 @@
       <h3>Счета <button class="btn clear" id="invFilterBtn" onclick="invCycleFilter()">все</button></h3>
       <label style="margin-bottom:10px">Поиск <input type="text" id="invSearch" placeholder="№ счёта, заказчик, договор" oninput="renderInv()"></label>
       <div id="invList"><p class="note">Счетов пока нет</p></div>
-      <p class="note">Просроченные — сверху, самые старые долги первыми. «✓» — отметить оплату, дату можно ввести вручную. Клик по строке — карточка счёта.</p>
+      <p class="note">Просроченные — сверху. Срок считается в рабочих днях от позднейшей из дат: счёта, подписания ТН/Акт, поступления давальческого. Кнопка «оплачено» — отметить оплату с датой.</p>
     </div>
   </div>
   <div id="docSecCtr" class="hidden">
@@ -521,13 +529,15 @@
   <div class="modal">
     <h3 id="invModalTitle">Новый счёт</h3>
     <label>Номер счёта <input type="text" id="iNum" placeholder="например 1234 от 05.12"></label>
+    <label>Тип счёта <select id="iKind" onchange="invKindChange()"></select></label>
     <label>Дата счёта <input type="date" id="iDate"></label>
     <label>Заказчик (контрагент) <input type="text" id="iWho" list="contraList"></label>
     <label>Договор <input type="text" id="iCtr" list="ctrNumList" placeholder="номер договора"></label>
     <label>Сумма, руб. <input type="number" id="iSum" step="0.01"></label>
     <label>Оплачено, руб. <input type="number" id="iPaid" step="0.01" placeholder="0"></label>
-    <label>Срок оплаты, дней (от даты счёта или подписания реализации) <input type="number" id="iTerm" min="0" placeholder="например 10"></label>
-    <label>Дата подписания реализации (если есть) <input type="date" id="iImpl"></label>
+    <label>Срок оплаты, рабочих дней <input type="number" id="iTerm" min="0" placeholder="аванс — 10, окончательный — 7"></label>
+    <label>Дата подписания ТН/Акт обеими сторонами (если есть) <input type="date" id="iImpl"></label>
+    <label>Дата поступления давальческого сырья (если есть) <input type="date" id="iRaw"></label>
     <label>Комментарий <textarea id="iComment" rows="2"></textarea></label>
     <div class="modal-actions">
       <button class="btn" onclick="saveInv()">Сохранить</button>
@@ -542,7 +552,7 @@
     <h3 id="payModalTitle">Оплата счёта</h3>
     <label>Дата оплаты <input type="date" id="payDate"></label>
     <div class="modal-actions">
-      <button class="btn" onclick="confirmPay()">Оплатил</button>
+      <button class="btn" onclick="confirmPay()">Отметить оплачено</button>
       <button class="btn ghost" onclick="closePayModal()">Отмена</button>
     </div>
     <button class="btn danger hidden" id="payRemoveBtn" onclick="unpayInv()">Снять оплату</button>
@@ -568,6 +578,7 @@
   <div class="modal">
     <h3 id="ctrFormTitle">Новый договор</h3>
     <label>Номер <input type="text" id="cNum"></label>
+    <label>Дата <input type="date" id="cDate"></label>
     <label>Тип <select id="cType"></select></label>
     <label>Заказчик (контрагент) <input type="text" id="cWho" list="contraList"></label>
     <label>Признак <select id="cFlag"><option value="">— не указан —</option><option value="ГОЗ">ГОЗ</option><option value="КОМ">КОМ</option></select></label>
@@ -584,6 +595,7 @@
   <div class="modal">
     <h3 id="docModalTitle">Документ</h3>
     <label>Наименование документа <input type="text" id="dName" placeholder="например Договор, Счёт, Акт, УПД"></label>
+    <label>Группа <select id="dGroup"></select></label>
     <label>Статус <select id="dStatus"></select></label>
     <label>Дата <input type="date" id="dDate"></label>
     <label>Комментарий <input type="text" id="dComment"></label>
@@ -1962,6 +1974,8 @@ const DOC_STATUSES = ['на подготовке', 'на проверке', 'н�
 const DOC_CLS = { 'на подготовке':'ss-queue', 'на проверке':'ss-pause', 'на согласовании':'ss-ge', 'отправлено в ВП':'ss-work', 'получено от ВП':'ss-violet', 'отправлено Заказчику':'ss-rework', 'получено от Заказчика':'ss-done' };
 const DOC_DOT = { 'на подготовке':'#94a3b8', 'на проверке':'var(--pause)', 'на согласовании':'var(--warn)', 'отправлено в ВП':'var(--accent-solid)', 'получено от ВП':'#c084fc', 'отправлено Заказчику':'#fb923c', 'получено от Заказчика':'var(--ok)' };
 const INV_FILTERS = ['все', 'с долгом', 'просроченные', 'оплаченные'];
+const INV_KINDS = ['аванс', 'окончательный расчёт', 'прочий'];
+const DOC_GROUPS = ['Договорные документы', 'Счета на оплату', 'СФ на аванс и отгрузку', 'Отгрузочные документы (ТН, АКТ)'];
 
 let docSub = 'inv';
 let invFilterMode = 0;
@@ -1985,19 +1999,36 @@ function docShowSub(sub) {
   document.getElementById('docTabCtr').classList.toggle('on', sub === 'ctr');
 }
 
-// расчёт по счёту: долг, срок оплаты, просрочка
+// расчёт по счёту: долг, срок оплаты (рабочие дни), просрочка
 function invCalc(inv) {
   const sum = parseFloat(inv.sum) || 0, paid = parseFloat(inv.paid) || 0;
   const debt = Math.max(0, sum - paid);
-  const dS = docParseDate(inv.date), dI = docParseDate(inv.impl);
-  const base = (dI && dS && dI > dS) ? dI : (dI || dS);
+  const dS = docParseDate(inv.date), dI = docParseDate(inv.impl), dR = docParseDate(inv.raw);
+  const cands = [dS, dI, dR].filter(Boolean);
+  const base = cands.length ? new Date(Math.max.apply(null, cands.map(d => +d))) : null;
   let due = null;
   if (base && inv.term !== '' && inv.term !== null && inv.term !== undefined) {
-    const t = new Date(base); t.setDate(t.getDate() + (parseInt(inv.term, 10) || 0)); due = t;
+    due = addWorkDays(base, parseInt(inv.term, 10) || 0);
   }
   let overDays = 0;
   if (due && debt > 0) overDays = Math.max(0, docDaysBetween(due, docToday()));
   return { sum, paid, debt, due, overDays };
+}
+// прибавить n рабочих дней (сб/вс пропускаются)
+function addWorkDays(start, n) {
+  const r = new Date(start);
+  while (r.getDay() === 0 || r.getDay() === 6) r.setDate(r.getDate() + 1);
+  let left = n;
+  while (left > 0) {
+    r.setDate(r.getDate() + 1);
+    const wd = r.getDay();
+    if (wd !== 0 && wd !== 6) left--;
+  }
+  return r;
+}
+function docFmtD(d) {
+  if (!d) return '';
+  return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + d.getFullYear();
 }
 
 function invCycleFilter() { invFilterMode = (invFilterMode + 1) % INV_FILTERS.length; renderInv(); }
@@ -2043,11 +2074,13 @@ function invRowHtml(inv, i) {
   }
   const payBtn = (c.debt <= 0 && c.sum > 0)
     ? '<button class="paybtn done" onclick="payInvoice(' + i + '); event.stopPropagation()">✓ ' + fmtDate(inv.payDate || '') + '</button>'
-    : '<button class="paybtn" onclick="payInvoice(' + i + '); event.stopPropagation()">✓ оплатить</button>';
+    : '<button class="paybtn" onclick="payInvoice(' + i + '); event.stopPropagation()">оплачено</button>';
+  const kindTxt = (inv.kind && inv.kind !== 'прочий') ? ' <span class="c-ctr">' + esc(inv.kind) + '</span>' : '';
+  const dueTxt = (c.due && c.debt > 0) ? ' · до ' + docFmtD(c.due) : '';
   return '<div class="' + cls + '" onclick="openInvModal(' + i + ')">' +
-    '<span class="col c-num">' + esc(inv.num || '—') + '</span>' +
-    '<span class="col c-who">' + esc(inv.who || '') + chip + '</span>' +
-    '<span class="col c-sum">' + fmt(c.sum) + (c.debt > 0 ? '<br><span class="meta">долг ' + fmt(c.debt) + '</span>' : '') + '</span>' +
+    '<span class="col c-num">' + esc(inv.num || '—') + kindTxt + '</span>' +
+    '<span class="col c-who">' + esc(inv.who || '') + (inv.ctr ? '<br><span class="c-ctr">дог. ' + esc(inv.ctr) + '</span>' : '') + chip + '</span>' +
+    '<span class="col c-sum">' + fmt(c.sum) + (c.debt > 0 ? '<br><span class="meta">долг ' + fmt(c.debt) + dueTxt + '</span>' : '') + '</span>' +
     payBtn + '</div>';
 }
 
@@ -2095,8 +2128,8 @@ function openInvModal(i) {
   invEditIdx = (typeof i === 'number') ? i : null;
   const inv = invEditIdx !== null ? invStore[invEditIdx] : {};
   document.getElementById('invModalTitle').textContent = invEditIdx !== null ? ('Счёт ' + (inv.num || '')) : 'Новый счёт';
-  dSetVal('iNum', inv.num); dSetVal('iDate', inv.date); dSetVal('iWho', inv.who); dSetVal('iCtr', inv.ctr);
-  dSetVal('iSum', inv.sum); dSetVal('iPaid', inv.paid); dSetVal('iTerm', inv.term); dSetVal('iImpl', inv.impl); dSetVal('iComment', inv.comment);
+  dSetVal('iNum', inv.num); dSetVal('iKind', inv.kind || 'аванс'); dSetVal('iDate', inv.date); dSetVal('iWho', inv.who); dSetVal('iCtr', inv.ctr);
+  dSetVal('iSum', inv.sum); dSetVal('iPaid', inv.paid); dSetVal('iTerm', inv.term); dSetVal('iImpl', inv.impl); dSetVal('iRaw', inv.raw); dSetVal('iComment', inv.comment);
   document.getElementById('invDelBtn').classList.toggle('hidden', invEditIdx === null);
   document.getElementById('invOverlay').classList.remove('hidden');
 }
@@ -2104,6 +2137,7 @@ function closeInvModal() { document.getElementById('invOverlay').classList.add('
 function saveInv() {
   const inv = invEditIdx !== null ? invStore[invEditIdx] : {};
   inv.num = dGetVal('iNum'); inv.date = dGetVal('iDate'); inv.who = dGetVal('iWho'); inv.ctr = dGetVal('iCtr');
+  inv.kind = document.getElementById('iKind').value; inv.raw = dGetVal('iRaw');
   inv.sum = dGetVal('iSum'); inv.paid = dGetVal('iPaid'); inv.term = dGetVal('iTerm'); inv.impl = dGetVal('iImpl'); inv.comment = dGetVal('iComment');
   if (!inv.num && !inv.sum) { alert('Укажите хотя бы номер счёта или сумму'); return; }
   if (invEditIdx === null) invStore.push(inv);
@@ -2146,8 +2180,9 @@ function renderCtr() {
     const docs = c.docs || [];
     const inWork = docs.filter(d => d.status !== 'получено от Заказчика').length;
     const allDone = docs.length > 0 && inWork === 0;
-    return '<div class="ctr-row' + (allDone ? ' done' : '') + '" onclick="openCtrCard(' + i + ')">' +
-      '<span class="c-num">' + esc(c.num || '—') + '</span>' +
+    const noOrig = docs.length > 0 && docs.some(d => !d.orig);
+    return '<div class="ctr-row' + (allDone ? ' done' : '') + (noOrig ? ' noorig' : '') + '" onclick="openCtrCard(' + i + ')">' +
+      '<span class="c-num">' + esc(c.num || '—') + (c.date ? ' <span class="c-date">от ' + fmtDate(c.date) + '</span>' : '') + '</span>' +
       '<span class="type-badge kind">' + esc(c.type || 'Договор') + '</span>' +
       (c.flag ? '<span class="type-badge ' + (c.flag === 'ГОЗ' ? 'goz' : 'kom') + '">' + esc(c.flag) + '</span>' : '') +
       '<span class="c-who">' + esc(c.who || '') + '</span>' +
@@ -2174,14 +2209,26 @@ function closeCtrModal() { document.getElementById('ctrOverlay').classList.add('
 function renderCtrDocs() {
   const c = ctrStore[openCtrIdx];
   const docs = c.docs || [];
-  document.getElementById('ctrDocList').innerHTML = docs.length ? docs.map((d, di) =>
-    '<div class="doc-row">' +
+  if (!docs.length) { document.getElementById('ctrDocList').innerHTML = '<p class="note">Документов пока нет</p>'; return; }
+  let h = '';
+  DOC_GROUPS.forEach((g, gi) => {
+    const idxs = [];
+    docs.forEach((d, di) => { if ((d.group || DOC_GROUPS[0]) === g) idxs.push(di); });
+    if (!idxs.length) return;
+    h += '<div class="doc-group-h"><span>' + esc(g) + '</span><button class="gadd" onclick="openDocModal(-1, ' + gi + ')">+ документ</button></div>' +
+      idxs.map(di => docRowHtml(di)).join('');
+  });
+  document.getElementById('ctrDocList').innerHTML = h;
+}
+function docRowHtml(di) {
+  const d = ctrStore[openCtrIdx].docs[di];
+  return '<div class="doc-row">' +
     '<span class="d-name" onclick="openDocModal(' + di + ')">' + esc(d.name || '—') + '</span>' +
     '<span class="status-pill ' + (DOC_CLS[d.status] || 'ss-queue') + '" onclick="openDocStatusMenu(event, ' + openCtrIdx + ', ' + di + ')">' + esc(d.status || 'на подготовке') + '</span>' +
     '<button class="orig-btn' + (d.orig ? ' on' : '') + '" onclick="toggleDocOrig(' + openCtrIdx + ', ' + di + ')">' + (d.orig ? 'оригинал ✓' : 'нету') + '</button>' +
     (d.date ? '<span class="d-date">' + fmtDate(d.date) + '</span>' : '') +
     (d.comment ? '<span class="d-date">' + esc(d.comment) + '</span>' : '') +
-    '</div>').join('') : '<p class="note">Документов пока нет</p>';
+    '</div>';
 }
 function openDocStatusMenu(ev, ci, di) {
   ev.stopPropagation();
@@ -2208,11 +2255,13 @@ function toggleDocOrig(ci, di) {
 function buildDocSelect() {
   document.getElementById('dStatus').innerHTML = DOC_STATUSES.map(s => '<option value="' + esc(s) + '">' + esc(s) + '</option>').join('');
 }
-function openDocModal(di) {
+function openDocModal(di, group) {
+  closeStatusMenu();
   docEditIdx = (typeof di === 'number') ? di : -1;
   const d = docEditIdx >= 0 ? ctrStore[openCtrIdx].docs[docEditIdx] : {};
   document.getElementById('docModalTitle').textContent = docEditIdx >= 0 ? ('Документ: ' + (d.name || '')) : 'Новый документ';
   dSetVal('dName', d.name); dSetVal('dStatus', d.status || 'на подготовке'); dSetVal('dDate', d.date); dSetVal('dComment', d.comment);
+  document.getElementById('dGroup').value = docEditIdx >= 0 ? (d.group || DOC_GROUPS[0]) : (group || DOC_GROUPS[0]);
   document.getElementById('docDelBtn').classList.toggle('hidden', docEditIdx < 0);
   document.getElementById('docOverlay').classList.remove('hidden');
 }
@@ -2223,7 +2272,7 @@ function saveDoc() {
   const c = ctrStore[openCtrIdx];
   if (!c.docs) c.docs = [];
   const d = docEditIdx >= 0 ? c.docs[docEditIdx] : {};
-  d.name = name; d.status = document.getElementById('dStatus').value; d.date = dGetVal('dDate'); d.comment = dGetVal('dComment');
+  d.name = name; d.group = document.getElementById('dGroup').value; d.status = document.getElementById('dStatus').value; d.date = dGetVal('dDate'); d.comment = dGetVal('dComment');
   if (docEditIdx < 0) c.docs.push(d);
   ctrSaveStore(); closeDocModal(); renderCtrDocs(); renderCtr();
 }
@@ -2242,7 +2291,7 @@ function openCtrFormModal(i) {
   ctrEditIdx = (typeof i === 'number') ? i : null;
   const c = ctrEditIdx !== null ? ctrStore[ctrEditIdx] : {};
   document.getElementById('ctrFormTitle').textContent = ctrEditIdx !== null ? ('Договор ' + (c.num || '')) : 'Новый договор';
-  dSetVal('cNum', c.num); dSetVal('cType', c.type || 'Договор'); dSetVal('cWho', c.who); dSetVal('cFlag', c.flag); dSetVal('cComment', c.comment);
+  dSetVal('cNum', c.num); dSetVal('cDate', c.date); dSetVal('cType', c.type || 'Договор'); dSetVal('cWho', c.who); dSetVal('cFlag', c.flag); dSetVal('cComment', c.comment);
   document.getElementById('ctrDelBtn').classList.toggle('hidden', ctrEditIdx === null);
   document.getElementById('ctrFormOverlay').classList.remove('hidden');
 }
@@ -2251,7 +2300,7 @@ function saveCtrForm() {
   const num = dGetVal('cNum');
   if (!num) { alert('Введите номер договора/счёта'); return; }
   const c = ctrEditIdx !== null ? ctrStore[ctrEditIdx] : {};
-  c.num = num; c.type = document.getElementById('cType').value; c.who = dGetVal('cWho');
+  c.num = num; c.date = dGetVal('cDate'); c.type = document.getElementById('cType').value; c.who = dGetVal('cWho');
   c.flag = document.getElementById('cFlag').value; c.comment = dGetVal('cComment');
   if (!c.docs) c.docs = [];
   if (ctrEditIdx === null) ctrStore.push(c);
@@ -2278,8 +2327,23 @@ function docInitDatalists() {
   document.getElementById('contraList').innerHTML = who.map(w => '<option value="' + esc(w) + '"></option>').join('');
   document.getElementById('ctrNumList').innerHTML = nums.map(n => '<option value="' + esc(n) + '"></option>').join('');
 }
+function buildInvKindSelect() {
+  document.getElementById('iKind').innerHTML = INV_KINDS.map(k => '<option value="' + esc(k) + '">' + esc(k) + '</option>').join('');
+}
+function buildDocGroupSelect() {
+  document.getElementById('dGroup').innerHTML = DOC_GROUPS.map(g => '<option value="' + esc(g) + '">' + esc(g) + '</option>').join('');
+}
+function invKindChange() {
+  const k = document.getElementById('iKind').value;
+  const t = document.getElementById('iTerm');
+  const cur = t.value.trim();
+  if (k === 'аванс' && (cur === '' || cur === '7')) t.value = '10';
+  else if (k === 'окончательный расчёт' && (cur === '' || cur === '10')) t.value = '7';
+}
 buildDocSelect();
 buildCtrTypeSelect();
+buildInvKindSelect();
+buildDocGroupSelect();
 docInitDatalists();
 docShowSub(docSub);
 renderInv();
