@@ -318,6 +318,68 @@
   .debt-chip.red { color: var(--bad); border-color: rgba(248,113,113,0.5); background: rgba(248,113,113,0.1); }
   .debt-chip.orange { color: var(--warn); border-color: rgba(251,191,36,0.5); background: rgba(251,191,36,0.1); }
 
+  /* ===== СТРАЖ · реестр счетов · вариант А: чипы, заказчики, таблица ===== */
+  .inv-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 12px; }
+  .inv-chip { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 7px 13px; cursor: pointer; font: inherit; text-align: left; transition: 0.15s; color: var(--text); }
+  .inv-chip:hover { border-color: var(--accent-solid); }
+  .inv-chip .lab { font-size: 11.5px; color: var(--muted); display: block; margin-bottom: 2px; }
+  .inv-chip .val { font-size: 15px; font-weight: 700; }
+  .inv-chip .val small { font-weight: 400; color: var(--muted); font-size: 11.5px; }
+  .inv-chip.active { border-color: var(--accent-solid); background: rgba(129,140,248,0.14); }
+  .inv-chip.active .lab { color: var(--accent-solid); }
+  body.light .inv-chip.active { background: rgba(37,99,235,0.08); }
+  .inv-chip .dotr, .inv-chip .doty { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
+  .inv-chip .dotr { background: var(--bad); }
+  .inv-chip .doty { background: var(--warn); }
+  .inv-custpanel { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; background: var(--card-soft); }
+  .icp-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .icp-title { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; }
+  .icp-sum { font-size: 12.5px; color: var(--muted); }
+  .icp-sum b { color: var(--text); }
+  .icp-hint { margin-left: auto; font-size: 11px; color: var(--faint); }
+  .icp-custs { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+  .icp-cust { background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 7px 10px; cursor: pointer; font: inherit; text-align: left; color: var(--text); transition: 0.15s; }
+  .icp-cust:hover { border-color: var(--accent-solid); }
+  .icp-cust.active { border-color: var(--accent-solid); background: rgba(129,140,248,0.14); }
+  body.light .icp-cust.active { background: rgba(37,99,235,0.08); }
+  .icp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .icp-name { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .icp-debt { font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+  .icp-bar { height: 4px; border-radius: 2px; background: var(--border); margin: 5px 0 4px; overflow: hidden; }
+  .icp-bar i { display: block; height: 100%; background: var(--accent-solid); border-radius: 2px; }
+  .icp-foot { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); flex-wrap: wrap; }
+  .icp-mini { display: inline-flex; align-items: center; gap: 4px; }
+  .icp-mini i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: var(--bad); }
+  .inv-tblwrap { background: var(--card-soft); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .inv-tblwrap .scroll { overflow-x: auto; }
+  .inv-tblwrap table { border-collapse: collapse; width: 100%; min-width: 880px; }
+  .inv-tblwrap th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .inv-tblwrap td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; font-size: 13px; white-space: nowrap; color: var(--text); }
+  .inv-tblwrap tbody tr { position: relative; cursor: pointer; }
+  .inv-tblwrap tbody tr:hover { background: var(--row-hover); }
+  .inv-tblwrap tbody tr:last-child td { border-bottom: none; }
+  td.itbl-scell { position: relative; width: 4px; padding: 0; }
+  .itbl-sbar { position: absolute; top: 0; bottom: 0; left: 0; width: 4px; display: block; }
+  .itbl-sbar.c-red { background: var(--bad); }
+  .itbl-sbar.c-yel { background: var(--warn); }
+  .itbl-sbar.c-green { background: var(--ok); }
+  .itbl-sbar.c-gray { background: var(--border); }
+  .itbl-num { font-weight: 700; color: var(--head); }
+  .itbl-d { color: var(--faint); font-weight: 400; font-size: 11px; display: block; margin-top: 1px; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
+  .itbl-ktag { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 20px; background: var(--card); border: 1px solid var(--border); color: var(--muted); }
+  .itbl-sum { color: var(--muted); }
+  .itbl-pay { min-width: 140px; }
+  .itbl-nums { font-size: 11.5px; color: var(--muted); margin-bottom: 3px; }
+  .itbl-paybar { height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; }
+  .itbl-paybar i { display: block; height: 100%; background: var(--ok); border-radius: 3px; }
+  .itbl-debt { font-weight: 700; }
+  .itbl-debt.itbl-over { color: var(--bad); }
+  .itbl-term { font-size: 12.5px; color: var(--muted); }
+  .itbl-term.itbl-yel { color: var(--warn); font-weight: 700; }
+  .itbl-term.itbl-red { color: var(--bad); font-weight: 700; }
+  .itbl-muted { color: var(--faint); }
+  td.itbl-act { text-align: right; }
+
   /* ===== СТРАЖ-17.12.26 · документооборот: список/ячейки ===== */
   /* тёмная тема — из «страж-документооборот-список» */
   #docSecCtr, #ctrOverlay .modal {
@@ -538,8 +600,10 @@
       <div id="invDebtSummary"></div>
     </div>
     <div class="card">
-      <h3>Счета <button class="btn clear" id="invFilterBtn" onclick="invCycleFilter()">все</button></h3>
+      <h3>Счета</h3>
       <label style="margin-bottom:10px">Поиск <input type="text" id="invSearch" placeholder="№ счёта, заказчик, договор" oninput="renderInv()"></label>
+      <div id="invChips" class="inv-chips"></div>
+      <div id="invCustPanel" class="inv-custpanel"></div>
       <div id="invList"><p class="note">Счетов пока нет</p></div>
       <p class="note">Просроченные — сверху. Срок считается в рабочих днях от позднейшей из дат: счёта, подписания ТН/Акт, поступления давальческого. Кнопка «оплачено» — отметить оплату с датой.</p>
     </div>
@@ -2145,15 +2209,49 @@ function docFmtD(d) {
   return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + d.getFullYear();
 }
 
-function invCycleFilter() { invFilterMode = (invFilterMode + 1) % INV_FILTERS.length; renderInv(); }
+// фильтры реестра: чип сводки + заказчик (складываются)
+let invChipF = null; // null | 'over' | 'debt'
+let invCustF = null; // имя заказчика или null
+let invCustKeys = [];
+
+function invChip(f) {
+  if (f === 'all') { invChipF = null; invCustF = null; }
+  else invChipF = (invChipF === f) ? null : f;
+  renderInv();
+}
+function invCustKey(idx) {
+  const k = invCustKeys[idx];
+  invCustF = (invCustF === k) ? null : k;
+  renderInv();
+}
+// сколько рабочих дней осталось до срока оплаты (0 = срок сегодня)
+function workDaysLeft(due) {
+  if (!due) return 0;
+  const d = docToday();
+  if (due <= d) return 0;
+  let n = 0;
+  const r = new Date(d);
+  while (r < due) {
+    r.setDate(r.getDate() + 1);
+    const wd = r.getDay();
+    if (wd !== 0 && wd !== 6) n++;
+  }
+  return n;
+}
+function invPlural(n) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return 'счёт';
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'счёта';
+  return 'счетов';
+}
 
 function renderInv() {
   const q = (document.getElementById('invSearch').value || '').trim().toLowerCase();
-  let rows = invStore.map((inv, i) => ({ inv, i })).filter(o => {
+  const rows = invStore.map((inv, i) => ({ inv, i })).filter(o => {
     const c = invCalc(o.inv);
-    if (invFilterMode === 1 && c.debt <= 0) return false;
-    if (invFilterMode === 2 && c.overDays <= 0) return false;
-    if (invFilterMode === 3 && c.debt > 0) return false;
+    if (invChipF === 'over' && c.overDays <= 0) return false;
+    if (invChipF === 'debt' && c.debt <= 0) return false;
+    if (invCustF && (o.inv.who || 'без заказчика') !== invCustF) return false;
     if (q) {
       const s = ((o.inv.num || '') + ' ' + (o.inv.who || '') + ' ' + (o.inv.ctr || '') + ' ' + (o.inv.comment || '')).toLowerCase();
       if (!s.includes(q)) return false;
@@ -2167,35 +2265,99 @@ function renderInv() {
     const da = docParseDate(a.inv.date), db = docParseDate(b.inv.date);
     return (db ? +db : 0) - (da ? +da : 0);
   });
-  document.getElementById('invList').innerHTML = rows.length
-    ? rows.map(o => invRowHtml(o.inv, o.i)).join('')
-    : '<p class="note">Ничего не найдено</p>';
-  document.getElementById('invFilterBtn').textContent = INV_FILTERS[invFilterMode];
+  renderInvChips();
+  renderInvCusts();
+  const list = document.getElementById('invList');
+  if (!rows.length) {
+    list.innerHTML = invStore.length
+      ? '<p class="note">По выбранным фильтрам счетов нет — снимите фильтр чипа или заказчика.</p>'
+      : '<p class="note">Счетов пока нет</p>';
+  } else {
+    list.innerHTML =
+      '<div class="inv-tblwrap"><div class="scroll"><table><thead><tr>' +
+      '<th style="width:4px"></th><th>Счёт</th><th>Заказчик</th><th>Вид</th><th>Сумма</th><th>Оплата</th><th>Остаток</th><th>Срок</th><th></th>' +
+      '</tr></thead><tbody>' + rows.map(o => invRowHtml(o.inv, o.i)).join('') + '</tbody></table></div></div>';
+  }
   renderDebtSummary();
+}
+
+function renderInvChips() {
+  let totSum = 0, overCnt = 0, overSum = 0, debtCnt = 0, debtSum = 0;
+  invStore.forEach(inv => {
+    const c = invCalc(inv);
+    totSum += c.sum;
+    if (c.overDays > 0) { overCnt++; overSum += c.debt; }
+    if (c.debt > 0) { debtCnt++; debtSum += c.debt; }
+  });
+  document.getElementById('invChips').innerHTML =
+    '<button class="inv-chip" onclick="invChip(\'all\')"><span class="lab">Всего</span><span class="val">' + invStore.length +
+      ' <small>на ' + fmt(totSum) + '</small></span></button>' +
+    '<button class="inv-chip' + (invChipF === 'over' ? ' active' : '') + '" onclick="invChip(\'over\')"><span class="lab">Просрочено</span><span class="val"><span class="dotr"></span>' + overCnt +
+      ' <small>на ' + fmt(overSum) + '</small></span></button>' +
+    '<button class="inv-chip' + (invChipF === 'debt' ? ' active' : '') + '" onclick="invChip(\'debt\')"><span class="lab">С долгом</span><span class="val"><span class="doty"></span>' + debtCnt +
+      ' <small>на ' + fmt(debtSum) + '</small></span></button>';
+}
+
+function renderInvCusts() {
+  const byWho = {};
+  invStore.forEach(inv => {
+    const c = invCalc(inv);
+    const w = inv.who || 'без заказчика';
+    const o = byWho[w] || (byWho[w] = { debt: 0, cnt: 0, over: 0 });
+    o.cnt++;
+    if (c.debt > 0) o.debt += c.debt;
+    if (c.overDays > 0) o.over++;
+  });
+  invCustKeys = Object.keys(byWho).sort((a, b) => byWho[b].debt - byWho[a].debt);
+  const el = document.getElementById('invCustPanel');
+  if (!invCustKeys.length) { el.innerHTML = ''; return; }
+  const maxDebt = Math.max.apply(null, invCustKeys.map(k => byWho[k].debt));
+  const totalDebt = invCustKeys.reduce((s, k) => s + byWho[k].debt, 0);
+  let h = '<div class="icp-head"><span class="icp-title">Заказчики</span><span class="icp-sum">долг: <b>' + fmt(totalDebt) + '</b></span><span class="icp-hint">клик по заказчику — фильтр списка</span></div><div class="icp-custs">';
+  invCustKeys.forEach((k, idx) => {
+    const o = byWho[k];
+    const w = maxDebt > 0 ? Math.round(o.debt / maxDebt * 100) : 0;
+    h += '<button class="icp-cust' + (invCustF === k ? ' active' : '') + '" onclick="invCustKey(' + idx + ')">' +
+      '<div class="icp-top"><span class="icp-name">' + esc(k) + '</span><span class="icp-debt">' + fmt(o.debt) + '</span></div>' +
+      '<div class="icp-bar"><i style="width:' + w + '%"></i></div>' +
+      '<div class="icp-foot"><span>' + o.cnt + ' ' + invPlural(o.cnt) + '</span>' +
+      (o.over ? '<span class="icp-mini"><i></i>' + o.over + ' просроч.</span>' : '') + '</div></button>';
+  });
+  el.innerHTML = h + '</div>';
 }
 
 function invRowHtml(inv, i) {
   const c = invCalc(inv);
-  let cls = 'inv-row';
-  if (c.debt <= 0 && c.sum > 0) cls += ' paid';
-  else if (c.overDays > 0) cls += ' over';
-  else if (c.paid > 0) cls += ' part';
-  let chip = '';
-  if (c.debt > 0 && c.overDays > 0) chip = '<span class="debt-chip red">просрочен ' + c.overDays + ' дн.</span>';
-  else if (c.debt > 0 && c.due) {
-    const left = docDaysBetween(docToday(), c.due);
-    chip = left <= 0 ? '<span class="debt-chip orange">срок сегодня</span>' : '<span class="debt-chip orange">осталось ' + left + ' дн.</span>';
+  let bar = 'c-gray';
+  if (c.debt <= 0 && c.sum > 0) bar = 'c-green';
+  else if (c.overDays > 0) bar = 'c-red';
+  else if (c.due && workDaysLeft(c.due) <= 3) bar = 'c-yel';
+  const kindTxt = inv.kind === 'аванс' ? 'Аванс' : (inv.kind === 'окончательный расчёт' ? 'Оконч. расчёт' : 'Прочий');
+  let term;
+  if (c.debt <= 0) term = '<span class="itbl-muted">—</span>';
+  else if (!c.due) term = '<span class="itbl-muted">срок не задан</span>';
+  else if (c.overDays > 0) term = '<span class="itbl-term itbl-red">' + c.overDays + ' дн. просрочка</span>';
+  else {
+    const left = workDaysLeft(c.due);
+    term = left <= 0 ? '<span class="itbl-term itbl-yel">срок сегодня</span>' : '<span class="itbl-term' + (left <= 3 ? ' itbl-yel' : '') + '">' + left + ' р.дн.</span>';
   }
+  const pct = c.sum > 0 ? Math.min(100, Math.round(c.paid / c.sum * 100)) : 0;
   const payBtn = (c.debt <= 0 && c.sum > 0)
     ? '<button class="paybtn done" onclick="payInvoice(' + i + '); event.stopPropagation()">✓ ' + fmtDate(inv.payDate || '') + '</button>'
     : '<button class="paybtn" onclick="payInvoice(' + i + '); event.stopPropagation()">оплачено</button>';
-  const kindTxt = (inv.kind && inv.kind !== 'прочий') ? ' <span class="c-ctr">' + esc(inv.kind) + '</span>' : '';
-  const dueTxt = (c.due && c.debt > 0) ? ' · до ' + docFmtD(c.due) : '';
-  return '<div class="' + cls + '" onclick="openInvModal(' + i + ')">' +
-    '<span class="col c-num">' + esc(inv.num || '—') + kindTxt + '</span>' +
-    '<span class="col c-who">' + esc(inv.who || '') + (inv.ctr ? '<br><span class="c-ctr">дог. ' + esc(inv.ctr) + '</span>' : '') + chip + '</span>' +
-    '<span class="col c-sum">' + fmt(c.sum) + (c.debt > 0 ? '<br><span class="meta">долг ' + fmt(c.debt) + dueTxt + '</span>' : '') + '</span>' +
-    payBtn + '</div>';
+  return '<tr onclick="openInvModal(' + i + ')">' +
+    '<td class="itbl-scell"><span class="itbl-sbar ' + bar + '"></span></td>' +
+    '<td><span class="itbl-num">' + esc(inv.num || '—') + '</span>' +
+      (inv.ctr ? '<span class="itbl-d">дог. ' + esc(inv.ctr) + '</span>' : '') +
+      (inv.comment ? '<span class="itbl-d">' + esc(inv.comment) + '</span>' : '') + '</td>' +
+    '<td>' + esc(inv.who || '—') + '</td>' +
+    '<td><span class="itbl-ktag">' + kindTxt + '</span></td>' +
+    '<td class="itbl-sum">' + fmt(c.sum) + '</td>' +
+    '<td class="itbl-pay"><div class="itbl-nums">' + fmt(c.paid) + ' из ' + fmt(c.sum) + '</div><div class="itbl-paybar"><i style="width:' + pct + '%"></i></div></td>' +
+    '<td class="itbl-debt' + (c.overDays > 0 ? ' itbl-over' : '') + '">' + (c.debt > 0 ? fmt(c.debt) : '<span class="itbl-muted">—</span>') + '</td>' +
+    '<td>' + term + '</td>' +
+    '<td class="itbl-act">' + payBtn + '</td>' +
+  '</tr>';
 }
 
 // сводка задолженности: общая, по заказчикам, по сроку
