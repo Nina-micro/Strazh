@@ -306,7 +306,22 @@
   .paybtn.done { background: rgba(74,222,128,0.15); color: var(--ok); border-color: rgba(74,222,128,0.5); }
   .orig-btn { flex: none; border-radius: 8px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--bad); white-space: nowrap; }
   .orig-btn.on { color: var(--ok); background: rgba(74,222,128,0.12); border-color: rgba(74,222,128,0.5); }
+    .ss-final { color: var(--ok); border-color: rgba(74,222,128,0.6); background: rgba(74,222,128,0.12); }
   .ss-violet { color: #c084fc; border-color: rgba(192,132,252,0.6); background: rgba(192,132,252,0.12); }
+  .ctr-mini-row { display: flex; align-items: center; gap: 6px; padding: 3px 8px; margin: 3px 0; border-radius: 8px; background: var(--dctr-panel); border: 1px solid var(--dctr-border); border-left: 3px solid var(--dctr-faint, var(--dctr-muted)); font-size: 11px; cursor: pointer; flex-wrap: wrap; row-gap: 2px; }
+  .ctr-mini-row:hover { box-shadow: var(--dctr-shadow); }
+  .ctr-mini-row .c-num { font-weight: 700; color: var(--dctr-head); flex: 0 0 auto; }
+  .ctr-mini-row .c-who { flex: 1 1 auto; min-width: 60px; color: var(--dctr-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ctr-mini-row .mcells { display: flex; gap: 3px; flex: none; }
+  .ctr-mini-row .c-right { flex: none; display: flex; gap: 4px; }
+  .ctr-mini-row .type-badge { font-size: 9.5px; padding: 1px 5px; }
+  .ctr-mini-row.done { border-left-color: var(--dctr-ok); }
+  .ctr-mini-row.noorig { border-left-color: var(--dctr-bad); }
+  .mcell { min-width: 30px; text-align: center; border: 1px solid var(--dctr-border); border-radius: 6px; padding: 1px 4px; font-size: 9.5px; font-weight: 700; color: var(--dctr-muted); background: var(--dctr-bg); white-space: nowrap; }
+  .mcell.ok { color: var(--dctr-ok); border-color: rgba(74,222,128,0.55); }
+  .mcell.warn { color: var(--dctr-warn); border-color: rgba(251,191,36,0.55); }
+  .mcell.bad { color: var(--dctr-bad); border-color: rgba(248,113,113,0.6); }
+  .mcell.none { opacity: 0.55; }
   .type-badge.kind { color: var(--accent-solid); border: 1px solid rgba(129,140,248,0.55); background: transparent; }
   .debt-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; padding: 4px 0; border-bottom: 1px dashed var(--border); }
   .debt-line:last-child { border-bottom: none; }
@@ -389,21 +404,6 @@
   .ctr-mini.warn { border-color: rgba(251,191,36,0.55); }
   .ctr-mini.bad { border-color: rgba(248,113,113,0.6); }
   .ctr-mini.none { opacity: 0.55; }
-  /* вид Б · мелкие ячейки: один договор — одна строка */
-  #ctrList .ctr-mini-row { display: flex; align-items: center; gap: 6px; padding: 6px 10px; margin: 4px 0; background: var(--dctr-panel); border: 1px solid var(--dctr-border); border-left: 3px solid var(--dctr-muted); border-radius: 10px; cursor: pointer; flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
-  #ctrList .ctr-mini-row:hover { box-shadow: var(--dctr-shadow); }
-  #ctrList .ctr-mini-row .c-num { color: var(--dctr-head); font-weight: 700; font-size: 11.5px; flex: none; }
-  #ctrList .ctr-mini-row .c-who { flex: 1 1 auto; min-width: 0; color: var(--dctr-text); font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
-  #ctrList .ctr-mini-row .c-right { flex: none; display: flex; gap: 4px; }
-  #ctrList .ctr-mini-row.done { border-left-color: var(--dctr-ok); }
-  #ctrList .ctr-mini-row.noorig { border-left-color: var(--dctr-bad); }
-  #ctrList .ctr-mini-row.noorig .c-num, #ctrList .ctr-mini-row.noorig .c-who { color: var(--dctr-bad); }
-  .ctr-mini-cells { flex: none; display: flex; gap: 4px; }
-  .ctr-mini-chip { display: inline-block; font-size: 9.5px; font-weight: 700; line-height: 1; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--dctr-border); background: var(--dctr-bg); color: var(--dctr-muted); }
-  .ctr-mini-chip.ok { color: var(--dctr-ok); border-color: rgba(74,222,128,0.55); background: rgba(74,222,128,0.10); }
-  .ctr-mini-chip.warn { color: var(--dctr-warn); border-color: rgba(251,191,36,0.5); background: rgba(251,191,36,0.10); }
-  .ctr-mini-chip.bad { color: var(--dctr-bad); border-color: rgba(248,113,113,0.6); background: rgba(248,113,113,0.10); }
-  .ctr-mini-chip.none { opacity: 0.5; }
   .dctr-sum { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
   @media (max-width: 430px) { .ctr-cell-grid { grid-template-columns: repeat(2, 1fr); } }
 </style>
@@ -567,6 +567,7 @@
         <span><b style="color:var(--dctr-ok)">✓</b> полный пакет</span>
         <span><b style="color:var(--dctr-bad)">нет ориг.</b> — оригинал не подтверждён</span>
         <span><b style="color:var(--dctr-accent)">⏳</b> завис дольше 14 дней</span>
+        <span><b style="color:var(--dctr-ok)">✓</b> счёт и СФ «отправлено Заказчику» — последняя стадия, считаются выполненными</span>
       </div>
       <p class="note">Клик по строке — карточка с документами. В списке могут быть договоры, договоры-счета и просто счета.</p>
     </div>
@@ -2086,11 +2087,13 @@ const DOC_CLS = { 'на подготовке':'ss-queue', 'на проверке
 const DOC_DOT = { 'на подготовке':'#94a3b8', 'на проверке':'var(--pause)', 'на согласовании':'var(--warn)', 'отправлено в ВП':'var(--accent-solid)', 'получено от ВП':'#c084fc', 'отправлено Заказчику':'#fb923c', 'получено от Заказчика':'var(--ok)' };
 const INV_FILTERS = ['все', 'с долгом', 'просроченные', 'оплаченные'];
 const INV_KINDS = ['аванс', 'окончательный расчёт', 'прочий'];
-const DOC_GROUPS = ['Договорные документы', 'Счета на оплату', 'СФ на аванс и отгрузку', 'Отгрузочные документы (ТН, АКТ)'];
+const DOC_GROUPS = ['Договорные документы', 'Счета на оплату', 'СФ на аванс и реализацию', 'Отгрузочные документы (ТН, АКТ)'];
 
 let docSub = 'inv';
 let invFilterMode = 0;
 let ctrStore = JSON.parse(localStorage.getItem('strazh_contracts') || '[]');
+// СТРАЖ-17.12.26: старое название группы СФ переименовываем в новое
+ctrStore.forEach(c => (c.docs || []).forEach(d => { if (d.group === 'СФ на аванс и отгрузку') d.group = 'СФ на аванс и реализацию'; }));
 let invStore = JSON.parse(localStorage.getItem('strazh_invoices') || '[]');
 let invEditIdx = null, ctrEditIdx = null, payInvIdx = null, openCtrIdx = null, docEditIdx = -1, docMenuCi = -1, docMenuDi = -1;
 
@@ -2321,14 +2324,20 @@ function ctrChipSync() {
   const segC = document.getElementById('ctrViewC');
   if (segA) {
     segA.classList.toggle('on', ctrView === 'rows');
-    if (segB) segB.classList.toggle('on', ctrView === 'mini');
+    segB.classList.toggle('on', ctrView === 'mini');
     segC.classList.toggle('on', ctrView === 'cells');
   }
 }
 
+// СТРАЖ-17.12.26: счёт и СФ в статусе «отправлено Заказчику» — последняя стадия, считаются выполненными
+function docFinalStage(d) {
+  const g = d.group || DOC_GROUPS[0];
+  return (g === DOC_GROUPS[1] || g === DOC_GROUPS[2]) && (d.status || DOC_STATUSES[0]) === 'отправлено Заказчику';
+}
+function docIsDone(d) { return (d.status || DOC_STATUSES[0]) === DOC_DONE || docFinalStage(d); }
 function ctrInfo(c) {
   const docs = c.docs || [];
-  const pend = docs.filter(d => (d.status || DOC_STATUSES[0]) !== DOC_DONE);
+  const pend = docs.filter(d => !docIsDone(d));
   const noOrig = docs.filter(d => !d.orig);
   const t = docToday();
   const stuck = pend.filter(d => {
@@ -2336,7 +2345,7 @@ function ctrInfo(c) {
     return !!dt && ((t - dt) / 86400000) > 14;
   });
   const byGroup = DOC_GROUPS.map(g => docs.filter(d => (d.group || DOC_GROUPS[0]) === g));
-  const gi = byGroup.map(arr => arr.filter(d => (d.status || DOC_STATUSES[0]) === DOC_DONE).length);
+  const gi = byGroup.map(arr => arr.filter(d => docIsDone(d)).length);
   const allDone = docs.length > 0 && pend.length === 0;
   return { docs: docs, pend: pend, noOrig: noOrig, stuck: stuck, byGroup: byGroup, gi: gi,
     allDone: allDone, full: allDone && noOrig.length === 0 };
@@ -2361,30 +2370,29 @@ function ctrRowHtml(c, i, info) {
     '<span class="c-right">' + sigs.join(' ') + '</span></div>';
 }
 
+// СТРАЖ-17.12.26: вид Б — компактные строки с мелкими ячейками в одну линию
 function ctrMiniHtml(c, i, info) {
   const cells = DOC_GROUPS.map((g, gi) => {
     const arr = info.byGroup[gi];
-    const done = info.gi[gi];
-    let cls = 'none', txt = '·';
+    let cls = 'none', txt = '—';
     if (arr.length) {
-      if (done === arr.length) { cls = 'ok'; txt = done + '/' + arr.length; }
-      else if (arr.some(d => !d.orig)) { cls = 'bad'; txt = done + '/' + arr.length; }
-      else { cls = 'warn'; txt = done + '/' + arr.length; }
+      if (info.gi[gi] === arr.length) { cls = 'ok'; txt = '✓'; }
+      else if (arr.some(d => !d.orig)) { cls = 'bad'; txt = info.gi[gi] + '/' + arr.length; }
+      else { cls = 'warn'; txt = info.gi[gi] + '/' + arr.length; }
     }
-    const names = arr.filter(d => !d.orig).map(d => d.name || '—').join(', ');
-    return '<div class="ctr-mini-chip ' + cls + '" title="' + DOC_GROUP_SHORT[gi] + (names ? ': нет ориг. ' + esc(names) : '') + '">' + DOC_GROUP_SHORT[gi] + ' ' + txt + '</div>';
+    return '<span class="mcell ' + cls + '" title="' + esc(DOC_GROUPS[gi]) + '">' + txt + '</span>';
   }).join('');
   let sig;
   if (info.allDone) sig = '<span class="sig sig-ok">✓</span>';
-  else if (info.noOrig.length) sig = '<span class="sig sig-bad" title="' + esc(info.noOrig.map(d => d.name || '—').join(', ')) + '">нет ориг.: ' + info.noOrig.length + '</span>';
+  else if (info.noOrig.length) sig = '<span class="sig sig-bad">нет ориг.: ' + info.noOrig.length + '</span>';
   else sig = '<span class="sig sig-warn">в работе: ' + info.pend.length + '</span>';
-  const stuckSig = info.stuck.length ? '<span class="sig sig-stuck" title="документ в работе дольше 14 дней">⏳ ' + info.stuck.length + '</span>' : '';
+  const stuckSig = info.stuck.length ? '<span class="sig sig-stuck">⏳ ' + info.stuck.length + '</span>' : '';
   return '<div class="ctr-mini-row' + (info.allDone ? ' done' : '') + (info.noOrig.length ? ' noorig' : '') + '" onclick="openCtrCard(' + i + ')">' +
     '<span class="c-num">' + esc(c.num || '—') + '</span>' +
     '<span class="type-badge kind">' + esc(c.type || 'Договор') + '</span>' +
     (c.flag ? '<span class="type-badge ' + (c.flag === 'ГОЗ' ? 'goz' : 'kom') + '">' + esc(c.flag) + '</span>' : '') +
     '<span class="c-who">' + esc(c.who || '') + '</span>' +
-    '<span class="ctr-mini-cells">' + cells + '</span>' +
+    '<span class="mcells">' + cells + '</span>' +
     '<span class="c-right">' + sig + ' ' + stuckSig + '</span></div>';
 }
 
@@ -2491,9 +2499,10 @@ function renderCtrDocs() {
 }
 function docRowHtml(di) {
   const d = ctrStore[openCtrIdx].docs[di];
+  const fs = docFinalStage(d);
   return '<div class="doc-row">' +
     '<span class="d-name" onclick="openDocModal(' + di + ')">' + esc(d.name || '—') + '</span>' +
-    '<span class="status-pill ' + (DOC_CLS[d.status] || 'ss-queue') + '" onclick="openDocStatusMenu(event, ' + openCtrIdx + ', ' + di + ')">' + esc(d.status || 'на подготовке') + '</span>' +
+    '<span class="status-pill ' + (fs ? 'ss-final' : (DOC_CLS[d.status] || 'ss-queue')) + '"' + (fs ? ' title="последняя стадия — считается выполненным"' : '') + ' onclick="openDocStatusMenu(event, ' + openCtrIdx + ', ' + di + ')">' + esc(d.status || 'на подготовке') + (fs ? ' ✓' : '') + '</span>' +
     '<button class="orig-btn' + (d.orig ? ' on' : '') + '" onclick="toggleDocOrig(' + openCtrIdx + ', ' + di + ')">' + (d.orig ? 'оригинал ✓' : 'нету') + '</button>' +
     (d.date ? '<span class="d-date">' + fmtDate(d.date) + '</span>' : '') +
     (d.comment ? '<span class="d-date">' + esc(d.comment) + '</span>' : '') +
