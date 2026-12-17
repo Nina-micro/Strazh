@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>СТРАЖ — отдел ПЭО</title>
+<title>СТРАЖ-17.12.26</title>
 <style>
   :root {
     --bg: #0f172a; --card: #1e293b; --card-soft: rgba(148,163,184,0.07);
@@ -317,6 +317,80 @@
   .debt-chip { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; margin-left: 4px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; }
   .debt-chip.red { color: var(--bad); border-color: rgba(248,113,113,0.5); background: rgba(248,113,113,0.1); }
   .debt-chip.orange { color: var(--warn); border-color: rgba(251,191,36,0.5); background: rgba(251,191,36,0.1); }
+
+  /* ===== СТРАЖ-17.12.26 · документооборот: список/ячейки ===== */
+  /* тёмная тема — из «страж-документооборот-список» */
+  #docSecCtr, #ctrOverlay .modal {
+    --dctr-bg: #0b1120;
+    --dctr-panel: #141d33;
+    --dctr-row: #182342;
+    --dctr-border: rgba(148,163,184,0.18);
+    --dctr-accent: #2dd4bf;
+    --dctr-accent-soft: rgba(45,212,191,0.14);
+    --dctr-text: #e2e8f0;
+    --dctr-head: #f1f5f9;
+    --dctr-muted: #94a3b8;
+    --dctr-ok: #34d399;
+    --dctr-warn: #fbbf24;
+    --dctr-bad: #f87171;
+    --dctr-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  }
+  /* светлая тема — из «страж-документооборот-компакт-2» */
+  body.light #docSecCtr, body.light #ctrOverlay .modal {
+    --dctr-bg: #f4f6f9;
+    --dctr-panel: #ffffff;
+    --dctr-row: #ffffff;
+    --dctr-border: #e4e9f0;
+    --dctr-accent: #2f6fed;
+    --dctr-accent-soft: rgba(47,111,237,0.10);
+    --dctr-text: #1e293b;
+    --dctr-head: #0f172a;
+    --dctr-muted: #64748b;
+    --dctr-ok: #16a34a;
+    --dctr-warn: #d97706;
+    --dctr-bad: #dc2626;
+    --dctr-shadow: 0 1px 4px rgba(15,23,42,0.07);
+  }
+  .dctr-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .dctr-viewseg { display: flex; border: 1px solid var(--dctr-border); border-radius: 10px; overflow: hidden; }
+  .dctr-viewseg button { border: none; background: var(--dctr-panel); color: var(--dctr-muted); font-size: 11.5px; font-weight: 700; padding: 7px 12px; cursor: pointer; }
+  .dctr-viewseg button.on { background: var(--dctr-accent); color: #04131a; }
+  body.light .dctr-viewseg button.on { color: #fff; }
+  .dctr-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .dctr-chip { border: 1px solid var(--dctr-border); background: var(--dctr-panel); color: var(--dctr-muted); font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+  .dctr-chip.on { background: var(--dctr-accent-soft); color: var(--dctr-accent); border-color: var(--dctr-accent); }
+  .dctr-meta { font-size: 11px; color: var(--dctr-muted); margin-bottom: 6px; }
+  .dctr-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 10.5px; color: var(--dctr-muted); margin-top: 10px; }
+  .sig { font-size: 10.5px; font-weight: 700; border-radius: 8px; padding: 2px 8px; white-space: nowrap; }
+  .sig-ok { color: var(--dctr-ok); background: rgba(74,222,128,0.12); }
+  .sig-warn { color: var(--dctr-warn); background: rgba(251,191,36,0.12); }
+  .sig-bad { color: var(--dctr-bad); background: rgba(248,113,113,0.12); }
+  .sig-stuck { color: var(--dctr-accent); background: var(--dctr-accent-soft); }
+  #ctrList .ctr-row { border-radius: 12px; padding: 9px 12px; margin: 6px 0; background: var(--dctr-panel); border: 1px solid var(--dctr-border); border-left: 3px solid var(--dctr-faint, var(--dctr-muted)); flex-wrap: wrap; row-gap: 4px; }
+  #ctrList .ctr-row:hover { box-shadow: var(--dctr-shadow); }
+  #ctrList .ctr-row .c-num { color: var(--dctr-head); }
+  #ctrList .ctr-row .c-who { color: var(--dctr-text); }
+  #ctrList .ctr-row .c-right { color: var(--dctr-muted); display: flex; gap: 4px; flex-wrap: wrap; }
+  #ctrList .ctr-row.done { border-left-color: var(--dctr-ok); }
+  #ctrList .ctr-row.noorig { border-left-color: var(--dctr-bad); background: var(--dctr-panel); }
+  #ctrList .ctr-row.noorig .c-num, #ctrList .ctr-row.noorig .c-who { color: var(--dctr-bad); }
+  #ctrList .ctr-row.noorig .c-date { color: var(--dctr-bad); opacity: 0.8; }
+  .ctr-cell-card { background: var(--dctr-panel); border: 1px solid var(--dctr-border); border-radius: 12px; padding: 9px 10px; margin: 6px 0; cursor: pointer; }
+  .ctr-cell-card:hover { box-shadow: var(--dctr-shadow); }
+  .ctr-cell-head { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; row-gap: 4px; }
+  .ctr-cell-head .c-num { color: var(--dctr-head); font-weight: 700; }
+  .ctr-cell-head .c-who { flex: 1 1 40%; color: var(--dctr-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; }
+  .ctr-cell-head .c-right { flex: none; display: flex; gap: 4px; }
+  .ctr-cell-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .ctr-mini { border: 1px solid var(--dctr-border); border-radius: 9px; padding: 5px 7px; font-size: 10px; line-height: 1.35; background: var(--dctr-bg); min-height: 44px; }
+  .ctr-mini .ml { font-weight: 800; color: var(--dctr-head); display: block; }
+  .ctr-mini .mi { color: var(--dctr-muted); }
+  .ctr-mini.ok { border-color: rgba(74,222,128,0.55); }
+  .ctr-mini.warn { border-color: rgba(251,191,36,0.55); }
+  .ctr-mini.bad { border-color: rgba(248,113,113,0.6); }
+  .ctr-mini.none { opacity: 0.55; }
+  .dctr-sum { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+  @media (max-width: 430px) { .ctr-cell-grid { grid-template-columns: repeat(2, 1fr); } }
 </style>
 </head>
 <body>
@@ -324,7 +398,7 @@
 <div class="hero">
   <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Сменить тему">🌙</button>
   <h1>СТРАЖ</h1>
-  <div class="subtitle">Отдел ПЭО · задачи и дедлайны</div>
+  <div class="subtitle">Отдел ПЭО · задачи и дедлайны · СТРАЖ-17.12.26</div>
   <div class="clock" id="clock"></div>
   <div class="backup-row">
     <button class="btn clear" onclick="dataBackup()">⬇ Сохранить данные</button>
@@ -455,9 +529,29 @@
     </div>
   </div>
   <div id="docSecCtr" class="hidden">
+    <!-- СТРАЖ-17.12.26 · документооборот: список/ячейки -->
     <div class="card">
-      <h3>Договоры и счета</h3>
+      <div class="dctr-bar">
+        <div class="dctr-viewseg">
+          <button id="ctrViewA" class="on" onclick="ctrSetView('rows')">А · строки</button>
+          <button id="ctrViewC" onclick="ctrSetView('cells')">С · ячейки</button>
+        </div>
+        <div class="dctr-chips">
+          <button class="dctr-chip on" id="ctrChipAll" onclick="ctrChip('all')">все</button>
+          <button class="dctr-chip" id="ctrChipNoorig" onclick="ctrChip('noorig')">без ориг.</button>
+          <button class="dctr-chip" id="ctrChipStuck" onclick="ctrChip('stuck')">зависли</button>
+          <button class="dctr-chip" id="ctrChipFull" onclick="ctrChip('full')">полный пакет</button>
+        </div>
+        <span style="flex:1"></span>
+        <button class="btn clear" id="ctrHotBtn" onclick="ctrToggleHot()">проблемные сверху</button>
+      </div>
+      <div id="ctrMeta" class="dctr-meta"></div>
       <div id="ctrList"><p class="note">Пока пусто</p></div>
+      <div class="dctr-legend">
+        <span><b style="color:var(--dctr-ok)">✓</b> полный пакет</span>
+        <span><b style="color:var(--dctr-bad)">нет ориг.</b> — оригинал не подтверждён</span>
+        <span><b style="color:var(--dctr-accent)">⏳</b> завис дольше 14 дней</span>
+      </div>
       <p class="note">Клик по строке — карточка с документами. В списке могут быть договоры, договоры-счета и просто счета.</p>
     </div>
   </div>
@@ -676,6 +770,7 @@
   </div>
 </div>
 <script>
+const STRAZH_VERSION = 'СТРАЖ-17.12.26';
 const TEAM = ['Нина', 'Аня', 'Маша', 'Вика', 'Алина'];
 let currentTab = 'tasks';
 
@@ -2171,26 +2266,146 @@ function unpayInv() {
   invSaveStore(); closePayModal(); renderInv();
 }
 
-// документооборот: договоры и счета
+// ===== СТРАЖ-17.12.26 · документооборот: список/ячейки =====
+const DOC_DONE = 'получено от Заказчика';
+const DOC_GROUP_SHORT = ['Дог.', 'Счёт', 'СФ', 'Отгр.'];
+let ctrView = localStorage.getItem('strazh_ctrView') || 'rows';
+let ctrFilter = localStorage.getItem('strazh_ctrFilter') || 'all';
+let ctrHot = localStorage.getItem('strazh_ctrHot') === '1';
+
 function ctrTypeCls(t) { return 'kind'; }
-function renderCtr() {
-  const wrap = document.getElementById('ctrList');
-  if (!ctrStore.length) { wrap.innerHTML = '<p class="note">Договоров пока нет</p>'; return; }
-  wrap.innerHTML = ctrStore.map((c, i) => {
-    const docs = c.docs || [];
-    const inWork = docs.filter(d => d.status !== 'получено от Заказчика').length;
-    const allDone = docs.length > 0 && inWork === 0;
-    const noOrig = docs.length > 0 && docs.some(d => !d.orig);
-    return '<div class="ctr-row' + (allDone ? ' done' : '') + (noOrig ? ' noorig' : '') + '" onclick="openCtrCard(' + i + ')">' +
-      '<span class="c-num">' + esc(c.num || '—') + (c.date ? ' <span class="c-date">от ' + fmtDate(c.date) + '</span>' : '') + '</span>' +
-      '<span class="type-badge kind">' + esc(c.type || 'Договор') + '</span>' +
-      (c.flag ? '<span class="type-badge ' + (c.flag === 'ГОЗ' ? 'goz' : 'kom') + '">' + esc(c.flag) + '</span>' : '') +
-      '<span class="c-who">' + esc(c.who || '') + '</span>' +
-      '<span class="c-right">' + docs.length + ' док.' + (inWork ? ' · ' + inWork + ' в работе' : ' · всё готово') + '</span></div>';
-  }).join('');
+
+function ctrSetView(v) {
+  ctrView = v;
+  localStorage.setItem('strazh_ctrView', v);
+  renderCtr();
+}
+function ctrChip(f) {
+  ctrFilter = f;
+  localStorage.setItem('strazh_ctrFilter', f);
+  renderCtr();
+}
+function ctrToggleHot() {
+  ctrHot = !ctrHot;
+  localStorage.setItem('strazh_ctrHot', ctrHot ? '1' : '0');
+  renderCtr();
+}
+function ctrChipSync() {
+  ['All', 'Noorig', 'Stuck', 'Full'].forEach(k => {
+    const el = document.getElementById('ctrChip' + k);
+    if (el) el.classList.toggle('on', ctrFilter === k.toLowerCase());
+  });
+  const hotBtn = document.getElementById('ctrHotBtn');
+  if (hotBtn) {
+    hotBtn.classList.toggle('on', ctrHot);
+    hotBtn.textContent = ctrHot ? 'проблемные сверху ✓' : 'проблемные сверху';
+  }
+  const segA = document.getElementById('ctrViewA');
+  const segC = document.getElementById('ctrViewC');
+  if (segA) {
+    segA.classList.toggle('on', ctrView === 'rows');
+    segC.classList.toggle('on', ctrView === 'cells');
+  }
 }
 
-// карточка договора с документами
+function ctrInfo(c) {
+  const docs = c.docs || [];
+  const pend = docs.filter(d => (d.status || DOC_STATUSES[0]) !== DOC_DONE);
+  const noOrig = docs.filter(d => !d.orig);
+  const t = docToday();
+  const stuck = pend.filter(d => {
+    const dt = docParseDate(d.date);
+    return !!dt && ((t - dt) / 86400000) > 14;
+  });
+  const byGroup = DOC_GROUPS.map(g => docs.filter(d => (d.group || DOC_GROUPS[0]) === g));
+  const gi = byGroup.map(arr => arr.filter(d => (d.status || DOC_STATUSES[0]) === DOC_DONE).length);
+  const allDone = docs.length > 0 && pend.length === 0;
+  return { docs: docs, pend: pend, noOrig: noOrig, stuck: stuck, byGroup: byGroup, gi: gi,
+    allDone: allDone, full: allDone && noOrig.length === 0 };
+}
+
+function ctrOrigLabel(info) {
+  const names = info.noOrig.map(d => d.name || '—');
+  return names.length <= 2 ? names.join(', ') : (names.slice(0, 2).join(', ') + ' +' + (names.length - 2));
+}
+
+function ctrRowHtml(c, i, info) {
+  const sigs = [];
+  if (info.allDone) sigs.push('<span class="sig sig-ok">✓ готово</span>');
+  else if (info.pend.length) sigs.push('<span class="sig sig-warn">в работе: ' + info.pend.length + '</span>');
+  if (info.noOrig.length) sigs.push('<span class="sig sig-bad" title="' + esc(info.noOrig.map(d => d.name || '—').join(', ')) + '">нет ориг.: ' + esc(ctrOrigLabel(info)) + '</span>');
+  if (info.stuck.length) sigs.push('<span class="sig sig-stuck">⏳ завис: ' + info.stuck.length + '</span>');
+  return '<div class="ctr-row' + (info.allDone ? ' done' : '') + (info.noOrig.length ? ' noorig' : '') + '" onclick="openCtrCard(' + i + ')">' +
+    '<span class="c-num">' + esc(c.num || '—') + (c.date ? ' <span class="c-date">от ' + fmtDate(c.date) + '</span>' : '') + '</span>' +
+    '<span class="type-badge kind">' + esc(c.type || 'Договор') + '</span>' +
+    (c.flag ? '<span class="type-badge ' + (c.flag === 'ГОЗ' ? 'goz' : 'kom') + '">' + esc(c.flag) + '</span>' : '') +
+    '<span class="c-who">' + esc(c.who || '') + '</span>' +
+    '<span class="c-right">' + sigs.join(' ') + '</span></div>';
+}
+
+function ctrCellsHtml(c, i, info) {
+  const cells = DOC_GROUPS.map((g, gi) => {
+    const arr = info.byGroup[gi];
+    const done = info.gi[gi];
+    let cls = 'none', txt = '—';
+    if (arr.length) {
+      if (done === arr.length) { cls = 'ok'; txt = done + '/' + arr.length + ' ✓'; }
+      else if (arr.some(d => !d.orig)) { cls = 'bad'; txt = done + '/' + arr.length + ' · без ориг.'; }
+      else { cls = 'warn'; txt = done + '/' + arr.length; }
+    }
+    return '<div class="ctr-mini ' + cls + '"><span class="ml">' + DOC_GROUP_SHORT[gi] + '</span><span class="mi">' + txt + '</span></div>';
+  }).join('');
+  let sig;
+  if (info.allDone) sig = '<span class="sig sig-ok">✓</span>';
+  else if (info.noOrig.length) sig = '<span class="sig sig-bad">нет ориг.: ' + info.noOrig.length + '</span>';
+  else sig = '<span class="sig sig-warn">в работе: ' + info.pend.length + '</span>';
+  const stuckSig = info.stuck.length ? '<span class="sig sig-stuck">⏳ ' + info.stuck.length + '</span>' : '';
+  return '<div class="ctr-cell-card" onclick="openCtrCard(' + i + ')">' +
+    '<div class="ctr-cell-head"><span class="c-num">' + esc(c.num || '—') + '</span>' +
+    '<span class="type-badge kind">' + esc(c.type || 'Договор') + '</span>' +
+    (c.flag ? '<span class="type-badge ' + (c.flag === 'ГОЗ' ? 'goz' : 'kom') + '">' + esc(c.flag) + '</span>' : '') +
+    '<span class="c-who">' + esc(c.who || '') + '</span><span class="c-right">' + sig + ' ' + stuckSig + '</span></div>' +
+    '<div class="ctr-cell-grid">' + cells + '</div></div>';
+}
+
+function renderCtr() {
+  ctrChipSync();
+  const wrap = document.getElementById('ctrList');
+  const meta = document.getElementById('ctrMeta');
+  if (!ctrStore.length) {
+    wrap.innerHTML = '<p class="note">Договоров пока нет</p>';
+    if (meta) meta.textContent = '';
+    return;
+  }
+  let items = ctrStore.map((c, i) => ({ c: c, i: i, info: ctrInfo(c) }));
+  if (meta) meta.textContent = 'договоров: ' + items.length +
+    ' · без ориг.: ' + items.filter(x => x.info.noOrig.length).length +
+    ' · зависли: ' + items.filter(x => x.info.stuck.length).length +
+    ' · полный пакет: ' + items.filter(x => x.info.full).length;
+  if (ctrFilter === 'noorig') items = items.filter(x => x.info.noOrig.length);
+  else if (ctrFilter === 'stuck') items = items.filter(x => x.info.stuck.length);
+  else if (ctrFilter === 'full') items = items.filter(x => x.info.full);
+  if (ctrHot) {
+    const score = x => (x.info.stuck.length ? 1000 : 0) + x.info.noOrig.length * 10 + (x.info.allDone ? 0 : 50);
+    items.sort((a, b) => score(b) - score(a));
+  }
+  if (!items.length) { wrap.innerHTML = '<p class="note">По фильтру ничего нет — всё под контролем ✓</p>'; return; }
+  wrap.innerHTML = (ctrView === 'cells')
+    ? items.map(x => ctrCellsHtml(x.c, x.i, x.info)).join('')
+    : items.map(x => ctrRowHtml(x.c, x.i, x.info)).join('');
+}
+
+
+// карточка договора с документами (СТРАЖ-17.12.26)
+function ctrSummaryChips(c) {
+  const info = ctrInfo(c);
+  const chips = [];
+  chips.push('<span class="sig sig-warn">принято: ' + (info.docs.length - info.pend.length) + ' из ' + info.docs.length + '</span>');
+  if (info.noOrig.length) chips.push('<span class="sig sig-bad">нет ориг.: ' + esc(info.noOrig.map(d => d.name || '—').join(', ')) + '</span>');
+  if (info.stuck.length) chips.push('<span class="sig sig-stuck">⏳ завис: ' + esc(info.stuck.map(d => d.name || '—').join(', ')) + '</span>');
+  if (info.full) chips.push('<span class="sig sig-ok">✓ полный пакет</span>');
+  return chips.join('');
+}
 function openCtrCard(i) {
   closeStatusMenu();
   openCtrIdx = i;
@@ -2200,10 +2415,17 @@ function openCtrCard(i) {
     ' <span class="type-badge kind">' + esc(c.type || 'Договор') + '</span>' +
     (c.flag ? ' <span class="type-badge ' + (c.flag === 'ГОЗ' ? 'goz' : 'kom') + '">' + esc(c.flag) + '</span>' : '') +
     '</h3>' +
-    (c.who ? '<div style="font-size:13px; color:var(--muted); margin-bottom:8px">' + esc(c.who) + '</div>' : '') +
+    (c.who ? '<div style="font-size:13px; color:var(--muted); margin-bottom:6px">' + esc(c.who) + '</div>' : '') +
+    '<div class="dctr-sum">' + ctrSummaryChips(c) + '</div>' +
     (c.comment ? '<div class="cmnt" style="margin-bottom:8px">' + esc(c.comment) + '</div>' : '');
   renderCtrDocs();
   document.getElementById('ctrOverlay').classList.remove('hidden');
+}
+function renderCtrSummary() {
+  const c = ctrStore[openCtrIdx];
+  if (!c) return;
+  const box = document.querySelector('#ctrCardHead .dctr-sum');
+  if (box) box.innerHTML = ctrSummaryChips(c);
 }
 function closeCtrModal() { document.getElementById('ctrOverlay').classList.add('hidden'); }
 function renderCtrDocs() {
@@ -2243,12 +2465,12 @@ function openDocStatusMenu(ev, ci, di) {
 }
 function pickDocStatus(s) {
   ctrStore[docMenuCi].docs[docMenuDi].status = s;
-  ctrSaveStore(); closeStatusMenu(); renderCtrDocs(); renderCtr();
+  ctrSaveStore(); closeStatusMenu(); renderCtrDocs(); renderCtr(); renderCtrSummary();
 }
 function toggleDocOrig(ci, di) {
   const d = ctrStore[ci].docs[di];
   d.orig = !d.orig;
-  ctrSaveStore(); renderCtrDocs(); renderCtr();
+  ctrSaveStore(); renderCtrDocs(); renderCtr(); renderCtrSummary();
 }
 
 // форма документа
