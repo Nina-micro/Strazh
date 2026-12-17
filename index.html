@@ -389,6 +389,21 @@
   .ctr-mini.warn { border-color: rgba(251,191,36,0.55); }
   .ctr-mini.bad { border-color: rgba(248,113,113,0.6); }
   .ctr-mini.none { opacity: 0.55; }
+  /* вид Б · мелкие ячейки: один договор — одна строка */
+  #ctrList .ctr-mini-row { display: flex; align-items: center; gap: 6px; padding: 6px 10px; margin: 4px 0; background: var(--dctr-panel); border: 1px solid var(--dctr-border); border-left: 3px solid var(--dctr-muted); border-radius: 10px; cursor: pointer; flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
+  #ctrList .ctr-mini-row:hover { box-shadow: var(--dctr-shadow); }
+  #ctrList .ctr-mini-row .c-num { color: var(--dctr-head); font-weight: 700; font-size: 11.5px; flex: none; }
+  #ctrList .ctr-mini-row .c-who { flex: 1 1 auto; min-width: 0; color: var(--dctr-text); font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
+  #ctrList .ctr-mini-row .c-right { flex: none; display: flex; gap: 4px; }
+  #ctrList .ctr-mini-row.done { border-left-color: var(--dctr-ok); }
+  #ctrList .ctr-mini-row.noorig { border-left-color: var(--dctr-bad); }
+  #ctrList .ctr-mini-row.noorig .c-num, #ctrList .ctr-mini-row.noorig .c-who { color: var(--dctr-bad); }
+  .ctr-mini-cells { flex: none; display: flex; gap: 4px; }
+  .ctr-mini-chip { display: inline-block; font-size: 9.5px; font-weight: 700; line-height: 1; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--dctr-border); background: var(--dctr-bg); color: var(--dctr-muted); }
+  .ctr-mini-chip.ok { color: var(--dctr-ok); border-color: rgba(74,222,128,0.55); background: rgba(74,222,128,0.10); }
+  .ctr-mini-chip.warn { color: var(--dctr-warn); border-color: rgba(251,191,36,0.5); background: rgba(251,191,36,0.10); }
+  .ctr-mini-chip.bad { color: var(--dctr-bad); border-color: rgba(248,113,113,0.6); background: rgba(248,113,113,0.10); }
+  .ctr-mini-chip.none { opacity: 0.5; }
   .dctr-sum { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
   @media (max-width: 430px) { .ctr-cell-grid { grid-template-columns: repeat(2, 1fr); } }
 </style>
@@ -534,6 +549,7 @@
       <div class="dctr-bar">
         <div class="dctr-viewseg">
           <button id="ctrViewA" class="on" onclick="ctrSetView('rows')">А · строки</button>
+          <button id="ctrViewB" onclick="ctrSetView('mini')">Б · мелкие</button>
           <button id="ctrViewC" onclick="ctrSetView('cells')">С · ячейки</button>
         </div>
         <div class="dctr-chips">
@@ -2301,9 +2317,11 @@ function ctrChipSync() {
     hotBtn.textContent = ctrHot ? 'проблемные сверху ✓' : 'проблемные сверху';
   }
   const segA = document.getElementById('ctrViewA');
+  const segB = document.getElementById('ctrViewB');
   const segC = document.getElementById('ctrViewC');
   if (segA) {
     segA.classList.toggle('on', ctrView === 'rows');
+    if (segB) segB.classList.toggle('on', ctrView === 'mini');
     segC.classList.toggle('on', ctrView === 'cells');
   }
 }
@@ -2341,6 +2359,33 @@ function ctrRowHtml(c, i, info) {
     (c.flag ? '<span class="type-badge ' + (c.flag === 'ГОЗ' ? 'goz' : 'kom') + '">' + esc(c.flag) + '</span>' : '') +
     '<span class="c-who">' + esc(c.who || '') + '</span>' +
     '<span class="c-right">' + sigs.join(' ') + '</span></div>';
+}
+
+function ctrMiniHtml(c, i, info) {
+  const cells = DOC_GROUPS.map((g, gi) => {
+    const arr = info.byGroup[gi];
+    const done = info.gi[gi];
+    let cls = 'none', txt = '·';
+    if (arr.length) {
+      if (done === arr.length) { cls = 'ok'; txt = done + '/' + arr.length; }
+      else if (arr.some(d => !d.orig)) { cls = 'bad'; txt = done + '/' + arr.length; }
+      else { cls = 'warn'; txt = done + '/' + arr.length; }
+    }
+    const names = arr.filter(d => !d.orig).map(d => d.name || '—').join(', ');
+    return '<div class="ctr-mini-chip ' + cls + '" title="' + DOC_GROUP_SHORT[gi] + (names ? ': нет ориг. ' + esc(names) : '') + '">' + DOC_GROUP_SHORT[gi] + ' ' + txt + '</div>';
+  }).join('');
+  let sig;
+  if (info.allDone) sig = '<span class="sig sig-ok">✓</span>';
+  else if (info.noOrig.length) sig = '<span class="sig sig-bad" title="' + esc(info.noOrig.map(d => d.name || '—').join(', ')) + '">нет ориг.: ' + info.noOrig.length + '</span>';
+  else sig = '<span class="sig sig-warn">в работе: ' + info.pend.length + '</span>';
+  const stuckSig = info.stuck.length ? '<span class="sig sig-stuck" title="документ в работе дольше 14 дней">⏳ ' + info.stuck.length + '</span>' : '';
+  return '<div class="ctr-mini-row' + (info.allDone ? ' done' : '') + (info.noOrig.length ? ' noorig' : '') + '" onclick="openCtrCard(' + i + ')">' +
+    '<span class="c-num">' + esc(c.num || '—') + '</span>' +
+    '<span class="type-badge kind">' + esc(c.type || 'Договор') + '</span>' +
+    (c.flag ? '<span class="type-badge ' + (c.flag === 'ГОЗ' ? 'goz' : 'kom') + '">' + esc(c.flag) + '</span>' : '') +
+    '<span class="c-who">' + esc(c.who || '') + '</span>' +
+    '<span class="ctr-mini-cells">' + cells + '</span>' +
+    '<span class="c-right">' + sig + ' ' + stuckSig + '</span></div>';
 }
 
 function ctrCellsHtml(c, i, info) {
@@ -2392,7 +2437,9 @@ function renderCtr() {
   if (!items.length) { wrap.innerHTML = '<p class="note">По фильтру ничего нет — всё под контролем ✓</p>'; return; }
   wrap.innerHTML = (ctrView === 'cells')
     ? items.map(x => ctrCellsHtml(x.c, x.i, x.info)).join('')
-    : items.map(x => ctrRowHtml(x.c, x.i, x.info)).join('');
+    : (ctrView === 'mini')
+      ? items.map(x => ctrMiniHtml(x.c, x.i, x.info)).join('')
+      : items.map(x => ctrRowHtml(x.c, x.i, x.info)).join('');
 }
 
 
