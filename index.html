@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>СТРАЖ-17.12.26 · мини-ячейки 4</title>
+<title>СТРАЖ-17.12.26 · мини-ячейки 5</title>
 <style>
   :root {
     --bg: #0f172a; --card: #1e293b; --card-soft: rgba(148,163,184,0.07);
@@ -414,7 +414,7 @@
 <div class="hero">
   <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Сменить тему">🌙</button>
   <h1>СТРАЖ</h1>
-  <div class="subtitle">Отдел ПЭО · задачи и дедлайны · СТРАЖ-17.12.26 · мини-ячейки 4</div>
+  <div class="subtitle">Отдел ПЭО · задачи и дедлайны · СТРАЖ-17.12.26 · мини-ячейки 5</div>
   <div class="clock" id="clock"></div>
   <div class="backup-row">
     <button class="btn clear" onclick="dataBackup()">⬇ Сохранить данные</button>
@@ -2405,12 +2405,13 @@ function ctrMiniHtml(c, i, info) {
   }).join('');
   const sigs = [];
   if (info.allDone) sigs.push('<span class="sig sig-ok">✓ готово</span>');
-  if (info.stuck.length) sigs.push('<span class="sig sig-stuck" title="' + esc(info.stuck.map(d => d.name || '—').join(', ')) + '">⏳ ' + info.stuck.length + '</span>');
+  const stuckSig = info.stuck.length ? '<span class="sig sig-stuck" title="' + esc(info.stuck.map(d => d.name || '—').join(', ')) + '">⏳ ' + info.stuck.length + '</span>' : '';
   return '<div class="ctr-minirow' + (info.allDone ? ' done' : '') + (info.noOrig.length ? ' noorig' : '') + '" onclick="openCtrCard(' + i + ')">' +
     '<span class="c-num">' + esc(c.num || '—') + (c.date ? ' <span class="c-date">от ' + fmtDate(c.date) + '</span>' : '') + '</span>' +
     '<span class="type-badge kind">' + esc(c.type || 'Договор') + '</span>' +
     (c.flag ? '<span class="type-badge ' + (c.flag === 'ГОЗ' ? 'goz' : 'kom') + '">' + esc(c.flag) + '</span>' : '') +
     '<span class="c-who">' + esc(c.who || '') + '</span>' +
+    stuckSig +
     '<span class="mc-grid">' + cells + '</span>' +
     '<span class="c-right">' + sigs.join(' ') + '</span></div>';
 }
